@@ -61,8 +61,8 @@ export function migrateEnv({ database, env }) {
 
 /**
  * Runs `pnpm --filter <cmsPackage> migrate` against `database` — `@engine/cms`
- * for today's app, `@engine/cms-shop` for the shop's (naming.mjs `APPS`), each
- * with its own migrations. Resolves once every pending migration is applied;
+ * for today's app, `@engine/cms-shop` for the shop's, `@engine/cms-gallery` for the
+ * gallery's (naming.mjs `APPS`), each with its own migrations. Resolves once every pending migration is applied;
  * throws `MigrateError` with Payload's (redacted) last words otherwise, so
  * `db:fresh` never reports a half-made database ready. `run` is injectable for tests.
  */

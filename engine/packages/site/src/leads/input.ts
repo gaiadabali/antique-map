@@ -4,7 +4,7 @@
  * (site, kind, source, consent version), and answers either the typed, trimmed `LeadInput` or one
  * lexicon key per field that failed. A key outside the visitor's fields (kind, site, source and
  * consent version included) refuses the whole input. WhatsApp and email are normalised by checkout's
- * own rules (`@engine/cms/shop/orders`), so a number is stored the same way wherever it was typed.
+ * own rules (`@engine/cms-core/contact`), so a number is stored the same way wherever it was typed.
  *
  * Lengths and the WhatsApp format are the `leads` collection's own (`payload.*` fields), so the
  * Local API never has to refuse what this accepted.
@@ -13,7 +13,7 @@
  * message, no WhatsApp; a `partnership` lead may name which of the two enquiries it is
  * (`partnershipType`, the `leads` collection's own choices).
  */
-import { normaliseWhatsApp } from '@engine/cms-shop/orders'
+import { normaliseWhatsApp } from '@engine/cms-core/contact'
 
 /** The collection's own select values (`collections/leads/kinds.ts`). */
 export type LeadKind = 'ask' | 'sell' | 'partnership' | 'contact' | 'chat' | 'newsletter'

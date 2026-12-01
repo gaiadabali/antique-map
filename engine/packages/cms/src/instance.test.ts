@@ -159,6 +159,9 @@ describe('the one server-route getPayload()', () => {
         // The shop's own CMS (PLAN-V2 §3): its process's one instance and its schema CLI.
         file !== 'cms-shop/src/instance.ts' &&
         file !== 'cms-shop/src/db/cli.ts' &&
+        // The gallery's own CMS, likewise.
+        file !== 'cms-gallery/src/instance.ts' &&
+        file !== 'cms-gallery/src/db/cli.ts' &&
         !/\.test(-support)?\.[^/]+$/.test(file),
     )
     expect(others).toEqual([])

@@ -20,7 +20,7 @@ import type { Metadata } from 'next'
 import { registerOriginals } from '@engine/storefront/originals'
 import { ShopShell } from '@engine/storefront/shell'
 
-import { loadOriginals } from '../../../../server/shop/home/load-originals'
+import { loadOriginals } from '@engine/gallery-site/server/originals/load-originals'
 import { SiteRoot, siteMetadata } from '../../../../shell/site-root'
 
 // The home's bridge to the originals reads this database's `works` (`@engine/storefront/originals`):

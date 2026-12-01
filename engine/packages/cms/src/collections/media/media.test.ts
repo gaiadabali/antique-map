@@ -15,7 +15,7 @@ import { MEDIA_UPLOAD_MAX_BYTES, MEDIA_UPLOAD_MIME_TYPES } from '@engine/media/s
 import { describe, expect, it, vi } from 'vitest'
 
 import { Media, MEDIA_FIELDS } from './index'
-import { matchItsMaster } from './master'
+import { matchItsMaster } from '@engine/cms-gallery/collections/media/master'
 
 type Hook = (args: never) => unknown
 const call = (hook: Hook, args: Record<string, unknown>) => hook(args as never)

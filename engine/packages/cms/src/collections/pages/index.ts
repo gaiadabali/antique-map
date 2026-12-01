@@ -5,7 +5,8 @@
  * page (`partnership`), the stores page (`stores`) and any other page at `/{address}`. The site
  * draws only what is published here (TASKS.md 27.5.b): an unpublished home is the bare shell, any
  * other unpublished page a 404. A shop page previews beside its editor (`../../admin/preview`). A
- * **gallery** page keeps its intro, hero picture, plain-text body and curated works.
+ * **gallery** page keeps its intro, hero picture, plain-text body and curated works, and its kind
+ * (`@engine/cms-gallery/collections/pages`), shown only on a gallery page.
  *
  * The rest — the title, SEO, the address, drafts and the publish rule — is the shared factory's
  * (`@engine/cms-core/collections/pages`). Drafts enabled, so public reads see published only
@@ -13,16 +14,14 @@
  * Unique `(site, slug)`. A change to a published page expires its site's `pages:<site>` cache tag
  * (`../../hooks/pages-invalidate`).
  */
-import { IMAGES_ONLY } from '@engine/cms-core/collections/media/kinds'
 import { pagesCollection } from '@engine/cms-core/collections/pages'
-import type { Field } from 'payload'
 
 import { ADMIN_GROUPS } from '@engine/cms-core/admin/groups'
+import { galleryPageFields, galleryPageKind } from '@engine/cms-gallery/collections/pages'
 import { withShopPagePreview } from '@engine/cms-shop/admin/preview'
 import { recordSiteField } from '../../fields/site'
 import { invalidatePagesOnChange, invalidatePagesOnDelete } from '../../hooks/pages-invalidate'
 import { PAGES_ACCESS, shopPageLayout } from '@engine/cms-shop/collections/pages'
-import { PAGE_KIND_LABELS, PAGE_KINDS } from './kinds'
 
 export { PAGES_VERSIONS } from '@engine/cms-core/collections/pages'
 export { PAGES_ACCESS }
@@ -31,50 +30,6 @@ const isShop = (data: unknown) => (data as { site?: unknown } | undefined)?.site
 const isGallery = (data: unknown) => !isShop(data)
 
 const layout = shopPageLayout(isShop)
-
-const galleryFields: Field[] = [
-  {
-    name: 'intro',
-    type: 'textarea',
-    localized: true,
-    maxLength: 800,
-    label: { en: 'Intro', id: 'Pengantar' },
-    admin: { condition: isGallery },
-  },
-  {
-    name: 'hero',
-    type: 'upload',
-    relationTo: 'media',
-    filterOptions: IMAGES_ONLY,
-    label: { en: 'Hero image', id: 'Gambar utama' },
-    admin: { condition: isGallery },
-  },
-  {
-    name: 'body',
-    type: 'textarea',
-    localized: true,
-    maxLength: 12_000,
-    label: { en: 'Body', id: 'Isi' },
-    admin: {
-      condition: isGallery,
-      description: {
-        en: 'Plain text for now. Rich-text blocks come with task 9.3.',
-        id: 'Teks polos untuk saat ini. Blok teks kaya datang bersama tugas 9.3.',
-      },
-    },
-  },
-  {
-    name: 'works',
-    type: 'relationship',
-    relationTo: 'works',
-    hasMany: true,
-    label: { en: 'Works', id: 'Karya' },
-    admin: {
-      condition: isGallery,
-      description: { en: 'For a curated collection page.', id: 'Untuk halaman koleksi pilihan.' },
-    },
-  },
-]
 
 // A shop page previews beside its editor at 390 and 1280 (`../../admin/preview`; TASKS.md 27.5.a).
 export const Pages = withShopPagePreview(
@@ -94,16 +49,7 @@ export const Pages = withShopPagePreview(
       afterChange: [invalidatePagesOnChange],
       afterDelete: [invalidatePagesOnDelete],
     },
-    contentFields: [layout, ...galleryFields],
-    sidebarFields: [
-      {
-        name: 'kind',
-        type: 'select',
-        required: true,
-        defaultValue: 'page',
-        options: PAGE_KINDS.map((value) => ({ value, label: PAGE_KIND_LABELS[value] })),
-        admin: { position: 'sidebar', condition: isGallery },
-      },
-    ],
+    contentFields: [layout, ...galleryPageFields(isGallery)],
+    sidebarFields: [galleryPageKind(isGallery)],
   }),
 ) satisfies { slug: 'pages' }

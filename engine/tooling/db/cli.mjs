@@ -1,22 +1,23 @@
 #!/usr/bin/env node
 // Local database lifecycle (DEPLOYMENT.md §1, PLAN-V2 §4.4): one database per app per worktree.
 //
-//   pnpm db:fresh [--app shop|gallery] [--suffix <lane>] [--no-migrate]
+//   pnpm db:fresh [--app shop|gallery|web] [--suffix <lane>] [--no-migrate]
 //     Creates the app's database if missing (unaccent/pg_trgm included), then migrates it with
 //     that app's CMS package's own `migrate` (migrate.mjs) and runs the seed hook (a no-op; the
-//     seed is `pnpm data:seed [--app shop]`). --no-migrate leaves a new database empty, for a
+//     seed is `pnpm data:seed [--app shop|gallery]`). --no-migrate leaves a new database empty, for a
 //     schema author whose dev push fails on a database that has tables; it refuses a database
 //     that already holds tables rather than leave it as is.
 //
-//   pnpm db:drop [--app shop|gallery] [--suffix <lane>]
+//   pnpm db:drop [--app shop|gallery|web] [--suffix <lane>]
 //     Drops that database if it exists, terminating other connections first.
 //
-//   pnpm db:list [--app shop|gallery]
+//   pnpm db:list [--app shop|gallery|web]
 //     Lists the databases on the Postgres, annotated with the app and suffix each was made for;
 //     with --app, only that app's.
 //
-// --app: `shop` is `indies_shop_<suffix>` (@engine/cms-shop); `gallery` — or no --app, today's
-// behaviour — is today's app, `indies_<suffix>` (@engine/cms), until phase 25 (naming.mjs).
+// --app: `shop` is `indies_shop_<suffix>` (@engine/cms-shop); `gallery` is `indies_gallery_<suffix>`
+// (@engine/cms-gallery); `web` — or no --app, today's behaviour — is today's one app,
+// `indies_<suffix>` (@engine/cms), until phase 26 (naming.mjs).
 // --suffix defaults to DB_SUFFIX in the app's own .env.local (engine/apps/<app>/.env.local), then
 // in the worktree's root .env.local (both written by `pnpm worktree`/`worktree:env`).
 //
@@ -39,12 +40,13 @@ import { readEnvFile } from '../worktree/env-file.mjs'
 import { topLevel } from '../worktree/git.mjs'
 
 const USAGE = `usage:
-  pnpm db:fresh [--app shop|gallery] [--suffix <lane>] [--no-migrate]
-  pnpm db:drop  [--app shop|gallery] [--suffix <lane>]
-  pnpm db:list  [--app shop|gallery]
+  pnpm db:fresh [--app shop|gallery|web] [--suffix <lane>] [--no-migrate]
+  pnpm db:drop  [--app shop|gallery|web] [--suffix <lane>]
+  pnpm db:list  [--app shop|gallery|web]
 
   --app         shop: indies_shop_<suffix>, migrated by @engine/cms-shop;
-                gallery (or none): today's app, indies_<suffix>, by @engine/cms
+                gallery: indies_gallery_<suffix>, by @engine/cms-gallery;
+                web (or none): today's app, indies_<suffix>, by @engine/cms
   --suffix      defaults to DB_SUFFIX in engine/apps/<app>/.env.local, then
                 .env.local (written by \`pnpm worktree\`)
   --no-migrate  db:fresh only: leave the new database empty, for a schema
@@ -61,11 +63,11 @@ function parseArgs(argv) {
     else if (arg === '--suffix') args.suffix = rest.shift()
     else if (arg === '--app') {
       const value = rest.shift()
-      if (!value) throw new UsageError('--app needs shop or gallery')
+      if (!value) throw new UsageError('--app needs shop, gallery or web')
       args.app = value
     } else if (arg === '-h' || arg === '--help') args.help = true
     else if (arg === '--brand' || arg === '--storefront') {
-      throw new UsageError(`${arg} is gone: use --app shop|gallery`)
+      throw new UsageError(`${arg} is gone: use --app shop|gallery|web`)
     } else throw new UsageError(`unknown option ${arg}`)
   }
   return args
@@ -113,7 +115,7 @@ async function fresh({ suffix, app, migrate, repoRoot, log }) {
     }
     log(`[db] migrate ${database}: skipped (--no-migrate) — empty, for a schema author's dev push`)
   }
-  await runSeed({ database, log })
+  await runSeed({ database, app, log })
   log(`[db] ${database} ready`)
   return database
 }

@@ -6,9 +6,10 @@
  */
 import { appHostProblems } from '../sites/app-hosts'
 import { siteHostProblems } from '../sites/hosts'
-import { SITE_KEYS } from '../sites/table'
+import { SITE_KEYS, type SiteKey } from '../sites/table'
 import { read, type DeploymentEnvironment, type Findings } from './findings'
 import { parseLinkTokenKeys } from './link-keys'
+import { checkSisterOrigins } from './sister'
 
 type Env = Readonly<Record<string, string | undefined>>
 
@@ -17,6 +18,8 @@ export type LoadersSource = (typeof LOADERS_SOURCES)[number]
 
 /** Needed wherever the process runs: without them it cannot serve a page or derive a link. */
 const ALWAYS = ['DATABASE_URL', 'PAYLOAD_SECRET', 'ORDER_LINK_KEY'] as const
+/** What the gallery's own app needs of them: it takes no order, so it derives no order link. */
+const ALWAYS_GALLERY = ['DATABASE_URL', 'PAYLOAD_SECRET'] as const
 /** Needed on a deployed host; a workstation may run without (media, mail, jobs degrade). */
 const DEPLOYED = [
   'S3_ENDPOINT',
@@ -44,16 +47,20 @@ export function checkPlatform(
   environment: DeploymentEnvironment,
   findings: Findings,
   now: Date,
+  app?: SiteKey,
 ): LoadersSource {
-  for (const name of ALWAYS) {
+  for (const name of app === 'gallery' ? ALWAYS_GALLERY : ALWAYS) {
     if (read(env, name) === undefined) findings.refuse(name, 'is not set (DEPLOYMENT.md §8)')
   }
   // Wherever it runs: a host the allow-list cannot name picks no site, so every page is a 404.
   for (const { subject, message } of hostProblems(env)) findings.refuse(subject, message)
+  // Optional: the link to the sister site (warned about, never refused).
+  checkSisterOrigins(env, environment, findings, app)
   for (const name of DEPLOYED) {
     if (read(env, name) === undefined)
       findings.require(name, 'is not set (DEPLOYMENT.md §8)', environment)
   }
+  // Checked wherever it is set, the gallery's app included: a short key is never used later.
   const linkKey = read(env, 'ORDER_LINK_KEY')
   if (linkKey !== undefined) {
     const bytes = Buffer.from(linkKey.replace(/-/g, '+').replace(/_/g, '/'), 'base64')

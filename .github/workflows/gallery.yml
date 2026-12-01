@@ -1,0 +1,97 @@
+name: Gallery (reusable)
+
+# The gallery app's own jobs (TASKS.md 25.5, PLAN-V2 §4.4): `engine/apps/gallery` on its own
+# database, called from ci.yml's `gallery` job when a change reaches the gallery
+# (.github/scripts/affected-apps.mjs). Today's app keeps its jobs in ci.yml and e2e.yml; the shop's
+# are shop.yml.
+#
+# Built for wall clock, like shop.yml:
+# - ONE production build per run (`build`), assembled as the host will run it and handed to the
+#   Lighthouse and e2e jobs (gallery-serve.yml) as an artifact (one tar: pnpm's symlinks survive).
+#   The build reads no database, so it needs no Postgres;
+# - each serving job seeds its own `indies_gallery_ci` (`pnpm data:seed --app gallery`: the
+#   vocabulary, the 50-antique sample and its web sizes, about a minute) beside unpacking the build;
+# - cms-gallery's real-database tests run in shards on their own runners, beside the build.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  build:
+    name: Build (one per run)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: ./.github/actions/setup-pnpm-node
+
+      - name: Restore the Next build cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: engine/apps/gallery/.next/cache
+          key: next-gallery-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            next-gallery-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+
+      # The build touches no database (CONVENTIONS.md §12): no DATABASE_URL or PAYLOAD_SECRET, and
+      # PGHOST/PGPORT pointed at a port that refuses every connection.
+      - name: Build (no database env)
+        run: env -u DATABASE_URL -u PAYLOAD_SECRET PGHOST=127.0.0.1 PGPORT=1 pnpm --filter @engine/gallery build
+
+      - name: Save the Next build cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: engine/apps/gallery/.next/cache
+          key: next-gallery-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+
+      # The tree a host will run (the gallery's release tarball itself is TASKS.md 25.6's).
+      - name: Assemble the gallery's tree and tar it
+        run: |
+          bash .github/scripts/assemble-artifact.sh "$RUNNER_TEMP/artifact" gallery
+          tar -C "$RUNNER_TEMP/artifact" -cf "$RUNNER_TEMP/gallery-build.tar" gallery
+          ls -lh "$RUNNER_TEMP/gallery-build.tar"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: gallery-build
+          path: ${{ runner.temp }}/gallery-build.tar
+          retention-days: 1
+          compression-level: 1
+          if-no-files-found: error
+
+  # cms-gallery's `*.db.test.*`, each file in its own database cloned from the gallery's templates;
+  # the root `pnpm test:db` (ci.yml's `db-tests`) excludes them.
+  db-tests:
+    name: Database tests (shard ${{ matrix.shard }}/2)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    env:
+      CMS_TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: ./.github/actions/setup-postgres
+      - uses: ./.github/actions/setup-pnpm-node
+      - name: cms-gallery real-database tests
+        run: pnpm --filter @engine/cms-gallery test:db --shard=${{ matrix.shard }}/2
+
+  lighthouse:
+    name: Lighthouse
+    needs: build
+    uses: ./.github/workflows/gallery-serve.yml
+    with:
+      lighthouse: true
+
+  e2e:
+    name: End-to-end
+    needs: build
+    uses: ./.github/workflows/gallery-serve.yml

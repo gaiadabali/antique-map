@@ -12,6 +12,8 @@
  * unauthenticated, and each check costs the pool the page loaders use a probe and the queue's
  * reads, so a burst of checks costs one (4.1 senior-be #5).
  */
+import type { SiteKey } from '@engine/config/sites'
+
 import { atRequestTime } from '../shared/respond'
 import { memoised } from './flight'
 import { checkHealth } from './health'
@@ -30,13 +32,14 @@ const loadPayloadPorts: PayloadPortsLoader = () => import('./payload-ports')
 export function healthRoute(
   load: PayloadPortsLoader = loadPayloadPorts,
   env: Env = process.env,
+  app?: SiteKey,
 ): (request: Request) => Promise<Response> {
   const check = memoised(async () => {
     const payload = await load().then(
       (module) => module.payloadHealthPorts(),
       (error: unknown) => unloadedPayloadPorts(error),
     )
-    return checkHealth(healthPorts(payload, env))
+    return checkHealth(healthPorts(payload, env, app))
   }, HEALTH_MEMO_MS)
 
   return async function GET(request: Request): Promise<Response> {
@@ -50,3 +53,12 @@ export function healthRoute(
 }
 
 export const GET = healthRoute()
+
+/**
+ * One site's own app's health (PLAN-V2 §3): its boot check judges what that app needs — the
+ * gallery's takes no order, so it needs none of the shop's secrets. Mounted as
+ * `export const GET = appHealthRoute('gallery')`.
+ */
+export function appHealthRoute(app: SiteKey): (request: Request) => Promise<Response> {
+  return healthRoute(loadPayloadPorts, process.env, app)
+}

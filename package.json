@@ -20,6 +20,7 @@
     "build": "pnpm --filter @engine/web run build",
     "test:e2e": "playwright test",
     "test:e2e:shop": "playwright test -c playwright.shop.config.ts",
+    "test:e2e:gallery": "playwright test -c playwright.gallery.config.ts",
     "lhci": "lhci autorun --config=./lighthouserc.web.json",
     "db:fresh": "node engine/tooling/db/cli.mjs fresh",
     "data:seed": "node engine/packages/cms-shop/src/seed/app.mjs",

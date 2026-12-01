@@ -7,7 +7,7 @@
  */
 import { expect, test } from '@playwright/test'
 
-import en from '../../../engine/apps/web/src/sites/gallery/lexicon/en.json' with { type: 'json' }
+import en from '../../../engine/packages/gallery-site/src/sites/gallery/lexicon/en.json' with { type: 'json' }
 import { GALLERY, TILED } from './support'
 
 for (const id of TILED.slice(0, 3)) {

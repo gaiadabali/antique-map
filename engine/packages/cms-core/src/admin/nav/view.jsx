@@ -45,8 +45,11 @@ function labelOf(entry, config, language) {
 async function navPreferences(payload, user) {
   if (!user?.id) return null
   try {
+    // The signed-in person's own preference row, matched by the session's user id, never a
+    // request's: read as the server, as Payload's own sidebar reads it.
     const found = await payload.find({
       collection: 'payload-preferences',
+      overrideAccess: true,
       depth: 0,
       limit: 1,
       pagination: false,

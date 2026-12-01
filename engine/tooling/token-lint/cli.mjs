@@ -21,6 +21,9 @@ export const defaultTargets = [
   resolve(root, 'engine/packages/storefront/src'),
   resolve(root, 'engine/packages/site/src'),
   resolve(root, 'engine/apps/shop/src'),
+  // The gallery's site and the gallery app (TASKS.md 25.3).
+  resolve(root, 'engine/packages/gallery-site/src'),
+  resolve(root, 'engine/apps/gallery/src'),
 ]
 const tokenDirs = [
   // The base tokens, both site palettes and the admin tokens (@engine/ui).

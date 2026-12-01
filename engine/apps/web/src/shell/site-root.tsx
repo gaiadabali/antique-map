@@ -13,6 +13,7 @@
  * build would make for both sites.
  */
 import type { SiteKey } from '@engine/config/sites'
+import type { SiteShellVM } from '@engine/view-models'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
@@ -22,10 +23,29 @@ import { SITE_ASSETS } from '@engine/http/manifest'
 import { fontVariables } from '@engine/ui/fonts'
 
 import { siteLocale } from './messages'
-import { currentSite, shellOf, shellText, siteAsset, siteHref, type CurrentSite } from './site'
-import type { SiteShellProps } from './site-shell'
+import {
+  currentSite,
+  shellOf,
+  shellText,
+  siteAsset,
+  siteHref,
+  type CurrentSite,
+  type ShellText,
+} from './site'
 
 type LocaleParams = Promise<{ locale: string }>
+
+/** The shell's frame for site `K`: `shellOf()`'s, its key narrowed to the site the layout names. */
+type FrameOf<K extends SiteKey> = Omit<SiteShellVM, 'site'> & {
+  readonly site: { readonly key: K; readonly name: string; readonly origin: string | null }
+}
+
+/** What a site's shell takes from the root: its frame, its words, the page. */
+type SiteShellProps<K extends SiteKey> = {
+  readonly shell: FrameOf<K>
+  readonly t: ShellText
+  readonly children: ReactNode
+}
 
 export async function siteMetadata(key: SiteKey, params: LocaleParams): Promise<Metadata> {
   const site = await currentSite(key)
@@ -70,13 +90,13 @@ export async function homeMetadata(key: SiteKey, params: LocaleParams): Promise<
   }
 }
 
-export async function SiteRoot({
+export async function SiteRoot<K extends SiteKey>({
   Shell,
   ...props
 }: {
-  readonly site: SiteKey
-  /** The site's shell: the gallery's `SiteShell` (`./site-shell`) or the shop's `ShopShell`. */
-  readonly Shell: (props: SiteShellProps) => Promise<ReactNode>
+  readonly site: K
+  /** The site's shell: the gallery's `GalleryShell` (`@engine/gallery-site/shell`) or the shop's `ShopShell`. */
+  readonly Shell: (props: SiteShellProps<K>) => Promise<ReactNode>
   readonly params: LocaleParams
   readonly children: ReactNode
 }) {
@@ -89,7 +109,10 @@ export async function SiteRoot({
   return (
     <html lang={locale} data-site={site.key} className={fontVariables} suppressHydrationWarning>
       <body>
-        <Shell shell={{ ...shell, locale }} t={shellText(site.key, locale)}>
+        <Shell
+          shell={{ ...shell, site: { ...shell.site, key: props.site }, locale }}
+          t={shellText(site.key, locale)}
+        >
           {props.children}
         </Shell>
       </body>

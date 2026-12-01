@@ -1,0 +1,48 @@
+{
+  "name": "@engine/gallery-site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Indies Gallery's public site (PLAN-V2 §4.2, TASKS.md 25.3): the gallery's pages, views, shell, lexicon and the loaders behind them — home, browse and its facets, search, the item with deep zoom, makers, places, stories and CMS pages, contact and sell-to-us, the designed not-found. Both apps draw it until phase 26: today's app under `app/(gallery)/gallery/[locale]/…`, the gallery app under `app/[locale]/…`, each with thin route files. Payload is reached through `@engine/cms/instance` — today's app resolves it to the one CMS, the gallery app aliases it to cms-gallery's instance — and the gallery's records are found with `@engine/cms-gallery/site`'s `galleryOnly`, so no `site` filter is written here. The gallery names no price anywhere.",
+  "type": "module",
+  "exports": {
+    "./pages/*": "./src/pages/*.tsx",
+    "./shell": "./src/shell/index.ts",
+    "./server/*": "./src/server/gallery/*.ts",
+    "./sites/*": "./src/sites/gallery/*.ts",
+    "./lexicon/*": "./src/sites/gallery/lexicon/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@engine/cache": "workspace:*",
+    "@engine/chat": "workspace:*",
+    "@engine/cms": "workspace:*",
+    "@engine/cms-core": "workspace:*",
+    "@engine/cms-gallery": "workspace:*",
+    "@engine/config": "workspace:*",
+    "@engine/http": "workspace:*",
+    "@engine/i18n": "workspace:*",
+    "@engine/media": "workspace:*",
+    "@engine/site": "workspace:*",
+    "@engine/ui": "workspace:*",
+    "@engine/view-models": "workspace:*",
+    "openseadragon": "6.1.1",
+    "payload": "3.90.2",
+    "server-only": "0.0.1"
+  },
+  "peerDependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

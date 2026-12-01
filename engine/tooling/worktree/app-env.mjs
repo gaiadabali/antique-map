@@ -1,10 +1,14 @@
-// 24.2.a — an `.env.local` per app (PLAN-V2 §4.4): two apps, two databases, two ports per
+// 24.2.a, 25.1 — an `.env.local` per app (PLAN-V2 §4.4): one database per app, two ports per
 // worktree. Next reads each app's own folder's `.env.local`, never the repo root's, so each app
 // gets a file of its own with its PORT, its DATABASE_URL and its hosts, and secrets generated here
 // on this machine — never copied from another file, never printed.
 //
-//   gallery  engine/apps/web/.env.local   today's app (both sites until phase 26), indies_<suffix>
-//   shop     engine/apps/shop/.env.local  the shop app, indies_shop_<suffix>, SITE_HOSTS only
+//   web      engine/apps/web/.env.local      today's app (both sites until phase 26), indies_<suffix>
+//   gallery  engine/apps/gallery/.env.local  the gallery app, indies_gallery_<suffix>, SITE_HOSTS and SHOP_ORIGIN
+//   shop     engine/apps/shop/.env.local     the shop app, indies_shop_<suffix>, SITE_HOSTS and GALLERY_ORIGIN
+//
+// Today's app and the gallery app share the gallery's port: both answer the gallery's host, so one
+// of them runs at a time, and the shop's link to the gallery reaches whichever does.
 //
 // Plain keys (PORT, DB_SUFFIX, DATABASE_URL, hosts) follow env-file.mjs's rules: an existing value
 // that differs is kept unless forced. A secret is added when absent or blank and never replaced,
@@ -37,29 +41,38 @@ export function postgresEnv(rootEnv, shellEnv = process.env) {
 }
 
 /**
- * The plain (non-secret) keys each app's file wants: `{ gallery: { file, wanted }, shop: … }`.
+ * The plain (non-secret) keys each app's file wants: `{ web: { file, wanted }, gallery: …, shop: … }`.
  * Pure. `ports` is `allocateAppPorts()`'s answer, `pg` `postgresEnv()`'s.
  */
 export function appEnvPlan({ suffix, ports, pg }) {
-  const common = (app) => ({
-    PORT: String(ports[app]),
+  const common = (app, port) => ({
+    PORT: String(port),
     DB_SUFFIX: suffix,
     DATABASE_URL: databaseUrl(databaseName(suffix, app), pg),
   })
   return {
-    gallery: {
-      file: join(APPS.gallery.dir, '.env.local'),
+    web: {
+      file: join(APPS.web.dir, '.env.local'),
       wanted: {
-        ...common('gallery'),
+        ...common('web', ports.gallery),
         // Today's app serves both sites until phase 26: the two-site lists.
         GALLERY_HOSTS: LOCAL_HOSTS.gallery,
         SHOP_HOSTS: LOCAL_HOSTS.shop,
       },
     },
+    gallery: {
+      file: join(APPS.gallery.dir, '.env.local'),
+      wanted: {
+        ...common('gallery', ports.gallery),
+        // One app, one site: its own hosts, and the shop's origin for the sister link.
+        SITE_HOSTS: LOCAL_HOSTS.gallery,
+        SHOP_ORIGIN: `http://${LOCAL_HOSTS.shop}:${ports.shop}`,
+      },
+    },
     shop: {
       file: join(APPS.shop.dir, '.env.local'),
       wanted: {
-        ...common('shop'),
+        ...common('shop', ports.shop),
         // One app, one site: its own hosts, and the gallery's origin for the sister link.
         SITE_HOSTS: LOCAL_HOSTS.shop,
         GALLERY_ORIGIN: `http://${LOCAL_HOSTS.gallery}:${ports.gallery}`,
@@ -100,7 +113,7 @@ export function loggable(key, value) {
 
 /**
  * Writes each app's file under `root` (the worktree, or a scratch folder to look before writing).
- * Returns `{ gallery: { file, outcome }, shop: … }`.
+ * Returns `{ web: { file, outcome }, gallery: …, shop: … }`.
  */
 export function writeAppEnvs({ root, plan, force = false, log = console.log }) {
   const result = {}

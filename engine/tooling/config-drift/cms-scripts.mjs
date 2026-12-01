@@ -1,5 +1,6 @@
 // A CMS package's own generator scripts (engine/packages/cms/package.json,
-// engine/packages/cms-shop/package.json; TASKS.md 3.2.c–d, 23.1.c), run as
+// engine/packages/cms-shop/package.json, engine/packages/cms-gallery/package.json; TASKS.md
+// 3.2.c–d, 23.1.c, 25.1.b), run as
 // `pnpm --filter <cms> run <script>` in the
 // environment from `contexts.mjs`. Each call is one Payload process (~5 s), so
 // runs are memoised per (script, arguments) and bounded in number; nothing
@@ -16,21 +17,27 @@ export const CMS_PACKAGE = '@engine/cms'
 export const PAYLOAD_TYPES = 'engine/packages/cms/payload-types.ts'
 
 /**
- * Every CMS and the apps whose admin it serves (PLAN-V2 §4.4: `check:generated` runs both): today's
- * one CMS serves every app but the shop's; the shop's CMS serves the shop app.
+ * Every CMS and the apps whose admin it serves (PLAN-V2 §4.4: `check:generated` runs each): today's
+ * one CMS serves every app but the shop's and the gallery's; each of those is served by its own CMS.
  */
 export const CMSES = [
   {
     name: 'payload-types',
     pkg: CMS_PACKAGE,
     typesPath: PAYLOAD_TYPES,
-    owns: (app) => app !== 'shop',
+    owns: (app) => app !== 'shop' && app !== 'gallery',
   },
   {
     name: 'payload-types.cms-shop',
     pkg: '@engine/cms-shop',
     typesPath: 'engine/packages/cms-shop/payload-types.ts',
     owns: (app) => app === 'shop',
+  },
+  {
+    name: 'payload-types.cms-gallery',
+    pkg: '@engine/cms-gallery',
+    typesPath: 'engine/packages/cms-gallery/payload-types.ts',
+    owns: (app) => app === 'gallery',
   },
 ]
 

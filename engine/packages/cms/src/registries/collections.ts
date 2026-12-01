@@ -2,8 +2,9 @@
  * Every collection and global in the one config (CONTENT-MODEL.md §2). The sidebar no longer
  * follows this order: it is laid out by `admin/nav/plan.ts` (TASKS.md 27.6.b). The shop's collections
  * are `@engine/cms-shop`'s, built here with this database's `site` and `relatedWork`
- * (`../collections/shop`); the others live in their own `collections/<slug>/index.ts`. A phase that adds one
- * (products, orders, leads… — TASKS.md phase 3) adds its folder and its line here. The old frozen
+ * (`../collections/shop`); the gallery's works, makers, places, terms and masters are
+ * `@engine/cms-gallery`'s; the others live in their own `collections/<slug>/index.ts`. A phase
+ * that adds one (products, orders, leads… — TASKS.md phase 3) adds its folder and its line here. The old frozen
  * slug list, with its 31 empty stubs, is gone (TASKS.md 2.4.a): a slug exists when its collection
  * does. No global exists yet; `site-settings` is TASKS.md 3.4's.
  *
@@ -30,20 +31,16 @@ import {
   Themes,
 } from '@engine/cms-shop/collections'
 import { ShopFooter, ShopHeader } from '@engine/cms-shop/globals'
+import { Makers, Masters, Places, Terms, Works } from '@engine/cms-gallery/collections'
 
 import { Orders, Partners, Products } from '../collections/shop'
 import { ChatSessions } from '../collections/chat-sessions'
 import { Events } from '../collections/events'
 import { Leads } from '../collections/leads'
-import { Makers } from '../collections/makers'
-import { Masters } from '../collections/masters'
 import { Media } from '../collections/media'
 import { Pages } from '../collections/pages'
-import { Places } from '../collections/places'
 import { Redirects } from '../collections/redirects'
-import { Terms } from '../collections/terms'
 import { Users } from '../collections/users'
-import { Works } from '../collections/works'
 import { SiteSettings } from '../globals/site-settings'
 
 /**

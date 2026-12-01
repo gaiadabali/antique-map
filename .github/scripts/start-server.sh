@@ -28,6 +28,8 @@
 # from an assembled `…/artifact/shop` — with the one-app environment (PLAN-V2 §4.5): SITE_HOSTS
 # shop.localhost and no GALLERY_HOSTS/SHOP_HOSTS. SERVER_MEDIA_DIR, when set, is copied to the
 # server's `media/` (its working directory's: where Payload's uploads live without a bucket).
+# SERVER_APP=gallery (TASKS.md 25.5) is the gallery's own app the same way: SITE_HOSTS
+# gallery.localhost.
 set -euo pipefail
 
 if [ "$#" -lt 4 ]; then
@@ -39,8 +41,9 @@ shift 4
 case "${SERVER_APP:-web}" in
   web) hosts=(GALLERY_HOSTS=gallery.localhost SHOP_HOSTS=shop.localhost) ;;
   shop) hosts=(SITE_HOSTS=shop.localhost) ;;
+  gallery) hosts=(SITE_HOSTS=gallery.localhost) ;;
   *)
-    echo "::error::SERVER_APP is web or shop (got '$SERVER_APP')"
+    echo "::error::SERVER_APP is web, shop or gallery (got '$SERVER_APP')"
     exit 2
     ;;
 esac

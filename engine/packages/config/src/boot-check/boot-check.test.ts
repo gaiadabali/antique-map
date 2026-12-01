@@ -20,6 +20,21 @@ describe('bootCheck() — missing secrets refuse the start', () => {
     }
   })
 
+  it('refuses a missing ORDER_LINK_KEY for today’s app and the shop’s, never for the gallery’s', () => {
+    const env = { ...fullEnv('production'), ORDER_LINK_KEY: undefined }
+    expect(refusal(check(env), 'ORDER_LINK_KEY')).toMatch(/is not set/)
+    expect(refusal(bootCheck({ env, now: NOW, app: 'shop' }), 'ORDER_LINK_KEY')).toMatch(/not set/)
+    const gallery = bootCheck({ env, now: NOW, app: 'gallery' })
+    expect(gallery.problems, formatBootReport(gallery)).toEqual([])
+    // A key that is set is still checked, wherever it is.
+    const short = bootCheck({
+      env: { ...env, ORDER_LINK_KEY: 'c2hvcnQ' },
+      now: NOW,
+      app: 'gallery',
+    })
+    expect(refusal(short, 'ORDER_LINK_KEY')).toMatch(/random bytes/)
+  })
+
   it('needs no link-key ring, on a host or a workstation (DEPLOYMENT.md §8), but checks one that is set', () => {
     for (const environment of ['local', 'staging', 'production'] as const) {
       const report = check({ ...fullEnv(environment), LINK_TOKEN_KEYS: undefined })

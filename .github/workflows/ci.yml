@@ -3,7 +3,8 @@ name: CI
 # Every push to main and every PR into it gets the static checks and the production-dependency
 # audit; the unit tests run on any change that is not docs-only, and each app's database tests,
 # e2e and Lighthouse only when the change reaches that app (`changes`): today's app's here and in
-# e2e.yml, the shop app's in shop.yml (TASKS.md 24.3). The secret scan (secrets.yml) runs on every push to any branch; CodeQL is
+# e2e.yml, the shop app's in shop.yml (TASKS.md 24.3), the gallery app's in gallery.yml (TASKS.md
+# 25.5). The secret scan (secrets.yml) runs on every push to any branch; CodeQL is
 # GitHub's default setup, a repository setting with no workflow file (the user's decision of
 # 2026-10-08, the file removed 2026-10-10: the default setup refused its upload on every push).
 # The deploy artifact and its release are a separate workflow (release.yml), triggered by a push
@@ -14,8 +15,8 @@ name: CI
 # see e2e.yml for what it caches.
 #
 # STAGING SPEED (2026-11-24, owner's decision): pushes and PRs run only the static checks, the unit
-# tests and the secret scan (about 3 min). The database tests, end-to-end and Lighthouse, for both
-# the website and the shop, run only on a manual run: Actions → CI → "Run workflow". Run it before a
+# tests and the secret scan (about 3 min). The database tests, end-to-end and Lighthouse, for
+# today's website, the shop and the gallery, run only on a manual run: Actions → CI → "Run workflow". Run it before a
 # `production` release.
 on:
   push:
@@ -38,9 +39,10 @@ jobs:
   # Which app's jobs run (TASKS.md 24.3.a, PLAN-V2 §4.4): paths-filter lists the changed paths and
   # .github/scripts/affected-apps.mjs maps them — engine/apps/<app>/** to that app, a package under
   # engine/packages/ to every app whose workspace dependencies reach it (read from package.json, so
-  # while today's app imports cms-shop and the shop's packages import cms, either CMS runs both),
+  # while today's app imports cms-shop and the shop's packages import cms, any CMS runs every app),
   # each app's own e2e/Lighthouse files to it, and anything else (tooling, root config, lockfile,
-  # .github) to both. Docs-only pushes (docs/**, manual/**, *.md, TASKS.md, .claude/**) run no test
+  # .github) to every app. A gallery-only change (engine/apps/gallery/**, its own e2e, Lighthouse
+  # and workflow files) is the gallery's alone. Docs-only pushes (docs/**, manual/**, *.md, TASKS.md, .claude/**) run no test
   # job; `static` still runs — it is fast and `tasks:lint` reads TASKS.md itself, so a docs-only
   # push is exactly the case it must not skip. A manual run runs everything.
   changes:
@@ -51,6 +53,7 @@ jobs:
       code: ${{ steps.apps.outputs.code }}
       web: ${{ steps.apps.outputs.web }}
       shop: ${{ steps.apps.outputs.shop }}
+      gallery: ${{ steps.apps.outputs.gallery }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - uses: dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36 # v3.0.2
@@ -66,7 +69,7 @@ jobs:
           CHANGED: ${{ steps.filter.outputs.changed_files }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = 'workflow_dispatch' ]; then
-            printf 'web=true\nshop=true\ncode=true\n' | tee -a "$GITHUB_OUTPUT"
+            printf 'web=true\nshop=true\ngallery=true\ncode=true\n' | tee -a "$GITHUB_OUTPUT"
           else
             node .github/scripts/affected-apps.mjs "${CHANGED:-[]}" | tee -a "$GITHUB_OUTPUT"
           fi
@@ -244,3 +247,12 @@ jobs:
     needs: changes
     if: github.event_name == 'workflow_dispatch' && needs.changes.outputs.shop == 'true'
     uses: ./.github/workflows/shop.yml
+
+  # The gallery app's own jobs (gallery.yml, TASKS.md 25.5): one build shared by its Lighthouse (and
+  # its e2e, once 25.7 adds it), cms-gallery's database tests sharded — only when the change
+  # reaches the gallery.
+  gallery:
+    name: Gallery
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' && needs.changes.outputs.gallery == 'true'
+    uses: ./.github/workflows/gallery.yml

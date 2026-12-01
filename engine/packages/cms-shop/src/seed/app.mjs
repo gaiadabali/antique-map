@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-// `pnpm data:seed [--app web|shop] …` — which CMS the seed writes to (PLAN-V2 §4.4: two apps, two
+// `pnpm data:seed [--app web|shop|gallery] …` — which CMS the seed writes to (PLAN-V2 §4.4: two apps, two
 // databases). With no `--app` (or `--app web`) it is today's seed, unchanged: `@engine/cms`'s CLI,
 // every option passed on. With `--app shop` it is the shop's own (`./cli.ts`, against
 // `indies_shop_<suffix>`), and — when it runs the whole seed (no `--layer`, no `--dry-run`) or
 // `--layer pages` — then the storefront's built-in pages (home, partnership, stores), which live
 // with their copy in `@engine/storefront` and are written through the shop's CMS. Each step is its
-// own `payload run`; the first that fails stops the run with its exit code.
+// own `payload run`; the first that fails stops the run with its exit code. With `--app gallery` it
+// is the gallery's own (`@engine/cms-gallery`'s `src/seed/cli.ts`, against
+// `indies_gallery_<suffix>`, TASKS.md 25.5), every option passed on.
 import { spawnSync } from 'node:child_process'
 import console from 'node:console'
 import process from 'node:process'
@@ -30,10 +32,9 @@ function pnpm(args) {
 
 function run() {
   if (app === 'web') return pnpm(['--filter', '@engine/cms', 'run', 'seed', ...rest])
+  if (app === 'gallery') return pnpm(['--filter', '@engine/cms-gallery', 'run', 'seed', ...rest])
   if (app !== 'shop') {
-    console.error(
-      `--app is web or shop (got '${app ?? ''}'); the gallery's seed comes in phase 25.`,
-    )
+    console.error(`--app is web, shop or gallery (got '${app ?? ''}').`)
     return 2
   }
   const layerAt = rest.indexOf('--layer')

@@ -2,7 +2,7 @@
   "name": "@engine/http",
   "version": "0.0.0",
   "private": true,
-  "description": "Engine route handlers the app mounts as one-line re-exports: everything under /api/x/, plus /api/health; and the proxy, which picks the site from Host. The manifest lists every route and the literal proxy matcher; a handler at @engine/http/<area> lives in src/<area>/route.ts.",
+  "description": "Engine route handlers each app mounts as one-line re-exports (engine/apps/web, engine/apps/shop, engine/apps/gallery): everything under /api/x/, plus /api/health (appHealthRoute(site) for an app that serves one site); and the proxy — today's app picks the site from Host against both sites' lists, the shop's and the gallery's apps answer only their own SITE_HOSTS (createProxy with the app's site). Each app mounts only the routes its site serves (the shop: checkout, orders, webhooks, cron; the gallery: none of those). The manifest lists every route and the literal proxy matcher; a handler at @engine/http/<area> lives in src/<area>/route.ts.",
   "type": "module",
   "exports": {
     "./manifest": "./src/manifest.ts",

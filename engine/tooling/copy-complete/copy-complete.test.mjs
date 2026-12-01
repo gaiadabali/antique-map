@@ -1,7 +1,7 @@
 // Every message key has an English and an Indonesian value (TASKS.md 1.3.a): what was left of
 // `check:brands`' copy half once the brand machinery went (CARRY-OVER.md §2.3). Each site's copy
 // is its lexicon folder, `<root>/sites/<site>/lexicon/` (CONVENTIONS.md §6) under each root that
-// holds sites — today's app's (the gallery) and the storefront's (the shop, TASKS.md 23.3) — found
+// holds sites — the gallery's site package (TASKS.md 25.3) and the storefront (the shop, 23.3) — found
 // on disk, never named, so a site added under either is checked too.
 //
 // The English file is the reference: `checkCopy()` (`@engine/i18n/copy`, the same rules the app
@@ -20,7 +20,7 @@ import { checkCopy } from '../../packages/i18n/src/copy.ts'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 const SITES_DIRS = [
-  join(REPO_ROOT, 'engine', 'apps', 'web', 'src', 'sites'),
+  join(REPO_ROOT, 'engine', 'packages', 'gallery-site', 'src', 'sites'),
   join(REPO_ROOT, 'engine', 'packages', 'storefront', 'src', 'sites'),
 ]
 const REQUIRED = ['en', 'id']
@@ -60,7 +60,7 @@ describe('every message key has an en and an id value (1.3.a)', () => {
 
   it('finds each site’s lexicon folder on disk', () => {
     expect(folders).toEqual([
-      'engine/apps/web/src/sites/gallery/lexicon',
+      'engine/packages/gallery-site/src/sites/gallery/lexicon',
       'engine/packages/storefront/src/sites/shop/lexicon',
     ])
   })

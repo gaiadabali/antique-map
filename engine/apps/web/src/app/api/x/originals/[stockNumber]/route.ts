@@ -1,7 +1,7 @@
 /** `GET /api/x/originals/{stockNumber}` — one published work, projected (TASKS.md 23.5.a). */
 import { originalsRoute } from '@engine/site/originals/route'
 
-import { galleryOriginals } from '../../../../../server/gallery/originals/reads'
+import { galleryOriginals } from '@engine/gallery-site/server/originals/reads'
 
 const route = originalsRoute(galleryOriginals)
 

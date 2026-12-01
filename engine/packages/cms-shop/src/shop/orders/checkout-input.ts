@@ -10,6 +10,8 @@
  *   reach is assignment's question (`./assign`), answered as a refusal, not a field error.
  * - An optional gift note, ≤ 500 characters.
  */
+import { normaliseWhatsApp } from '@engine/cms-core/contact'
+
 import { isValidPin, type Pin } from './geo'
 
 export type CheckoutField =
@@ -62,7 +64,6 @@ export type CheckoutDetailsCheck =
 export const TEXT_MAX = 500
 export const NAME_MAX = 120
 const EMAIL_MAX = 254
-const E164 = /^\+[1-9]\d{7,14}$/
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const DECIMAL = /^-?\d{1,3}(\.\d{1,12})?$/
 // eslint-disable-next-line no-control-regex -- refusing control characters is the point
@@ -70,16 +71,8 @@ const CONTROL_EXCEPT_LINES = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/
 // eslint-disable-next-line no-control-regex -- refusing control characters is the point
 const CONTROL = /[\u0000-\u001f\u007f]/
 
-/** A WhatsApp number as typed → E.164, or `null` if it cannot be one. */
-export function normaliseWhatsApp(input: unknown): string | null {
-  if (typeof input !== 'string' || input.length > 40) return null
-  let digits = input.trim().replace(/[\s\-().]/g, '')
-  if (digits.startsWith('00')) digits = `+${digits.slice(2)}`
-  else if (digits.startsWith('0')) digits = `+62${digits.slice(1)}`
-  else if (digits.startsWith('62')) digits = `+${digits}`
-  else if (digits.startsWith('8')) digits = `+62${digits}`
-  return E164.test(digits) ? digits : null
-}
+/** A WhatsApp number as typed → E.164, or `null`: cms-core's, shared with both sites' leads. */
+export { normaliseWhatsApp }
 
 /** An email as typed → trimmed, lower-case, or `null`. */
 export function normaliseEmail(input: unknown): string | null {

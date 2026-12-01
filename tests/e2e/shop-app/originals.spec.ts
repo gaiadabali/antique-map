@@ -1,13 +1,14 @@
 /**
  * "See the original" on the shop app (TASKS.md 23.5, 23.6.a; phase 23's **Done when**): a product
  * made from an antique names it and links its page in the gallery while the gallery's public read
- * API (`/api/x/originals/*`, today's app on the gallery host) answers; with the gallery stopped the
- * product page draws no link and is otherwise whole — never an error, never a long wait (the shop's
- * client gives up after 1.5 s).
+ * API (`/api/x/originals/*`, the gallery's own app — or today's app — on the gallery host) answers,
+ * and that link resolves (200); with the gallery stopped the product page draws no link and is
+ * otherwise whole — never an error, never a long wait (the shop's client gives up after 1.5 s).
  *
  * `E2E_GALLERY` says which state this run set up — `up` or `down` — and the spec first checks the
- * gallery really is so; without it the spec skips. Each state on a freshly started shop server: the
- * shop keeps a gallery answer for hours and no answer for a minute (`apps/shop/src/originals/cached.ts`).
+ * gallery really is so; without it the spec skips. CI runs `down` (shop-serve.yml); `up` serves both
+ * built apps side by side (`.github/scripts/originals-up.sh`). Each state on a freshly started shop
+ * server: the shop keeps a gallery answer for hours and no answer for a minute (`apps/shop/src/originals/cached.ts`).
  * The products are the ones with an original's stock number (`originalStockNumber`), read through
  * the owner's REST; the gallery's own answer for each number says which ones should link.
  */
@@ -27,13 +28,23 @@ test.skip(
 
 /** The gallery's answer for a stock number: its status, or 0 when nothing answers. */
 function galleryStatus(stockNumber: string): Promise<number> {
+  return galleryGet(`/api/x/originals/${encodeURIComponent(stockNumber)}?locale=en`, {
+    accept: 'application/json',
+  })
+}
+
+/**
+ * A GET to the gallery on loopback with its Host, as nginx would pass it: its status, or 0. Node's
+ * resolver need not know `*.localhost` (Windows' does not), so this never resolves the name.
+ */
+function galleryGet(path: string, headers: Record<string, string> = {}): Promise<number> {
   return new Promise((resolve) => {
     const sent = httpRequest(
       {
         host: '127.0.0.1',
         port: Number(GALLERY.port),
-        path: `/api/x/originals/${encodeURIComponent(stockNumber)}?locale=en`,
-        headers: { host: GALLERY.host, accept: 'application/json' },
+        path,
+        headers: { host: GALLERY.host, ...headers },
         timeout: 5_000,
       },
       (response) => {
@@ -107,6 +118,9 @@ test(`the product page with the gallery ${STATE}`, async ({ page }) => {
           GALLERY.origin,
         )
         await expect(link).toHaveAttribute('target', '_blank')
+        // The link resolves: the work's page answers 200 on the gallery's own app (TASKS.md 25.4.c).
+        const target = new URL(href)
+        expect(await galleryGet(`${target.pathname}${target.search}`), `${href} answers`).toBe(200)
         await line.scrollIntoViewIfNeeded()
         seen[`${product.originalStockNumber}@${viewport.width}`] = { href, ms }
       } else {

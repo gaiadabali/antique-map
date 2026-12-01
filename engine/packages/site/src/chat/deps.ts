@@ -8,7 +8,7 @@
  * ledger live as long as the process (DEPLOYMENT.md: one process, fork mode).
  *
  * Moved from today's app (TASKS.md 23.4). Whether the CMS's records carry `site` is read from its
- * config (`@engine/cms-shop/site`): one that holds a single site's records (the shop's own) is
+ * config (`@engine/cms-core/site`): one that holds a single site's records (an app's own) is
  * read and written without the field, and serves exactly one site's chat.
  */
 import 'server-only'
@@ -45,7 +45,7 @@ async function build(sites: ChatSites): Promise<ChatDeps> {
     { turnstileVerifier },
   ] = await Promise.all([
     import('@engine/cms/instance'),
-    import('@engine/cms-shop/site'),
+    import('@engine/cms-core/site'),
     import('./store'),
     import('./catalogue'),
     import('@engine/chat/server/anthropic'),

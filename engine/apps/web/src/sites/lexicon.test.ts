@@ -23,22 +23,24 @@ const walk = (dir: string): void => {
     else if (entry.name.endsWith('.json') && !path.includes('lexicon')) corpusFiles.push(path)
   }
 }
-// The web app's src and the code that moved out of it — the shop's storefront and the shell's
-// shared parts, and the shared keys (`@engine/i18n`) — and the shop app (TASKS.md 23.3), the
-// lexicon value files excluded.
+// The web app's src and the code that moved out of it — the shop's storefront, the gallery's site
+// (TASKS.md 25.3) and the shell's shared parts, and the shared keys (`@engine/i18n`) — and both
+// sites' own apps (TASKS.md 23.3, 25.3), the lexicon value files excluded.
 const PACKAGES = join(dirname(SITES_ROOT), '..', '..', '..', 'packages')
 for (const dir of [
   dirname(SITES_ROOT),
   join(PACKAGES, 'storefront', 'src'),
+  join(PACKAGES, 'gallery-site', 'src'),
   join(PACKAGES, 'site', 'src'),
   join(PACKAGES, 'i18n', 'src'),
   join(dirname(SITES_ROOT), '..', '..', 'shop', 'src'),
+  join(dirname(SITES_ROOT), '..', '..', 'gallery', 'src'),
 ])
   walk(dir)
 
-/** Each site's lexicon folder: the gallery's here, the shop's in the storefront. */
+/** Each site's lexicon folder: the gallery's in its site package, the shop's in the storefront. */
 const LEXICON_DIRS = {
-  gallery: join(SITES_ROOT, 'gallery', 'lexicon'),
+  gallery: join(PACKAGES, 'gallery-site', 'src', 'sites', 'gallery', 'lexicon'),
   shop: join(PACKAGES, 'storefront', 'src', 'sites', 'shop', 'lexicon'),
 } as const
 

@@ -24,8 +24,10 @@ const homeOf = (site: SmokeMetadata, locale: string) =>
  * gallery's second is its about lead).
  */
 const homeCopy = (site: SmokeMetadata, locale: string, key: 'title' | 'lede'): string => {
-  // The shop's lexicon moved to `@engine/storefront` in phase 23 (23.3); the gallery's is still in web.
-  const root = site.site === 'shop' ? 'engine/packages/storefront/src' : 'engine/apps/web/src'
+  // The shop's lexicon moved to `@engine/storefront` in phase 23 (23.3), the gallery's to
+  // `@engine/gallery-site` in phase 25.
+  const root =
+    site.site === 'shop' ? 'engine/packages/storefront/src' : 'engine/packages/gallery-site/src'
   const file = `${root}/sites/${site.site}/lexicon/${locale}.json`
   const messages = JSON.parse(readFileSync(file, 'utf8')) as Record<string, string>
   const text = messages[`home.${site.site}.${key}`]

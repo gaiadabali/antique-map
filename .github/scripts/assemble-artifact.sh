@@ -15,16 +15,17 @@
 #
 # Usage: assemble-artifact.sh [out-dir] [app]   (default: $RUNNER_TEMP/artifact, web). Run from the
 # repo root after the app's `next build`. `app` is `web` (today's app, what release.yml ships) or
-# `shop` (engine/apps/shop, the shop's own app: CI's shop jobs, TASKS.md 24.3), assembled the same
-# way into <out-dir>/<app>/ — the shop's release tarball is 24.4's.
+# `shop` (engine/apps/shop, the shop's own app: CI's shop jobs, TASKS.md 24.3) or `gallery`
+# (engine/apps/gallery: CI's gallery jobs, TASKS.md 25.5), assembled the same way into
+# <out-dir>/<app>/ — each app's release tarball is its own task's (24.4, 25.6).
 set -euo pipefail
 
 STAGE="${1:-${RUNNER_TEMP:?RUNNER_TEMP or an out-dir argument is required}/artifact}"
 APP="${2:-web}"
 case "$APP" in
-  web | shop) ;;
+  web | shop | gallery) ;;
   *)
-    echo "::error::assemble-artifact.sh: app is web or shop (got '$APP')"
+    echo "::error::assemble-artifact.sh: app is web, shop or gallery (got '$APP')"
     exit 2
     ;;
 esac
@@ -51,7 +52,10 @@ test -f "$SERVER_DIR/server.js" || {
 # Tracing does not follow files that are only ever served, never imported.
 cp -r "$APP_DIR/.next/static" "$SERVER_DIR/.next/static"
 if [ -d "$APP_DIR/public" ]; then
-  cp -r "$APP_DIR/public" "$SERVER_DIR/public"
+  # Into, never under: the standalone tree may already hold a traced public/ (the one-site apps'
+  # does), and `cp -r public dest/public` would then nest a second copy at public/public.
+  mkdir -p "$SERVER_DIR/public"
+  cp -r "$APP_DIR/public/." "$SERVER_DIR/public/"
 fi
 
 # sharp is a native addon the app declares but no traced module imports by name, so the traced

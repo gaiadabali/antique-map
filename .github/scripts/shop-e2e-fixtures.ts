@@ -26,7 +26,7 @@ const at = (path: string) => `file:///${resolve(ROOT, path).replace(/\\/g, '/')}
 
 /** The product the Lighthouse config audits (`lighthouserc.shop.json`). */
 const LIGHTHOUSE = { sku: 'SEED-SHOP-001', slug: 'greeting-card-set-frangipani' }
-const PICTURE = 'engine/packages/cms/src/seed/gallery/data/images/2-5.jpg'
+const PICTURE = 'engine/packages/cms-gallery/src/seed/gallery/data/images/2-5.jpg'
 const ORIGINALS = ['M.0232', 'M.9999']
 
 type Doc = Record<string, unknown> & { id: number }

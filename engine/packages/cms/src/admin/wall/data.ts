@@ -7,7 +7,10 @@
 import { sql } from '@payloadcms/db-postgres/drizzle'
 import type { Payload, Where } from 'payload'
 
-import { AI_DRAFTABLE_FIELDS, unverifiedAiDraft } from '../../collections/works/vocabulary'
+import {
+  AI_DRAFTABLE_FIELDS,
+  unverifiedAiDraft,
+} from '@engine/cms-gallery/collections/works/vocabulary'
 import { rowsOf } from '@engine/cms-core/admin/dashboard/sql'
 import { PAGE_SIZE, type WallFilter } from './filter'
 import { THUMBNAIL_SELECT, thumbnailUrl } from '@engine/cms-core/admin/image'

@@ -2,7 +2,7 @@ import { UPLOADS_PREFIX } from '@engine/media/storage'
 import type { CollectionConfig, Config } from 'payload'
 import { describe, expect, it } from 'vitest'
 
-import { Masters } from '../collections/masters'
+import { Masters } from '@engine/cms-gallery/collections'
 import { Media } from '../collections/media'
 import {
   mediaStoragePlugin,

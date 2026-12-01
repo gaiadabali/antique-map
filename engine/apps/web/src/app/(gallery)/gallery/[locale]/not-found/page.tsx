@@ -7,7 +7,7 @@
  * no shell, no `lang` and a body built only in the browser — the one thing this route exists to
  * prevent (the Cache Components spike §8).
  */
-import { GalleryNotFoundView } from '../../../../../sites/gallery/pages/not-found-view'
+import { GalleryNotFoundView } from '@engine/gallery-site/pages/not-found'
 
 export default function GalleryNotFoundRoute() {
   return <GalleryNotFoundView />
