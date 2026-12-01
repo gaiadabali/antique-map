@@ -2,7 +2,8 @@
  * The gallery's root layout (ARCHITECTURE.md §6). The proxy rewrites every public page of the gallery's
  * hosts here, under the internal prefix `/gallery/`, which no public URL reaches directly. It reads
  * the site at request time, `connection()` first (`../../../../shell/site`), so nothing under it
- * prerenders at `next build`.
+ * prerenders at `next build`. Its shell and pages are `@engine/gallery-site`'s, which the gallery app
+ * draws too until phase 26 (TASKS.md 25.3).
  *
  * `instant = false` is the one segment config a site carries, and only on its root layout (the
  * Cache Components spike): Cache Components refuses a `connection()` outside `<Suspense>` at build
@@ -18,7 +19,7 @@ import { SITE_LOCALES } from '@engine/config/sites'
 import type { Metadata } from 'next'
 
 import { SiteRoot, siteMetadata } from '../../../../shell/site-root'
-import { SiteShell } from '../../../../shell/site-shell'
+import { GalleryShell } from '@engine/gallery-site/shell'
 
 export const instant = false
 
@@ -36,7 +37,7 @@ export function generateMetadata({ params }: LayoutProps<'/gallery/[locale]'>): 
 
 export default function GalleryLayout({ children, params }: LayoutProps<'/gallery/[locale]'>) {
   return (
-    <SiteRoot site="gallery" Shell={SiteShell} params={params}>
+    <SiteRoot site="gallery" Shell={GalleryShell} params={params}>
       {children}
     </SiteRoot>
   )

@@ -2,7 +2,7 @@
   "name": "@engine/site",
   "version": "0.0.0",
   "private": true,
-  "description": "What both sites' pages share on the server and in the shell (PLAN-V2 §4.2, TASKS.md 23.3): the public site settings, the lead service, the beacon's collect pipeline, the chat on the app's own CMS (its store, catalogue reader and route handlers), a page's SEO metadata and JSON-LD, a public image's URL, the per-address limits, and the shell's shared parts (brand link, language switcher, announcement, contact helpers, the page frame's stylesheet). Payload is reached through `@engine/cms/instance`: today's app resolves it to the one CMS, the shop app aliases it to cms-shop's instance (next.config `turbopack.resolveAlias`, tsconfig `paths`).",
+  "description": "What both sites' pages share on the server and in the shell (PLAN-V2 §4.2, TASKS.md 23.3): the public site settings, the lead service, the beacon's collect pipeline, the chat on the app's own CMS (its store, catalogue reader and route handlers), a page's SEO metadata and JSON-LD, a public image's URL, the per-address limits, and the shell's shared parts (brand link, language switcher, announcement, contact helpers, the page frame's stylesheet). Payload is reached through `@engine/cms/instance`: today's app resolves it to the one CMS, the shop app and the gallery app alias it to their own CMS's instance (cms-shop's, cms-gallery's) (next.config `turbopack.resolveAlias`, tsconfig `paths`). It loads no app's CMS itself: what it asks of one (whether records carry `site`, a WhatsApp number's form) is @engine/cms-core's; @engine/cms-shop is a dev dependency, for the chat catalogue's database test only.",
   "type": "module",
   "exports": {
     "./site-settings": "./src/site-settings.ts",
@@ -31,7 +31,7 @@
     "@engine/cache": "workspace:*",
     "@engine/chat": "workspace:*",
     "@engine/cms": "workspace:*",
-    "@engine/cms-shop": "workspace:*",
+    "@engine/cms-core": "workspace:*",
     "@engine/config": "workspace:*",
     "@engine/http": "workspace:*",
     "@engine/i18n": "workspace:*",
@@ -46,6 +46,7 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@engine/cms-shop": "workspace:*",
     "@types/node": "26.6.3",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",

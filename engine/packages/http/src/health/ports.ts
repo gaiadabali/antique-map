@@ -5,6 +5,7 @@
  * their tests never load Payload.
  */
 import { formatBootReport, runBootCheck, type BootReport } from '@engine/config/boot-check'
+import type { SiteKey } from '@engine/config/sites'
 
 import type { HealthPorts } from './health'
 
@@ -35,9 +36,15 @@ export function unloadedPayloadPorts(error: unknown): PayloadHealthPorts {
   return { database: fail, queue: fail }
 }
 
-export function healthPorts(payload: PayloadHealthPorts, env: Env = process.env): HealthPorts {
+export function healthPorts(
+  payload: PayloadHealthPorts,
+  env: Env = process.env,
+  app?: SiteKey,
+): HealthPorts {
+  const site = app === undefined ? {} : { app }
   return {
-    boot: (database) => (database ? runBootCheck({ env, database }) : runBootCheck({ env })),
+    boot: (database) =>
+      database ? runBootCheck({ env, database, ...site }) : runBootCheck({ env, ...site }),
     database: payload.database,
     storage: storageCheck(env),
     queue: payload.queue,

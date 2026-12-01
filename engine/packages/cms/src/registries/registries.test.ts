@@ -113,11 +113,16 @@ describe('the registered collections', () => {
 
   it('give every collection its own collections/<slug>/index.ts, its slug written literally', () => {
     const here = path.dirname(fileURLToPath(import.meta.url))
-    // The shop's collections live in `@engine/cms-shop` (PLAN-V2 §4.1), this CMS's own here.
-    const shopDir = path.resolve(here, '../../../cms-shop/src/collections')
+    // The shop's collections live in `@engine/cms-shop`, the gallery's in `@engine/cms-gallery`
+    // (PLAN-V2 §4.1), this CMS's own here.
+    const dirs = [
+      path.resolve(here, '../collections'),
+      path.resolve(here, '../../../cms-shop/src/collections'),
+      path.resolve(here, '../../../cms-gallery/src/collections'),
+    ]
     for (const slug of SLUGS) {
-      const own = path.resolve(here, '../collections', slug, 'index.ts')
-      const file = fs.existsSync(own) ? own : path.join(shopDir, slug, 'index.ts')
+      const files = dirs.map((dir) => path.join(dir, slug, 'index.ts'))
+      const file = files.find((each) => fs.existsSync(each)) ?? files[0]!
       expect(fs.existsSync(file), file).toBe(true)
       expect(fs.readFileSync(file, 'utf8')).toMatch(new RegExp(`slug: '${slug}'`))
     }

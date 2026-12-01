@@ -16,9 +16,9 @@ import {
 
 const brand = { locales: { default: 'en', supported: ['en', 'id'] } } as const
 /** Each site's committed copy (2.3 moved it into the app). */
-// Each site's lexicon: the gallery's in today's app, the shop's in its storefront (TASKS.md 23.3).
+// Each site's lexicon: the gallery's in its site package (TASKS.md 25.3), the shop's in its storefront (TASKS.md 23.3).
 const SITES_DIRS = [
-  fileURLToPath(new URL('../../../apps/web/src/sites/', import.meta.url)),
+  fileURLToPath(new URL('../../gallery-site/src/sites/', import.meta.url)),
   fileURLToPath(new URL('../../storefront/src/sites/', import.meta.url)),
 ]
 

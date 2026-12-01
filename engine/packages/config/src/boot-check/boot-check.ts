@@ -16,12 +16,18 @@ import { collectFindings, type BootFinding, type DeploymentEnvironment } from '.
 import { checkHostname } from './hostname'
 import { checkPlatform, type LoadersSource } from './platform'
 import { describeError } from './redact'
+import type { SiteKey } from '../sites/table'
 
 type Env = Readonly<Record<string, string | undefined>>
 
 export type BootCheckInput = {
   readonly env: Env
   readonly now?: Date
+  /**
+   * The one site this process serves (PLAN-V2 §3): the gallery's app needs none of the shop's
+   * secrets (`ORDER_LINK_KEY`). Unset — today's app, or the shop's — the check is as it was.
+   */
+  readonly app?: SiteKey
 }
 
 export type BootReport = {
@@ -47,7 +53,13 @@ export function bootCheck(input: BootCheckInput): BootReport {
   const { env } = input
   const environment = deploymentEnvironment(env, findings)
   checkHostname(env, findings)
-  const loadersSource = checkPlatform(env, environment, findings, input.now ?? new Date())
+  const loadersSource = checkPlatform(
+    env,
+    environment,
+    findings,
+    input.now ?? new Date(),
+    input.app,
+  )
   return report(environment, loadersSource, findings.problems, findings.warnings)
 }
 
@@ -72,10 +84,19 @@ export async function checkDatabase(probe: DatabaseProbe): Promise<BootFinding[]
 
 /** Checks the environment, and probes the database if given one. */
 export async function runBootCheck(
-  options: { readonly env?: Env; readonly database?: DatabaseProbe; readonly now?: Date } = {},
+  options: {
+    readonly env?: Env
+    readonly database?: DatabaseProbe
+    readonly now?: Date
+    readonly app?: SiteKey
+  } = {},
 ): Promise<BootReport> {
   const env = options.env ?? process.env
-  const checked = bootCheck({ env, ...(options.now ? { now: options.now } : {}) })
+  const checked = bootCheck({
+    env,
+    ...(options.now ? { now: options.now } : {}),
+    ...(options.app ? { app: options.app } : {}),
+  })
   if (!options.database) return checked
   const database = await checkDatabase(options.database)
   return report(

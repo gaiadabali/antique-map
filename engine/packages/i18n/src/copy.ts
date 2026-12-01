@@ -1,6 +1,6 @@
 /**
  * A site's copy: the values for the message keys the app defines (CONVENTIONS.md §6: keys in code,
- * values in files) — `engine/apps/web/src/sites/<site>/lexicon/<locale>.json`, a flat object of
+ * values in files) — each site package's `src/sites/<site>/lexicon/<locale>.json`, a flat object of
  * key → text; `{name}` marks a value the app fills. The app imports each file (bundled, never read
  * from disk at runtime) and joins it with `createMessages()`; this entry keeps the file readers
  * the copy gate and the tests use: `readCopyFile()`, `checkCopy()` and `loadMessages()`.

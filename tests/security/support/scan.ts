@@ -71,6 +71,8 @@ export type LocalApiCall = {
   /** `true`, `false`, or `undefined` when the call says nothing (Payload then defaults to true). */
   overrideAccess: 'true' | 'false' | 'variable' | 'spread' | undefined
   hasUser: boolean
+  /** The object literal the call is given, as written. */
+  body: string
 }
 
 /** Every Local API call in `files` whose first argument is an object literal. */
@@ -101,6 +103,7 @@ export function localApiCalls(files: SourceFile[]): LocalApiCall[] {
                   ? 'false'
                   : 'variable',
         hasUser: /\buser\b/.test(body),
+        body,
       })
     }
   }

@@ -15,6 +15,12 @@ the record and runbook of staging is [ops/helios-staging.md](ops/helios-staging.
 > Postgres 18 via `PGHOST`, uploads to disk, mail to console). The shop's staging site
 > (`old-east-indies.gaiada.com`) comes in phase 24, the gallery's in phase 25; **the sections below describe
 > today's one site, process and database, removed in phase 26.**
+>
+> The per-app runbook — each site's CloudPanel site, pm2 process, database, backup, bucket and key, `.env`
+> keys, first migration and seed, health check and rollback — is [ops/per-app-staging.md](ops/per-app-staging.md).
+> `pack.sh --app web|shop|gallery` packs a release (a subdir per app); with no option it still prints the
+> provisioning script. Each app reads its sister's origin from `GALLERY_ORIGIN` (the shop) or `SHOP_ORIGIN`
+> (the gallery): optional, warned about by the boot check when malformed, or missing on a deployed host.
 
 ## 1. Environments
 
@@ -191,6 +197,8 @@ the page at request time, in server-rendered props or from a runtime-config endp
 | Variable | What |
 | --- | --- |
 | `GALLERY_HOSTS`, `SHOP_HOSTS` | each site's hostnames, comma-separated, the first canonical (§1) |
+| `SITE_HOSTS` | Plan v2: one app's own hostnames, the first canonical, in place of both lists (PLAN-V2 §4.5) |
+| `GALLERY_ORIGIN` · `SHOP_ORIGIN` | Plan v2, optional: the shop app's link to the gallery ("See the original", the read API) · the gallery app's to the shop; an origin, https (http on `*.localhost`) |
 | `ADMIN_HOST` | the one host serving `/admin` and Payload's REST (Payload's `serverURL`); default the shop's canonical host, the first of `SHOP_HOSTS` (`old-east-indies.gaiada.com` on staging); both answer 404 on the other host |
 | `DATABASE_URL`, `PAYLOAD_SECRET` | the one database (one per app under DR-17); a secret per environment (and per app) |
 | `RUN_MIGRATIONS` · `PAYLOAD_DEV_PUSH` | `1` in the web process on a host · `1` for a schema author's own database only |

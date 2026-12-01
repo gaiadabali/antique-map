@@ -8,7 +8,7 @@
  */
 import { expect, test } from '@playwright/test'
 
-import en from '../../../engine/apps/web/src/sites/gallery/lexicon/en.json' with { type: 'json' }
+import en from '../../../engine/packages/gallery-site/src/sites/gallery/lexicon/en.json' with { type: 'json' }
 import { createHref } from '../../../engine/packages/config/src/sites/routes/href'
 import { SITES } from '../../../engine/packages/config/src/sites/table'
 import { GALLERY_ORIGIN } from './support/env'

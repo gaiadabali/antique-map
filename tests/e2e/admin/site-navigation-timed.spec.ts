@@ -132,8 +132,9 @@ test.describe('the shop’s menu and announcement at a person’s pace (27.5.e)'
       await h.click(toggles.nth(index))
     }
     await h.type(page.locator(`#field-mainMenu__${index}__label`), 'Privacy')
-    // "Goes to" starts at "A page": the person opens the short list of pages and picks it.
-    await h.pick(page.locator(`[id="field-mainMenu__${index}__page"]`), /^Privacy$/)
+    // "Goes to" starts at "A page": the person opens the short list of pages and picks it (the
+    // seeded page's title is "Privacy policy", 6e3a1e11).
+    await h.pick(page.locator(`[id="field-mainMenu__${index}__page"]`), /^Privacy policy$/)
     await save(h, page)
     h.stop()
     const seconds = h.seconds()

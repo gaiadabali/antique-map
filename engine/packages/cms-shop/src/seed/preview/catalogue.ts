@@ -138,8 +138,13 @@ export type BestSellerReport = { count: number; changed: number }
 export async function seedBestSellers(step: Step): Promise<BestSellerReport> {
   const products = await allOf(step, 'products')
   const first = products.find((each) => each.slug === BEST_SELLER_FIRST)
+  // Only products the shop shows: a draft (the mock shop's retired products) would take a place
+  // and leave the page's Best sellers short.
   const rest = products.filter(
-    (each) => each !== first && /bali|java|singapore/i.test(englishOf(each.name)),
+    (each) =>
+      each !== first &&
+      each._status === 'published' &&
+      /bali|java|singapore/i.test(englishOf(each.name)),
   )
   const picks = new Set(
     [...(first ? [first] : []), ...rest]

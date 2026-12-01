@@ -25,13 +25,19 @@ const root = resolve(here, '../../..')
 const CONTAINER = 'indies-platform-dev-postgres-1'
 const windows = process.platform === 'win32'
 
+/**
+ * The shop app's run (`playwright.shop.config.ts` sets E2E_APP=shop): its database is cms-shop's,
+ * `indies_shop_<suffix>` (`shop-e2e-db.sh`), whose staff and stores `shop-e2e-fixtures.ts` made.
+ */
+export const shopApp = () => process.env.E2E_APP === 'shop'
+
 /** This worktree's settings: `.env.local` under the process's own environment. */
 function settings() {
   const file = join(root, '.env.local')
   const local = existsSync(file) ? readEnvFile(file) : new Map()
   const get = (key) => process.env[key] ?? local.get(key)
   const suffix = get('DB_SUFFIX')
-  const database = suffix ? `indies_${suffix}` : undefined
+  const database = suffix ? `indies_${shopApp() ? 'shop_' : ''}${suffix}` : undefined
   const url =
     process.env.E2E_DATABASE_URL ??
     (database ? `postgres://postgres:postgres@127.0.0.1:5432/${database}` : undefined)
@@ -62,6 +68,7 @@ export function sql(query) {
  * script is idempotent.
  */
 export function fixtures() {
+  if (shopApp()) return shopFixtures()
   const { url } = settings()
   const script = join(here, 'fixtures.ts')
   const run = () =>
@@ -84,6 +91,25 @@ export function fixtures() {
   const line = out.split('\n').find((each) => each.startsWith('E2E_FIXTURES '))
   if (!line) throw new Error(`fixtures.ts printed no result:\n${out}`)
   return JSON.parse(line.slice('E2E_FIXTURES '.length))
+}
+
+/**
+ * The same answer from the shop app's database, read, not written: `shop-e2e-fixtures.ts` made the
+ * four accounts and put each store user on its store (fixtures.ts writes today's one CMS, whose
+ * gallery records cms-shop does not have).
+ */
+function shopFixtures() {
+  const emails = { owner: 'owner', editor: 'editor', storeA: 'store-a', storeB: 'store-b' }
+  const row = (email) =>
+    sql(
+      `SELECT u.id || '|' || coalesce(s.id::text, '') || '|' || coalesce(s.code, '') FROM users u LEFT JOIN stores s ON s.id = u.store_id WHERE u.email = 'e2e-${email}@example.test'`,
+    ).split('|')
+  const rows = Object.fromEntries(Object.entries(emails).map(([key, email]) => [key, row(email)]))
+  const store = ([, id, code]) => ({ id: Number(id), code })
+  return {
+    stores: { a: store(rows.storeA), b: store(rows.storeB) },
+    users: Object.fromEntries(Object.entries(rows).map(([key, [id]]) => [key, Number(id)])),
+  }
 }
 
 /** The dev stack's storage and mail (MinIO, Mailpit), as `.env.example` sets them: uploads work. */

@@ -8,17 +8,17 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { buildEngineConfig, engineConfig } from '../../engine/packages/cms/src/payload.config'
 import { LOCK_TIME_MS, MAX_LOGIN_ATTEMPTS } from '../../engine/packages/cms/src/collections/users'
-import { paymentsConfigFromEnv } from '../../engine/packages/cms/src/shop/payments/config'
+import { paymentsConfigFromEnv } from '../../engine/packages/cms-shop/src/shop/payments/config'
 import {
   PRODUCTION_ENV,
   STAGING_ENV,
-} from '../../engine/packages/cms/src/shop/payments/payments.test-support'
+} from '../../engine/packages/cms-shop/src/shop/payments/payments.test-support'
 import { createHash } from 'node:crypto'
 
 import {
   newTrackingToken,
   trackingTokenHash,
-} from '../../engine/packages/cms/src/shop/orders/order-sql'
+} from '../../engine/packages/cms-shop/src/shop/orders/order-sql'
 import { refuseCron } from '../../engine/packages/http/src/cron/auth'
 import { decideProxy } from '../../engine/packages/http/src/proxy/decide'
 import {
@@ -102,7 +102,20 @@ describe('Payload’s origins and API surface (B4, B5, R6, F6)', () => {
       pasteURL?: unknown
     }
     expect(upload.mimeTypes).toEqual([...MEDIA_UPLOAD_MIME_TYPES])
-    expect(upload.mimeTypes).toEqual(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+    // The four web images, plus the shop's web video and PDF (6d407042); nothing that carries
+    // script (SVG, HTML) and no capture (TIFF/RAW, which belong in masters).
+    expect(upload.mimeTypes).toEqual([
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'image/avif',
+      'video/mp4',
+      'video/webm',
+      'application/pdf',
+    ])
+    for (const banned of ['image/svg+xml', 'image/tiff', 'text/html']) {
+      expect(upload.mimeTypes).not.toContain(banned)
+    }
     expect(upload.pasteURL).toBe(false)
     // FINDING F-09: SECURITY.md F2 says 25 MB; the engine's cap is 90 MiB (under the CDN's 100 MB).
     expect(MEDIA_UPLOAD_MAX_BYTES).toBe(90 * 1024 * 1024)
@@ -207,4 +220,41 @@ describe('the payment simulator and keys are judged by environment (W7, K4)', ()
       }),
     ).toMatchObject({ ok: false })
   })
+})
+
+describe('each one-app CMS: its own origin only, GraphQL off (B4, B5, R6; PLAN-V2 §3)', () => {
+  const apps = [
+    {
+      name: 'the shop app (cms-shop)',
+      host: SHOP,
+      build: async (env: Record<string, string>) => {
+        const { buildShopConfig, shopConfig } =
+          await import('../../engine/packages/cms-shop/src/payload.config')
+        return buildShopConfig(shopConfig({ PAYLOAD_SECRET: 's'.repeat(48), ...env }))
+      },
+    },
+    {
+      name: 'the gallery app (cms-gallery)',
+      host: GALLERY,
+      build: async (env: Record<string, string>) => {
+        const { buildGalleryConfig, galleryConfig } =
+          await import('../../engine/packages/cms-gallery/src/payload.config')
+        return buildGalleryConfig(galleryConfig({ PAYLOAD_SECRET: 's'.repeat(48), ...env }))
+      },
+    },
+  ]
+  for (const app of apps) {
+    it(`${app.name}: CSRF and CORS list its own host and nothing else`, async () => {
+      const config = await app.build({ SITE_HOSTS: app.host })
+      expect([...new Set(config.csrf)]).toEqual([`https://${app.host}`])
+      expect([...new Set(config.cors as string[])]).toEqual([`https://${app.host}`])
+      expect(config.serverURL).toBe(`https://${app.host}`)
+      expect(config.graphQL.disable).toBe(true)
+    })
+    it(`${app.name}: with no host list both origin lists are empty, never a wildcard`, async () => {
+      const config = await app.build({})
+      expect(config.csrf).toEqual([])
+      expect(config.cors).toEqual([])
+    })
+  }
 })

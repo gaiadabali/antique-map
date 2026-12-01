@@ -1,0 +1,64 @@
+{
+  "name": "@engine/cms-gallery",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Indies Gallery's CMS (PLAN-V2.md §3, §4.1): the gallery's Payload config on its own database (indies_gallery) — works, makers, places, masters, terms, the gallery's pages and site settings, the cataloguing AI, its own migrations, payload-types.ts and import map. The shared collections come from @engine/cms-core with the gallery's roles (owner, editor); no record carries `site`. Today's one CMS (@engine/cms) lists the gallery's collections from the modules here until phase 26.",
+  "type": "module",
+  "exports": {
+    "./payload.config": "./src/payload.config.ts",
+    "./instance": "./src/instance.ts",
+    "./collections": "./src/collections/index.ts",
+    "./globals": "./src/globals/index.ts",
+    "./collections/makers/roles": "./src/collections/makers/roles.ts",
+    "./collections/media/master": "./src/collections/media/master.ts",
+    "./collections/pages": "./src/collections/pages/index.ts",
+    "./collections/works/vocabulary": "./src/collections/works/vocabulary.ts",
+    "./globals/site-settings/gallery": "./src/globals/site-settings/gallery.ts",
+    "./validators/work-record": "./src/validators/work-record.ts",
+    "./admin/views": "./src/admin/views.ts",
+    "./ai": "./src/ai/index.ts",
+    "./site": "./src/site.ts",
+    "./import": "./src/import/index.ts",
+    "./seed": "./src/seed/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "payload": "payload",
+    "generate:types": "payload generate:types && prettier --write --log-level warn payload-types.ts",
+    "generate:importmap": "payload run src/registries/import-map.ts",
+    "migrate": "payload migrate",
+    "migrate:create": "payload run src/db/generate-migration.ts",
+    "migrate:status": "payload migrate:status",
+    "test:db": "vitest run --config vitest.config.ts",
+    "seed": "payload run src/seed/cli.ts --",
+    "gallery:sample": "payload run src/seed/gallery/sample.ts"
+  },
+  "dependencies": {
+    "@engine/cache": "workspace:*",
+    "@engine/cms-core": "workspace:*",
+    "@engine/config": "workspace:*",
+    "@engine/media": "workspace:*",
+    "@payloadcms/db-postgres": "3.90.2",
+    "@payloadcms/email-nodemailer": "3.90.2",
+    "@payloadcms/next": "3.90.2",
+    "@payloadcms/storage-s3": "3.90.2",
+    "@payloadcms/ui": "3.90.2",
+    "graphql": "16.11.0",
+    "nodemailer": "9.1.1",
+    "payload": "3.90.2"
+  },
+  "peerDependencies": {
+    "next": ">=16.3.3 <17.0.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.3",
+    "@types/nodemailer": "8.0.2",
+    "next": "16.4.6",
+    "prettier": "3.9.9",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "vitest": "5.0.1"
+  }
+}

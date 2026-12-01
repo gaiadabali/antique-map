@@ -6,3 +6,4 @@ export type Fixtures = {
 export function localPort(): string
 export function sql(query: string): string
 export function fixtures(): Fixtures
+export function shopApp(): boolean

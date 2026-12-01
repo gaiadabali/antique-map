@@ -1,0 +1,137 @@
+name: Gallery e2e / Lighthouse (reusable)
+
+# One job that serves the gallery app's ONE build (gallery.yml's `build` artifact) on its seeded
+# database and then runs either the gallery's e2e (`pnpm test:e2e:gallery`, TASKS.md 25.7) or
+# Lighthouse (lighthouserc.gallery.json) against it — called twice from gallery.yml, the two side
+# by side. Nothing here builds.
+#
+# The database is seeded here, beside unpacking the build: `db:fresh --app gallery` and
+# `data:seed --app gallery` (the vocabulary, the 50-antique sample, published, and its web sizes),
+# with no bucket — the pictures go to cms-gallery's `media/` folder, copied to the server's
+# (SERVER_MEDIA_DIR), and the masters step says it is skipped. With no bucket the item page's
+# picture is not public, so item.spec's pictures-and-zoom test skips (E2E_MEDIA_ORIGIN unset).
+#
+# The server is the assembled tree a host runs (start-server.sh, SERVER_APP=gallery): one host,
+# gallery.localhost, the one-app environment (SITE_HOSTS), its own database `indies_gallery_ci`.
+# LOCAL_PRODUCTION_BUILD=1: a production build at local hosts is judged production without it
+# (DEPLOYMENT.md §7). Turnstile runs on Cloudflare's published test keys, so the lead forms post.
+on:
+  workflow_call:
+    inputs:
+      lighthouse:
+        description: Run Lighthouse instead of the e2e suite.
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  serve:
+    name: ${{ inputs.lighthouse && 'Lighthouse budgets' || 'Playwright' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      LOCAL_PRODUCTION_BUILD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      PGHOST: 127.0.0.1
+      PGPORT: '5432'
+      POSTGRES_USER: postgres
+      PGPASSWORD: postgres
+      DB_SUFFIX: ci
+      E2E_PORT: '4880'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: ./.github/actions/setup-postgres
+      - uses: ./.github/actions/setup-pnpm-node
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: gallery-build
+          path: ${{ runner.temp }}
+
+      - name: Playwright's version
+        if: ${{ !inputs.lighthouse }}
+        id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Playwright's Chromium
+        if: ${{ !inputs.lighthouse }}
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      - name: Database (created, migrated, seeded), the build's tree and browsers (in parallel)
+        env:
+          LIGHTHOUSE: ${{ inputs.lighthouse }}
+        run: |
+          set -- 'Database (db:fresh and data:seed)' \
+            'pnpm db:fresh --app gallery --suffix "$DB_SUFFIX" && pnpm data:seed --app gallery' \
+            'The build (artifact)' \
+            'mkdir -p "$RUNNER_TEMP/artifact" && tar -C "$RUNNER_TEMP/artifact" -xf "$RUNNER_TEMP/gallery-build.tar"'
+          if [ "$LIGHTHOUSE" != 'true' ]; then
+            set -- "$@" 'Playwright browsers' 'bash .github/scripts/playwright-browsers.sh'
+          fi
+          bash .github/scripts/run-parallel.sh "$@"
+
+      # Chromium resolves *.localhost to loopback by itself; Node's resolver (the `request`
+      # fixture's) is mapped here.
+      - name: Map gallery.localhost to loopback
+        run: echo '127.0.0.1 gallery.localhost' | sudo tee -a /etc/hosts
+
+      # Per job, random, masked: the revalidate and cron bearers.
+      - name: The server's keys
+        run: |
+          for name in REVALIDATE_SECRET CRON_SECRET; do
+            value="$(openssl rand -hex 32)"
+            echo "::add-mask::$value"
+            echo "$name=$value" >> "$GITHUB_ENV"
+          done
+
+      - name: Start the gallery (its own host, its own database)
+        env:
+          SERVER_APP: gallery
+          SERVER_MEDIA_DIR: ${{ github.workspace }}/engine/packages/cms-gallery/media
+        run: >-
+          bash .github/scripts/start-server.sh gallery "$RUNNER_TEMP/artifact/gallery" "$E2E_PORT"
+          "indies_gallery_$DB_SUFFIX"
+          "REVALIDATE_SECRET=$REVALIDATE_SECRET" "CRON_SECRET=$CRON_SECRET"
+          TURNSTILE_SITE_KEY=1x00000000000000000000AA
+          TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+
+      - name: Playwright (the gallery app)
+        if: ${{ !inputs.lighthouse }}
+        run: pnpm test:e2e:gallery
+
+      - name: Lighthouse budgets (lighthouserc.gallery.json)
+        if: ${{ inputs.lighthouse }}
+        run: pnpm exec lhci autorun --config=./lighthouserc.gallery.json
+
+      - name: Server log
+        if: always()
+        run: |
+          for log in "$RUNNER_TEMP"/servers/*.log; do
+            [ -e "$log" ] || continue
+            echo "::group::$(basename "$log")"
+            cat "$log"
+            echo "::endgroup::"
+          done
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ inputs.lighthouse && always() }}
+        with:
+          name: lighthouse-gallery
+          path: .lighthouseci/
+          retention-days: 7
+          include-hidden-files: true
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ !inputs.lighthouse && failure() }}
+        with:
+          name: playwright-report-gallery
+          path: |
+            playwright-report/
+            ${{ runner.temp }}/servers/*.log
+          retention-days: 7

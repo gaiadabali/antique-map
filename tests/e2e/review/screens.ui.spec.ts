@@ -2,7 +2,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-import en from '../../../engine/apps/web/src/sites/gallery/lexicon/en.json' with { type: 'json' }
+import en from '../../../engine/packages/gallery-site/src/sites/gallery/lexicon/en.json' with { type: 'json' }
 import { GALLERY, SHOP } from './support'
 
 const OUT = 'tests/e2e/review/__screens__'

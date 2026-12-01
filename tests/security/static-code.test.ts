@@ -14,6 +14,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { engineSource, localApiCalls, ROOT, walk } from './support/scan'
+import { IMPORTERS_AND_SEEDS, serving, SKIPS_ACCESS } from './support/serving'
 
 const read = (file: string) => readFileSync(path.join(ROOT, file), 'utf8')
 const source = engineSource()
@@ -32,7 +33,8 @@ describe('no raw HTML sink outside the one reviewed (B1)', () => {
         ),
       )
       .map((file) => file.path)
-    expect(users).toEqual(['engine/apps/web/src/app/(shop)/shop/[locale]/product/[slug]/page.tsx'])
+    // The product page moved into the shop's pages package (TASKS.md 23.3); both shop apps mount it.
+    expect(users).toEqual(['engine/packages/storefront/src/pages/product.tsx'])
   })
 
   it('has no eval, no Function constructor and no string timers in app code', () => {
@@ -46,13 +48,10 @@ describe('no raw HTML sink outside the one reviewed (B1)', () => {
 describe('every Local API call that serves a request says whether access applies (R4)', () => {
   const calls = localApiCalls(source)
 
-  it('has none without an explicit overrideAccess in the app or the HTTP package', () => {
+  it('has none without an explicit overrideAccess in an app or a request-serving package', () => {
     const silent = calls
       .filter((call) => call.overrideAccess === undefined)
-      .filter(
-        (call) =>
-          call.path.startsWith('engine/apps/') || call.path.startsWith('engine/packages/http/'),
-      )
+      .filter((call) => serving(call.path))
     expect(silent).toEqual([])
   })
 
@@ -62,12 +61,20 @@ describe('every Local API call that serves a request says whether access applies
         calls
           .filter((call) => call.overrideAccess === undefined)
           .map((call) => call.path)
-          .map((file) =>
-            file.replace(/^(engine\/packages\/cms\/src\/(?:import|seed))\/.*$/, '$1/'),
-          ),
+          .map((file) => file.replace(IMPORTERS_AND_SEEDS, '$1/')),
       ),
     ].sort()
-    expect(files).toEqual(['engine/packages/cms/src/import/', 'engine/packages/cms/src/seed/'])
+    // Each CMS's importer and seed (PLAN-V2 §3: cms-core's shared engine, the shop's and the
+    // gallery's own), and the shop pages' seed: run by a person, never by a request.
+    expect(files).toEqual([
+      'engine/packages/cms-core/src/import/',
+      'engine/packages/cms-core/src/seed/',
+      'engine/packages/cms-gallery/src/import/',
+      'engine/packages/cms-gallery/src/seed/',
+      'engine/packages/cms-shop/src/import/',
+      'engine/packages/cms-shop/src/seed/',
+      'engine/packages/storefront/src/server/shop/pages/seed/',
+    ])
   })
 
   it('lists the files that skip access on purpose, so a new one is a decision', () => {
@@ -76,22 +83,9 @@ describe('every Local API call that serves a request says whether access applies
       .filter((file) => /overrideAccess:\s*true/.test(code(file.text)))
       .map((file) => file.path)
       .sort()
-    // The request-serving ones (apps/web, packages/http) are each a server-written record or a
-    // token-gated read; their headers say why (SECURITY.md §2.2, R4).
-    const serving = files.filter(
-      (file) => file.startsWith('engine/apps/') || file.startsWith('engine/packages/http/'),
-    )
-    expect(serving).toEqual([
-      'engine/apps/web/src/server/analytics/collect.ts',
-      'engine/apps/web/src/server/chat/adapters/payload-catalogue.ts',
-      'engine/apps/web/src/server/chat/adapters/payload-store.ts',
-      'engine/apps/web/src/server/leads/adapters.ts',
-      'engine/apps/web/src/server/shop/tracking/tracking-query.ts',
-      'engine/apps/web/src/server/site-settings.ts',
-      'engine/packages/http/src/health/payload-ports.ts',
-      'engine/packages/http/src/legacy/redirect-map.ts',
-      'engine/packages/http/src/track/driver-image/payload-driver-image.ts',
-    ])
+    // The request-serving ones (the apps and the packages they mount) are each a server-written
+    // record or a token-gated read; their headers say why (SECURITY.md §2.2, R4).
+    expect(files.filter(serving)).toEqual(SKIPS_ACCESS)
   })
 })
 
@@ -110,29 +104,42 @@ describe('no public build-time variable (K2)', () => {
 })
 
 describe('outbound requests go to listed hosts, with a timeout (S1, S3)', () => {
-  const callers = source
-    .filter((file) => /\bfetch\(|(?:\?\?|[:=])\s*fetch\b|globalThis\.fetch/.test(code(file.text)))
-    .filter((file) => !file.path.startsWith('engine/packages/migrate/')) // the offline importer, run by a person
-    // browser code: same-origin paths
-    .filter(
-      (file) =>
-        !/\/(shared\/(beacon|chat)|sites\/|packages\/chat\/src\/client\/|packages\/ui\/src\/beacon\/)|-client\.jsx$/.test(
-          file.path,
-        ),
+  const fetchers = source.filter((file) =>
+    /\bfetch\(|(?:\?\?|[:=])\s*fetch\b|globalThis\.fetch/.test(code(file.text)),
+  )
+  // Browser code (a 'use client' module, or a folder only the browser loads) asks its own origin.
+  const browser = (file: { path: string; text: string }) =>
+    /^\s*['"]use client['"]/.test(file.text) ||
+    /\/(shared\/(beacon|chat)|sites\/|packages\/chat\/src\/client\/|packages\/ui\/src\/beacon\/)|-client\.jsx$/.test(
+      file.path,
     )
+  const callers = fetchers
+    // Workstation tools, run by a person: the offline importer, the gallery seed's master upload.
+    .filter((file) => !/^engine\/packages\/(migrate\/|cms-gallery\/src\/seed\/)/.test(file.path))
+    .filter((file) => !browser(file))
   const server = callers.map((file) => file.path).sort()
 
-  it('server-side fetches are exactly the geocoder, Turnstile, Midtrans, the admin image reader and the cache poster', () => {
+  it('server-side fetches are exactly the geocoder, Turnstile, Midtrans, the admin image reader, the cache poster and the shop’s gallery client', () => {
     expect(server).toEqual(
       [
-        'engine/apps/web/src/server/chat/adapters/turnstile.ts',
-        'engine/apps/web/src/server/shop/checkout/geocode.ts',
+        'engine/packages/site/src/leads/turnstile.ts',
+        'engine/packages/storefront/src/server/shop/checkout/geocode.ts',
         'engine/apps/web/src/app/(payload)/admin/ai/images.ts',
         'engine/packages/cache/src/post.ts',
-        'engine/packages/cms/src/shop/payments/snap.ts',
+        'engine/packages/cms-shop/src/shop/payments/snap.ts',
         'engine/packages/http/src/track/driver-image/route.ts',
+        // The gallery's public read API, at GALLERY_ORIGIN from config, never from a request.
+        'engine/apps/shop/src/originals/client.ts',
       ].sort(),
     )
+  })
+
+  it('browser code fetches its own origin only: no absolute URL in a fetch', () => {
+    const absolute = fetchers
+      .filter(browser)
+      .filter((file) => /fetch\(\s*['"`]\s*(?:https?:)?\/\//.test(code(file.text)))
+      .map((file) => file.path)
+    expect(absolute).toEqual([])
   })
 
   it('every host named in those files is on the allow-list', () => {
@@ -163,8 +170,8 @@ describe('outbound requests go to listed hosts, with a timeout (S1, S3)', () => 
 
   it('the geocoder and Turnstile follow no redirect and have a 5 second budget (S3, F-07)', () => {
     for (const path of [
-      'engine/apps/web/src/server/shop/checkout/geocode.ts',
-      'engine/apps/web/src/server/chat/adapters/turnstile.ts',
+      'engine/packages/storefront/src/server/shop/checkout/geocode.ts',
+      'engine/packages/site/src/leads/turnstile.ts',
     ]) {
       const text = code(source.find((file) => file.path === path)!.text)
       expect(text, path).toContain("redirect: 'error'")
@@ -204,7 +211,9 @@ describe('logs carry no request body or personal data (L1, L2)', () => {
 
   it('the notifier’s "no shop origin" line logs the order id and the notification kind only (F-08)', () => {
     // `to` is the order status the notice is for, never the buyer's address.
-    const notify = source.find((file) => file.path.endsWith('shop/notify/index.ts'))!
+    const notify = source.find(
+      (f) => f.path === 'engine/packages/cms-shop/src/shop/notify/index.ts',
+    )!
     expect(code(notify.text)).toContain('${to} notification not sent')
     expect(code(notify.text)).not.toContain('email not sent')
   })

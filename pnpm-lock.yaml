@@ -56,6 +56,88 @@ importers:
         specifier: 5.0.1
         version: 5.0.1(@types/node@26.6.3)(vite@8.3.0(@types/node@26.6.3)(esbuild@0.28.2)(sass@1.77.4)(tsx@4.22.4))
 
+  engine/apps/gallery:
+    dependencies:
+      '@engine/cache':
+        specifier: workspace:*
+        version: link:../../packages/cache
+      '@engine/chat':
+        specifier: workspace:*
+        version: link:../../packages/chat
+      '@engine/cms-core':
+        specifier: workspace:*
+        version: link:../../packages/cms-core
+      '@engine/cms-gallery':
+        specifier: workspace:*
+        version: link:../../packages/cms-gallery
+      '@engine/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@engine/gallery-site':
+        specifier: workspace:*
+        version: link:../../packages/gallery-site
+      '@engine/http':
+        specifier: workspace:*
+        version: link:../../packages/http
+      '@engine/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
+      '@engine/media':
+        specifier: workspace:*
+        version: link:../../packages/media
+      '@engine/site':
+        specifier: workspace:*
+        version: link:../../packages/site
+      '@engine/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@engine/view-models':
+        specifier: workspace:*
+        version: link:../../packages/view-models
+      '@payloadcms/next':
+        specifier: 3.90.2
+        version: 3.90.2(@types/react@19.3.0)(graphql@16.11.0)(monaco-editor@0.57.0)(next@16.4.6(@playwright/test@1.56.1)(@types/node@26.6.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.77.4))(payload@3.90.2(graphql@16.11.0)(typescript@5.9.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@5.9.3)
+      '@payloadcms/storage-s3':
+        specifier: 3.90.2
+        version: 3.90.2(@types/react@19.3.0)(monaco-editor@0.57.0)(next@16.4.6(@playwright/test@1.56.1)(@types/node@26.6.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.77.4))(payload@3.90.2(graphql@16.11.0)(typescript@5.9.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@5.9.3)
+      '@payloadcms/ui':
+        specifier: 3.90.2
+        version: 3.90.2(@types/react@19.3.0)(monaco-editor@0.57.0)(next@16.4.6(@playwright/test@1.56.1)(@types/node@26.6.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.77.4))(payload@3.90.2(graphql@16.11.0)(typescript@5.9.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@5.9.3)
+      graphql:
+        specifier: 16.11.0
+        version: 16.11.0
+      next:
+        specifier: 16.4.6
+        version: 16.4.6(@playwright/test@1.56.1)(@types/node@26.6.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.77.4)
+      payload:
+        specifier: 3.90.2
+        version: 3.90.2(graphql@16.11.0)(typescript@5.9.3)
+      react:
+        specifier: 19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: 19.3.0
+        version: 19.3.0(react@19.3.0)
+      server-only:
+        specifier: 0.0.1
+        version: 0.0.1
+      sharp:
+        specifier: 0.35.5
+        version: 0.35.5(@types/node@26.6.3)
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.3
+        version: 26.6.3
+      '@types/react':
+        specifier: 19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
   engine/apps/shop:
     dependencies:
       '@engine/cache':
@@ -152,12 +234,18 @@ importers:
       '@engine/cms':
         specifier: workspace:*
         version: link:../../packages/cms
+      '@engine/cms-gallery':
+        specifier: workspace:*
+        version: link:../../packages/cms-gallery
       '@engine/cms-shop':
         specifier: workspace:*
         version: link:../../packages/cms-shop
       '@engine/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@engine/gallery-site':
+        specifier: workspace:*
+        version: link:../../packages/gallery-site
       '@engine/http':
         specifier: workspace:*
         version: link:../../packages/http
@@ -295,6 +383,9 @@ importers:
       '@engine/cms-core':
         specifier: workspace:*
         version: link:../cms-core
+      '@engine/cms-gallery':
+        specifier: workspace:*
+        version: link:../cms-gallery
       '@engine/cms-shop':
         specifier: workspace:*
         version: link:../cms-shop
@@ -400,6 +491,67 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
 
+  engine/packages/cms-gallery:
+    dependencies:
+      '@engine/cache':
+        specifier: workspace:*
+        version: link:../cache
+      '@engine/cms-core':
+        specifier: workspace:*
+        version: link:../cms-core
+      '@engine/config':
+        specifier: workspace:*
+        version: link:../config
+      '@engine/media':
+        specifier: workspace:*
+        version: link:../media
+      '@payloadcms/db-postgres':
+        specifier: 3.90.2
+        version: 3.90.2(payload@3.90.2(graphql@16.11.0)(typescript@5.9.3))
+      '@payloadcms/email-nodemailer':
+        specifier: 3.90.2
+        version: 3.90.2(payload@3.90.2(graphql@16.11.0)(typescript@5.9.3))
+      '@payloadcms/next':
+        specifier: 3.90.2
+        version: 3.90.2(@types/react@19.3.0)(graphql@16.11.0)(monaco-editor@0.57.0)(next@16.4.6(@playwright/test@1.56.1)(@types/node@26.6.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.77.4))(payload@3.90.2(graphql@16.11.0)(typescript@5.9.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@5.9.3)
+      '@payloadcms/storage-s3':
+        specifier: 3.90.2
+        version: 3.90.2(@types/react@19.3.0)(monaco-editor@0.57.0)(next@16.4.6(@playwright/test@1.56.1)(@types/node@26.6.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.77.4))(payload@3.90.2(graphql@16.11.0)(typescript@5.9.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@5.9.3)
+      '@payloadcms/ui':
+        specifier: 3.90.2
+        version: 3.90.2(@types/react@19.3.0)(monaco-editor@0.57.0)(next@16.4.6(@playwright/test@1.56.1)(@types/node@26.6.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.77.4))(payload@3.90.2(graphql@16.11.0)(typescript@5.9.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@5.9.3)
+      graphql:
+        specifier: 16.11.0
+        version: 16.11.0
+      nodemailer:
+        specifier: 9.1.1
+        version: 9.1.1
+      payload:
+        specifier: 3.90.2
+        version: 3.90.2(graphql@16.11.0)(typescript@5.9.3)
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.3
+        version: 26.6.3
+      '@types/nodemailer':
+        specifier: 8.0.2
+        version: 8.0.2
+      next:
+        specifier: 16.4.6
+        version: 16.4.6(@playwright/test@1.56.1)(@types/node@26.6.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.77.4)
+      prettier:
+        specifier: 3.9.9
+        version: 3.9.9
+      react:
+        specifier: 19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: 19.3.0
+        version: 19.3.0(react@19.3.0)
+      vitest:
+        specifier: 5.0.1
+        version: 5.0.1(@types/node@26.6.3)(vite@8.3.0(@types/node@26.6.3)(esbuild@0.28.2)(sass@1.77.4)(tsx@4.22.4))
+
   engine/packages/cms-shop:
     dependencies:
       '@engine/cache':
@@ -470,6 +622,76 @@ importers:
       '@types/node':
         specifier: 26.6.3
         version: 26.6.3
+
+  engine/packages/gallery-site:
+    dependencies:
+      '@engine/cache':
+        specifier: workspace:*
+        version: link:../cache
+      '@engine/chat':
+        specifier: workspace:*
+        version: link:../chat
+      '@engine/cms':
+        specifier: workspace:*
+        version: link:../cms
+      '@engine/cms-core':
+        specifier: workspace:*
+        version: link:../cms-core
+      '@engine/cms-gallery':
+        specifier: workspace:*
+        version: link:../cms-gallery
+      '@engine/config':
+        specifier: workspace:*
+        version: link:../config
+      '@engine/http':
+        specifier: workspace:*
+        version: link:../http
+      '@engine/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@engine/media':
+        specifier: workspace:*
+        version: link:../media
+      '@engine/site':
+        specifier: workspace:*
+        version: link:../site
+      '@engine/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@engine/view-models':
+        specifier: workspace:*
+        version: link:../view-models
+      openseadragon:
+        specifier: 6.1.1
+        version: 6.1.1
+      payload:
+        specifier: 3.90.2
+        version: 3.90.2(graphql@16.11.0)(typescript@5.9.3)
+      server-only:
+        specifier: 0.0.1
+        version: 0.0.1
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.3
+        version: 26.6.3
+      '@types/react':
+        specifier: 19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      next:
+        specifier: 16.4.6
+        version: 16.4.6(@playwright/test@1.56.1)(@types/node@26.6.3)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.77.4)
+      react:
+        specifier: 19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: 19.3.0
+        version: 19.3.0(react@19.3.0)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
 
   engine/packages/http:
     dependencies:
@@ -546,9 +768,9 @@ importers:
       '@engine/cms':
         specifier: workspace:*
         version: link:../cms
-      '@engine/cms-shop':
+      '@engine/cms-core':
         specifier: workspace:*
-        version: link:../cms-shop
+        version: link:../cms-core
       '@engine/config':
         specifier: workspace:*
         version: link:../config
@@ -571,6 +793,9 @@ importers:
         specifier: 0.0.1
         version: 0.0.1
     devDependencies:
+      '@engine/cms-shop':
+        specifier: workspace:*
+        version: link:../cms-shop
       '@types/node':
         specifier: 26.6.3
         version: 26.6.3

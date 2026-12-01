@@ -18,7 +18,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { server, startStaffStack, type StaffStack } from '../collections/users/staff.test-support'
 import { runImportFile } from '../import/apply'
-import { antiqueCsv } from './gallery/rows'
+import { antiqueCsv } from '@engine/cms-gallery/seed'
 import { carryMarks, sampleRows, seedLayer } from './run'
 
 type Work = { id: number; stockNumber?: string; publicId?: number; askingPrice?: number }

@@ -166,6 +166,29 @@ export function sisterOrigin(site: SiteKey, env: Env = process.env): string | nu
   return twoSite.ok ? originOf(twoSite.hosts[sister][0], env) : null
 }
 
+/**
+ * Why `site`'s link to its sister would not be drawn, for a boot check, or `null` when it would.
+ * Optional configuration: a malformed `GALLERY_ORIGIN` / `SHOP_ORIGIN` is named (the link would
+ * silently vanish), and so is an absent one in a one-app environment (`SITE_HOSTS`, no two-site
+ * list to fall back on). The caller decides how loud each is.
+ */
+export function sisterOriginProblem(
+  site: SiteKey,
+  env: Env = process.env,
+): { readonly subject: string; readonly message: string; readonly absent: boolean } | null {
+  const sister = otherSite(site)
+  const subject = APP_HOST_VARIABLES.sister[sister]
+  const named = env[subject]?.trim()
+  if (named) {
+    if (bareOrigin(named) !== null) return null
+    const message = `"${named}" is not a bare origin (https, or http on *.localhost; no path or credentials): the ${site} draws no link to the ${sister}`
+    return { subject, message, absent: false }
+  }
+  if (sisterOrigin(site, env) !== null) return null
+  const message = `is not set: the ${site} draws no link to the ${sister} (optional; its origin, e.g. https://<the ${sister}'s canonical host>)`
+  return { subject, message, absent: true }
+}
+
 /** `value` when it is exactly an origin a link may name; `null` otherwise. */
 function bareOrigin(value: string): string | null {
   let url: URL

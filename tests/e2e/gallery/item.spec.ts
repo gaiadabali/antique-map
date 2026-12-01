@@ -21,8 +21,8 @@ import {
   type Page,
 } from '@playwright/test'
 
-import en from '../../../engine/apps/web/src/sites/gallery/lexicon/en.json' with { type: 'json' }
-import id from '../../../engine/apps/web/src/sites/gallery/lexicon/id.json' with { type: 'json' }
+import en from '../../../engine/packages/gallery-site/src/sites/gallery/lexicon/en.json' with { type: 'json' }
+import id from '../../../engine/packages/gallery-site/src/sites/gallery/lexicon/id.json' with { type: 'json' }
 import { createHref } from '../../../engine/packages/config/src/sites/routes/href'
 import { SITES } from '../../../engine/packages/config/src/sites/table'
 import {

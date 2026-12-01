@@ -11,10 +11,10 @@
 //     made with isolation: "worktree"). --out writes the same files under
 //     <dir> instead (same layout), to look before writing.
 //
-// Two apps, two ports (PLAN-V2 §4.4, TASKS.md 24.2.a): besides the root file,
-// each app gets its own .env.local (app-env.mjs) — engine/apps/web (today's
-// app, the gallery's port) and engine/apps/shop (the shop's port) — with its
-// PORT, DATABASE_URL, hosts and generated dev secrets.
+// Two ports per worktree (PLAN-V2 §4.4, TASKS.md 24.2.a, 25.1): besides the root
+// file, each app gets its own .env.local (app-env.mjs) — engine/apps/web (today's
+// app) and engine/apps/gallery on the gallery's port, engine/apps/shop on the
+// shop's — with its PORT, DATABASE_URL, hosts and generated dev secrets.
 //
 // .env.local gets PORT, DB_SUFFIX and — when it has none — a fresh development
 // LINK_TOKEN_KEYS ring (link-keys.mjs, TASKS.md 3.3.b) and

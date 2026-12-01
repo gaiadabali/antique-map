@@ -6,9 +6,25 @@
 #
 # The packed script's SHA-256 goes to stderr: the reviewer and the operator compare it, so
 # what runs is what was reviewed. It runs from any checkout; it contacts nothing.
+#
+# With --app (web|shop|gallery, repeatable) it packs a release tarball instead: one app's
+# standalone build, or several, a subdir each (PLAN-V2 §4.5; TASKS.md 24.4.a, 25.6.a). Without
+# --app it prints the provisioning script, exactly as before. See pack-app.sh:
+#
+#   bash scripts/ops/pack.sh --app gallery --build --out /tmp/release
 set -euo pipefail
 
 OPS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+case "${1:-}" in
+  --app | --build | --out | --name | --keep-stage | -h | --help)
+    exec bash "$OPS_DIR/pack-app.sh" "$@"
+    ;;
+  '') ;;
+  *)
+    echo "pack.sh: no option prints the provisioning script; --app web|shop|gallery packs a release" >&2
+    exit 2
+    ;;
+esac
 ENTRY="$OPS_DIR/helios-provision.sh"
 
 # The storage step's documents (lib/storage.sh), as a function that writes them out on the host:

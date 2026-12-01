@@ -180,6 +180,7 @@ export default defineConfig([
       '**/next-env.d.ts',
       'engine/packages/cms/src/migrations/**',
       'engine/packages/cms-shop/src/migrations/**',
+      'engine/packages/cms-gallery/src/migrations/**',
     ],
     'generated files (regenerated, never edited: PARALLEL-TRACKS.md §2)',
   ),
@@ -244,6 +245,7 @@ export default defineConfig([
     ignores: [
       'engine/packages/cms/**',
       'engine/packages/cms-shop/**',
+      'engine/packages/cms-gallery/**',
       'engine/packages/cms-core/src/admin/**',
     ],
     rules: {
@@ -260,6 +262,7 @@ export default defineConfig([
     files: [
       code('engine/packages/cms'),
       code('engine/packages/cms-shop'),
+      code('engine/packages/cms-gallery'),
       code('engine/packages/cms-core/src/admin'),
     ],
     rules: {

@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { readEnvFile } from '../../../engine/tooling/worktree/env-file.mjs'
-import { localPort } from './local.mjs'
+import { localPort, shopApp } from './local.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '../../..')
@@ -24,10 +24,19 @@ export function paidOrders(storeAId: number, storeBId: number): { mine: number; 
   const suffix = process.env.DB_SUFFIX ?? local.get('DB_SUFFIX')
   const url =
     process.env.E2E_DATABASE_URL ??
-    `postgres://postgres:postgres@127.0.0.1:5432/indies_${suffix ?? ''}`
+    `postgres://postgres:postgres@127.0.0.1:5432/indies_${shopApp() ? 'shop_' : ''}${suffix ?? ''}`
   const out = execFileSync(
     'pnpm',
-    ['--filter', '@engine/cms', 'payload', 'run', script, String(storeAId), String(storeBId)],
+    // The shop app's run writes through cms-shop (`store-panel-fixtures.ts` picks the instance).
+    [
+      '--filter',
+      shopApp() ? '@engine/cms-shop' : '@engine/cms',
+      'payload',
+      'run',
+      script,
+      String(storeAId),
+      String(storeBId),
+    ],
     {
       cwd: root,
       encoding: 'utf8',

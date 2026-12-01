@@ -12,8 +12,9 @@ name: Shop e2e / Lighthouse (reusable)
 #
 # The gallery is not started: `GALLERY_ORIGIN` names a port nothing listens on, so the e2e runs
 # the originals spec in its "gallery down" state (E2E_GALLERY=down: the product page whole, no
-# link). The "gallery up" state needs the gallery's own app and database, and is the gallery app's
-# CI's to add (phase 25).
+# link). The "gallery up" state needs both apps' builds and both seeded databases in one job, which
+# shop.yml and gallery.yml build separately: it runs by hand with .github/scripts/originals-up.sh
+# (both built apps side by side; the link to the gallery's work page, and that page answering 200).
 on:
   workflow_call:
     inputs:

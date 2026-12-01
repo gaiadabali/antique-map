@@ -1,6 +1,6 @@
 /**
  * Today's one importer (DATA.md §3–§5): the shared engine (`@engine/cms-core/import`) bound to every
- * kind this CMS holds — the gallery's antiques (`./plan-antiques`, `./apply-works`) and the shop's
+ * kind this CMS holds — the gallery's antiques (`@engine/cms-gallery/import`) and the shop's
  * products, stores, stock and discounts (`@engine/cms-shop/import`). The seed, the CLI and the
  * tests call these as they always have.
  */
@@ -10,20 +10,14 @@ import {
   type ImportHandlers,
   type RunOptions as EngineRunOptions,
 } from '@engine/cms-core/import/apply'
-import type { WritableRow } from '@engine/cms-core/import/plan'
 import type { ImportKind, ImportReport } from '@engine/cms-core/import/types'
+import { GALLERY_IMPORT_HANDLERS } from '@engine/cms-gallery/import'
 import { SHOP_IMPORT_HANDLERS } from '@engine/cms-shop/import'
-
-import { applyWork } from './apply-works'
-import { planAntiqueRow } from './plan-antiques'
 
 export { freshReq, type UpsertContext, type UpsertResult } from '@engine/cms-core/import/apply'
 
 export const IMPORT_HANDLERS: ImportHandlers = {
-  antiques: {
-    plan: planAntiqueRow,
-    apply: (ctx, planned) => applyWork(ctx, planned as WritableRow & { collection: 'works' }),
-  },
+  ...GALLERY_IMPORT_HANDLERS,
   ...SHOP_IMPORT_HANDLERS,
 }
 

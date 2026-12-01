@@ -41,7 +41,7 @@ key() {
   sum="$(git ls-files -s -- \
     engine/packages/cms-shop engine/packages/cms-core engine/packages/cache \
     engine/packages/config engine/packages/media engine/packages/storefront \
-    engine/packages/cms/src/seed/gallery/data/images/2-5.jpg tests/e2e/admin/accounts.ts \
+    engine/packages/cms-gallery/src/seed/gallery/data/images/2-5.jpg tests/e2e/admin/accounts.ts \
     engine/tooling/db package.json pnpm-lock.yaml \
     .github/scripts/shop-e2e-db.sh .github/scripts/shop-e2e-fixtures.ts \
     ':!:*.test.*' ':!:*.test-support.*' | sha256sum | cut -c1-40)"
