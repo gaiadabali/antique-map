@@ -41,6 +41,11 @@
   scroll-behavior: smooth;
 }
 
+/* Keyboard focus never glides (the shell's rule in site.css, which this one would outweigh). */
+:global(html[data-site]):has(.page):has(:focus-visible) {
+  scroll-behavior: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :global(html[data-site]):has(.page) {
     scroll-behavior: auto;

@@ -16,8 +16,8 @@ import { describe, expect, it } from 'vitest'
 
 import { LeadSourceBlock } from '../../engine/packages/cms/src/admin/leads/source-block'
 import { LeadsInboxViewBody } from '../../engine/packages/cms/src/admin/leads/inbox-body'
-import { jsonLdScript } from '../../engine/apps/web/src/server/seo/json-ld'
-import { LEAD_LIMITS, parseLeadInput } from '../../engine/apps/web/src/server/leads/input'
+import { jsonLdScript } from '../../engine/packages/site/src/seo/json-ld'
+import { LEAD_LIMITS, parseLeadInput } from '../../engine/packages/site/src/leads/input'
 
 /** Markup that runs script if it ever reaches a page as HTML. */
 const HOSTILE = [
