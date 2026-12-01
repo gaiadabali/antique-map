@@ -15,7 +15,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 import { ACCOUNTS } from './accounts'
 import { signIn } from './admin'
-import { sql } from './local.mjs'
+import { shopApp, sql } from './local.mjs'
 
 const WIDTHS = [390, 1280] as const
 /**
@@ -102,7 +102,9 @@ test('the owner’s screens', async ({ page }) => {
   test.setTimeout(600_000)
   await signIn(page, ACCOUNTS.owner.email)
   const product = sql("SELECT id FROM products WHERE _status = 'published' ORDER BY id LIMIT 1")
-  const home = sql("SELECT id FROM pages WHERE slug = 'home' AND site = 'shop'")
+  // The shop app's pages are all the shop's: cms-shop has no `site` column.
+  const shopPages = shopApp() ? 'TRUE' : "site = 'shop'"
+  const home = sql(`SELECT id FROM pages WHERE slug = 'home' AND ${shopPages}`)
   const shots: [string, string, ((p: Page) => Promise<void>)?][] = [
     [
       'dashboard-owner',

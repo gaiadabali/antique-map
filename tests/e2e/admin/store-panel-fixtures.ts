@@ -25,8 +25,10 @@ async function main(): Promise<void> {
     throw new Error('store-panel-fixtures: usage: <storeAId> <storeBId>')
   }
   // Deferred: the config reads the environment as it loads.
-  const { cms } = await import('../../../engine/packages/cms/src/instance')
-  const payload = (await cms()) as unknown as Api
+  // The shop app's run (E2E_APP=shop, `local.mjs`) writes into cms-shop's own database.
+  const payload = (process.env.E2E_APP === 'shop'
+    ? await (await import('../../../engine/packages/cms-shop/src/instance')).shopCms()
+    : await (await import('../../../engine/packages/cms/src/instance')).cms()) as unknown as Api
 
   // A product without variants: a variant product's stock row needs its SKU (27.2's editor spec
   // leaves variant products in the same database).

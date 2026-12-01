@@ -13,7 +13,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 import { signIn } from './admin'
 import { ACCOUNTS } from './accounts'
-import { sql } from './local.mjs'
+import { shopApp, sql } from './local.mjs'
 
 test.describe.configure({ mode: 'serial' })
 
@@ -83,7 +83,9 @@ test('the owner: Today, the menu, Header, Footer, staff and folded editors', asy
   await signIn(page, ACCOUNTS.owner.email)
   const discount = sql(`SELECT id FROM discounts ORDER BY id LIMIT 1`)
   const media = sql(`SELECT id FROM media ORDER BY id LIMIT 1`)
-  const pageId = sql(`SELECT id FROM pages WHERE site = 'shop' ORDER BY id LIMIT 1`)
+  // The shop app's pages are all the shop's: cms-shop has no `site` column.
+  const shopPages = shopApp() ? 'TRUE' : "site = 'shop'"
+  const pageId = sql(`SELECT id FROM pages WHERE ${shopPages} ORDER BY id LIMIT 1`)
   const store = sql(`SELECT id FROM stores ORDER BY id LIMIT 1`)
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: width < 600 ? 844 : 800 })
