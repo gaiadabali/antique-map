@@ -21,6 +21,8 @@ coverage/
 .eslintcache
 .vite/
 .vitest/
+# Release tarballs `scripts/ops/pack.sh --app …` writes by default (never committed).
+/release/
 
 # The local upload bucket's disk (registries/storage.ts falls back to it when no bucket is set): runtime data.
 # Run from the repo root (vitest, a seed), the fallback writes to ./media/ instead. Never commit it:
@@ -28,7 +30,9 @@ coverage/
 # committed file breaks every db test that looks a seeded picture up by its name.
 engine/packages/cms/media/
 engine/packages/cms-shop/media/
+engine/packages/cms-gallery/media/
 engine/apps/shop/media/
+engine/apps/gallery/media/
 /media/
 
 # Environment files: secrets never go into the repo (CONVENTIONS.md §13).
@@ -88,3 +92,9 @@ design-files/
 
 # Payload's local-disk uploads when no S3 is set (tests before 2026-10-22 wrote here): never committed.
 /media/
+
+# Evidence the admin and shop e2e write on every run (3.6, 7.2, shop payment): kept out of the repo
+# since be1af22c; the gate reports that matter are committed by hand.
+/docs/gates/3.6/
+/docs/gates/7.2/
+/docs/gates/shop-payment/

@@ -4,6 +4,10 @@ DEPLOYMENT.md §2–§3 is the design; this is the record and the runbook. Rewri
 3.1. The first provisioning (5.1, 2026-10-01) and 8.5's storage work made a two-app host. Task 3.1 replaces it
 with one site, `uindies`, serving both hostnames.
 
+> **Plan v2.** The gallery's own site (TASKS.md 25.6) and the shop's (24.4) — a site, process, database,
+> backup, bucket and key per app — are [per-app-staging.md](per-app-staging.md). This page stays the record of
+> today's one site until phase 26 retires it.
+
 ## The target (DEPLOYMENT.md §2)
 
 |                         |                                                                                                                                                                                                                    |
