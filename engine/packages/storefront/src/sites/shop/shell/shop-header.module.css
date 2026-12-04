@@ -84,40 +84,33 @@
   min-block-size: 0;
 }
 
+/* The right: the languages | search and the bag | the icons, each group after the first opening
+   with a thin upright rule. Every item is a 44 px target with its glyph centred, so the row is
+   pulled into the gutter by the last target's spare room: the last glyph lines up with the gutter. */
 .right {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  margin-inline-end: calc(-1 * var(--space-3));
+}
+
+.tools,
+.social {
   display: flex;
   align-items: center;
   gap: var(--space-2);
 }
 
-.locales {
-  margin-inline-end: var(--space-3);
-}
-
-.locales :global(.site-locales) ul,
-.drawerLocales :global(.site-locales) ul {
-  gap: var(--space-3);
-}
-
-.locales :global(.site-locales) a,
-.drawerLocales :global(.site-locales) a {
-  padding-inline: 0;
-  font: var(--shop-text-caps);
-  letter-spacing: var(--shop-tracking-caps);
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-.locales :global(.site-locales) a[aria-current='true'],
-.drawerLocales :global(.site-locales) a[aria-current='true'] {
-  font-weight: 700;
-}
-
-.locales :global(.site-locales) a:not([aria-current='true']):hover,
-.drawerLocales :global(.site-locales) a:not([aria-current='true']):hover {
-  text-decoration: underline;
-  text-underline-offset: 0.45em;
+/* The rule sits about 20 px from the glyphs on either side: its own space before it, and after it
+   the group's gap and the next target's spare room. */
+.tools::before,
+.social::before {
+  content: '';
+  flex: none;
+  inline-size: var(--rule-hair);
+  block-size: 1rem;
+  margin-inline-start: var(--space-2);
+  background: var(--color-border-strong);
 }
 
 .burger,
@@ -142,10 +135,16 @@
   background: currentColor;
 }
 
+/* On a phone the languages and icons are in the drawer: the header keeps search and the bag. */
 @media (max-width: 56.25rem) {
   .nav,
-  .locales {
+  .locales,
+  .social {
     display: none;
+  }
+
+  .tools::before {
+    content: none;
   }
 
   .burger {

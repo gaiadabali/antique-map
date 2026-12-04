@@ -15,11 +15,12 @@ import type { ReactNode } from 'react'
 import { ChatLauncher } from '@engine/chat/client/launcher'
 import { ChatPageProvider } from '@engine/chat/client/page-context'
 import { chatPanelText, suggestedStarts } from '@engine/chat/client/panel-text'
+import type { ShellMessageKey } from '@engine/i18n/shell'
 import {
   Announcement,
   BrandLink,
   chatContact,
-  LocaleSwitcher,
+  localeLinks,
   type ShellFrame,
 } from '@engine/site/shell'
 import { loadSiteSettings } from '@engine/site/site-settings'
@@ -27,7 +28,9 @@ import { loadSiteSettings } from '@engine/site/site-settings'
 import { loadShopNavigation } from '../server/shop/pages/navigation/load'
 import { announcementLive } from '../server/shop/pages/navigation/resolve'
 import { previewReader } from '../server/shop/pages/preview'
-import { ContactStrip } from '../sites/shop/shell/contact-strip'
+import { contactIconLinks } from '../sites/shop/shell/contact-icons'
+import { ContactStrip, contactLinesOf } from '../sites/shop/shell/contact-strip'
+import { LocaleLinks, LocaleMenu } from '../sites/shop/shell/locale-menu'
 import { PreviewBar } from '../sites/shop/shell/preview-bar'
 import { ShopFooter } from '../sites/shop/shell/shop-footer'
 import { ShopHeaderSlot } from '../sites/shop/shell/shop-header-slot'
@@ -41,14 +44,25 @@ type Props = {
 
 export async function ShopShell({ shell, t, children }: Props) {
   const locale = shell.locale as SiteLocale
-  const [settings, nav, reader] = await Promise.all([
+  const [settings, nav, reader, links] = await Promise.all([
     loadSiteSettings('shop', locale),
     loadShopNavigation(locale),
     previewReader(),
+    localeLinks(shell, { stay: true }),
   ])
   // Judged now, per request, never inside a cache entry: a dated announcement starts and ends on time.
   const announcement = announcementLive(nav.announcement, new Date()) ? nav.announcement : null
   const chatText = chatPanelText(locale, 'shop')
+  const newTab = (label: string) => t('shell.newTab', { label })
+  const languages = links.map((link) => ({
+    ...link,
+    name: t(`shell.locale.${link.locale}` as ShellMessageKey),
+  }))
+  // The header's icons: the owner's accounts, then WhatsApp (the contact bar's, before the one row).
+  const icons = contactIconLinks(
+    settings.social,
+    contactLinesOf(settings.contact, locale).find((line) => line.key === 'whatsapp'),
+  )
   return (
     <ChatPageProvider>
       <a className="skip-link" href="#main">
@@ -56,19 +70,15 @@ export async function ShopShell({ shell, t, children }: Props) {
       </a>
       {reader !== null ? <PreviewBar locale={locale} /> : null}
       <Announcement text={announcement?.text ?? null} link={announcement?.link} t={t} />
-      {/* The contact at the top of every page, in the menu and in the footer (TASKS.md 28.2); the
-          bar also carries the footer's icons and stays at the top (the design pass). */}
-      <ContactStrip
-        contact={settings.contact}
-        locale={locale}
-        variant="bar"
-        social={settings.social}
-        newTab={(label) => t('shell.newTab', { label })}
-      />
+      {/* One header row (the UI/UX revision of 2026-12-04): the contact bar above it is gone, its
+          icons beside the bag. The contact stays in the phone's menu and the footer (TASKS.md 28.2). */}
       <ShopHeaderSlot
         locale={shell.locale}
         logo={<BrandLink shell={shell} t={t} src={nav.logo.light} />}
-        locales={<LocaleSwitcher shell={shell} t={t} />}
+        locales={<LocaleMenu options={languages} label={t('shell.languages')} />}
+        drawerLocales={<LocaleLinks options={languages} label={t('shell.languages')} />}
+        icons={icons}
+        newTab={newTab}
         menu={nav.menu}
         contact={
           <ContactStrip
@@ -76,7 +86,7 @@ export async function ShopShell({ shell, t, children }: Props) {
             locale={locale}
             variant="menu"
             social={settings.social}
-            newTab={(label) => t('shell.newTab', { label })}
+            newTab={newTab}
           />
         }
         t={t}

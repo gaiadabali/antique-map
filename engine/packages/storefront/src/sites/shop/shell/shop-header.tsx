@@ -2,11 +2,14 @@
 
 /**
  * The shop's header (the redesign of 2026-10-20, the handoff's Poster Club skeleton): three equal
- * columns — the links in small capitals at the left, the stacked logo dead centre, the languages,
- * search and the bag at the right — sticky, with a hairline under it, white on every page, the
- * home's hero included (the design pass: one header, no clear variant). On a phone the links and
- * languages move into a full-screen drawer behind the menu button, which slides in from the left
- * and back out when closed (it stays mounted until its exit has played). Every word arrives as a prop.
+ * columns — the links in small capitals at the left, the stacked logo dead centre, and at the right
+ * three groups split by thin upright rules: the languages (a code with a chevron, `./locale-menu`),
+ * search and the bag, then the owner's accounts as icons (the UI/UX revision of 2026-12-04: one
+ * header row, the contact bar above it gone) — sticky, with a hairline under it, white on every
+ * page, the home's hero included (the design pass: one header, no clear variant). On a phone the
+ * links, languages and icons move into a full-screen drawer behind the menu button, which slides in
+ * from the left and back out when closed (it stays mounted until its exit has played). Every word
+ * arrives as a prop.
  */
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
@@ -30,12 +33,17 @@ const away = (link: ShopNavLink) =>
 type Props = {
   readonly logo: ReactNode
   readonly links: readonly ShopNavLink[]
+  /** The header's languages (`./locale-menu`). */
   readonly locales: ReactNode
+  /** The drawer's languages; the header's when none is given. */
+  readonly drawerLocales?: ReactNode
   /** The contact details, in the phone's menu (TASKS.md 28.2). */
   readonly contact?: ReactNode
   /** The search toggle (`./search-bar`). */
   readonly search: ReactNode
   readonly bag: ReactNode
+  /** The owner's accounts as icons, beside the bag (`./contact-icons`). */
+  readonly social?: ReactNode
   readonly navLabel: string
   readonly openLabel: string
   readonly closeLabel: string
@@ -46,9 +54,11 @@ export function ShopHeader({
   logo,
   links,
   locales,
+  drawerLocales,
   contact,
   search,
   bag,
+  social,
   navLabel,
   openLabel,
   closeLabel,
@@ -125,8 +135,11 @@ export function ShopHeader({
       <div className={styles.logo}>{logo}</div>
       <div className={styles.right}>
         <div className={styles.locales}>{locales}</div>
-        {search}
-        {bag}
+        <div className={styles.tools}>
+          {search}
+          {bag}
+        </div>
+        {social ? <div className={styles.social}>{social}</div> : null}
       </div>
 
       {mounted && (
@@ -172,7 +185,7 @@ export function ShopHeader({
             </ul>
           </nav>
           {contact}
-          <div className={styles.drawerLocales}>{locales}</div>
+          <div className={styles.drawerLocales}>{drawerLocales ?? locales}</div>
         </div>
       )}
     </header>

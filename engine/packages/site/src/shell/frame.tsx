@@ -58,27 +58,47 @@ export function BrandLink({
   )
 }
 
-export async function LocaleSwitcher({ shell, t }: { shell: ShellFrame; t: ShellT }) {
+/** One language as the switcher links it: the same page in that language, the current one marked. */
+export type LocaleLink = {
+  readonly locale: LocaleCode
+  readonly href: string
+  readonly current: boolean
+}
+
+/**
+ * The site's languages, each linking the visitor's page in it (the home when the page has no name).
+ * The current language links its home, as the switcher always drew it, unless `stay` keeps it on
+ * the visitor's page (a list the visitor opens to choose from, where choosing the current one stays).
+ */
+export async function localeLinks(
+  shell: ShellFrame,
+  { stay = false }: { readonly stay?: boolean } = {},
+): Promise<readonly LocaleLink[]> {
   const current = shell.locales.find((each) => each.current)?.locale ?? shell.locale
-  const hrefs = await Promise.all(
+  return Promise.all(
     shell.locales.map(async ({ locale, href: homeHref }) => ({
       locale,
+      current: locale === current,
       href:
-        locale === current
+        locale === current && !stay
           ? homeHref
           : await keptPathHref(shell.site.key, locale as SiteLocale, homeHref),
     })),
   )
+}
+
+export async function LocaleSwitcher({ shell, t }: { shell: ShellFrame; t: ShellT }) {
+  const hrefs = await localeLinks(shell)
   return (
     <nav className="site-locales" aria-label={t('shell.languages')}>
       <ul>
-        {hrefs.map(({ locale, href }) => (
+        {hrefs.map(({ locale, href, current }) => (
           <li key={locale}>
             <a
               href={href}
               hrefLang={locale}
               lang={locale}
-              aria-current={locale === current ? 'true' : undefined}
+              aria-current={current ? 'true' : undefined}
             >
               {t(`shell.locale.${locale}` as ShellMessageKey)}
             </a>

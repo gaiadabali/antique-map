@@ -1,0 +1,50 @@
+/* The shop header's icons for the owner's accounts (`./shop-header-slot`), beside the bag; the
+   header hides them on a phone, where the drawer has them. Every value is a token. */
+
+/* The owner's accounts beside the bag: the brands' solid marks a size under the magnifier's and the
+   bag's lines, so the three weigh as much as those two; each a 44 px target, a line under the glyph
+   for the pointer, as under the magnifier and the bag. */
+.socialList {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.socialLink {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  color: var(--color-text);
+}
+
+.socialLink svg {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+.socialLink::after {
+  content: '';
+  position: absolute;
+  inset-inline: calc(50% - 0.5rem);
+  inset-block-end: 0.5rem;
+  block-size: var(--rule-hair);
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-in) var(--ease);
+}
+
+.socialLink:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socialLink::after {
+    transition: none;
+  }
+}
