@@ -81,12 +81,6 @@
   padding-block-end: calc(1.75em - 1rem);
 }
 
-.card:hover .title,
-.card:focus-visible .title {
-  text-decoration: underline;
-  text-decoration-thickness: var(--rule-hair);
-}
-
 @media (max-width: 56.25rem) {
   .badge {
     inset-block-start: var(--space-2);

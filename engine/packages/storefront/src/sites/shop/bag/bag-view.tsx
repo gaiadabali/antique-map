@@ -17,6 +17,7 @@ import { PrintTile, PrintTileNote } from '@engine/ui/print-tile'
 import { productText } from '../product/copy'
 import { imageAlt } from '../product/synthetic'
 import { CapsLink } from '../ui/caps-link'
+import hover from '../ui/hover-line.module.css'
 import { bagText } from './copy'
 import styles from './bag.module.css'
 import summary from './bag-summary.module.css'
@@ -112,7 +113,7 @@ export function BagView({ bag, locale }: BagViewProps): React.ReactElement {
                     {line.slug !== null ? (
                       <a
                         href={href('product', { slug: line.slug }, locale)}
-                        className={styles.nameLink}
+                        className={`${styles.nameLink} ${hover.text}`}
                       >
                         {line.name}
                       </a>

@@ -10,6 +10,7 @@
 import type { ReactNode } from 'react'
 
 import { PrintTile, PrintTileNote } from '@engine/ui/print-tile'
+import hover from './hover-line.module.css'
 import styles from './shop-card.module.css'
 
 type Props = {
@@ -38,7 +39,10 @@ export function ShopCard({ href, picture, ratio, title, aside, meta, badge, as =
         <PrintTile ratio={ratio}>{picture ?? <PrintTileNote>{title}</PrintTileNote>}</PrintTile>
       </span>
       <span className={styles.info}>
-        <Title className={styles.title}>{title}</Title>
+        <Title className={styles.title}>
+          {/* under the pointer, the header's line, under each line of the name (`./hover-line`) */}
+          <span className={hover.text}>{title}</span>
+        </Title>
         {aside !== undefined && <span className={styles.aside}>{aside}</span>}
         {meta !== undefined && <span className={styles.meta}>{meta}</span>}
       </span>

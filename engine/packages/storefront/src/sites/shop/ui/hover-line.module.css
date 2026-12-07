@@ -1,8 +1,8 @@
 /* The shop's line under the pointer, the header's links' own (the UI/UX revision of 2026-12-07):
    nothing at rest; under the pointer a hairline draws in from the left under the whole link, its
    chevron included, and goes back out to the right. The header's links and its language, every
-   quiet call to action, the footer's links and icons and the stores page's areas share it, so all
-   of them look and move alike. The current page or area draws none under the pointer; an open
+   quiet call to action, the footer's links and icons, the stores page's areas and every product's
+   name (`.text`) share it, so all of them look and move alike. The current page or area draws none under the pointer; an open
    disclosure keeps its line. Every value is a token. */
 
 .line {
@@ -36,8 +36,29 @@
   background-size: 100% 100%;
 }
 
+/* The same line under words that may wrap, a product's name (the UI/UX revision of 2026-12-07):
+   on the words' own inline box, drawn under each of their lines 3 px under the tails (the box's
+   foot, plus 3 px of padding that moves nothing), filled in from the left and emptied to the right
+   over the same time and curve as the header's. It draws while the pointer is on the link that
+   holds the words (a whole card), or on the words' own link (a bag line's name). */
+.text {
+  padding-block-end: calc(0.1875rem + var(--rule-hair));
+  background: linear-gradient(currentColor 0 0) no-repeat 100% 100% / 0 var(--rule-hair);
+  box-decoration-break: clone;
+  transition: background-size var(--dur-in) var(--ease);
+}
+
+:any-link:hover .text,
+:any-link:focus-visible .text,
+.text:any-link:hover,
+.text:any-link:focus-visible {
+  background-position: 0 100%;
+  background-size: 100% var(--rule-hair);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .line::before {
+  .line::before,
+  .text {
     transition: none;
   }
 }
