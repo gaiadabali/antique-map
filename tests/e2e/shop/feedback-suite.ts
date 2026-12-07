@@ -172,6 +172,10 @@ export function feedbackTests(): void {
               timeout: 5_000,
             })
           }
+          // The suite's theme card is cached apart from the headings: a first look may predate it.
+          await expect(page.getByRole('link', { name: data.theme }).first()).toBeVisible({
+            timeout: 5_000,
+          })
         })
         // Best sellers → themes → product types → wall decor (the owner's order), then Shop all.
         await inOrder(page, [...w.shopBy, w.shopAll])
