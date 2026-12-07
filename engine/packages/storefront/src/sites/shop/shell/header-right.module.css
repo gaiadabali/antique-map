@@ -1,0 +1,45 @@
+/* The shop header's right (`./shop-header`): the languages | search and the bag | the owner's
+   accounts, a thin upright rule opening each later group. The icons touch, each a `--shop-tool`
+   target with its glyph centred, about 16 px between two glyphs; a rule stands about 24 px from
+   the glyphs on either side, its own space and a target's spare room (the UI/UX revision of
+   2026-12-07), so the three groups read apart. The row is pulled into the gutter by the last
+   target's spare room, so the last glyph lines up with the gutter. Every value is a token. */
+
+.right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  margin-inline-end: calc((var(--shop-tool) - 1rem) / -2);
+}
+
+.tools,
+.social {
+  display: flex;
+  align-items: center;
+}
+
+.tools::before,
+.social::before {
+  content: '';
+  flex: none;
+  inline-size: var(--rule-hair);
+  block-size: 1rem;
+  margin-inline: var(--space-4);
+  background: var(--color-border-strong);
+}
+
+/* On a phone the languages and the icons are in the drawer: search and the bag stay, no rule. */
+@media (max-width: 56.25rem) {
+  .locales,
+  .social {
+    display: none;
+  }
+
+  .tools {
+    gap: var(--space-2);
+  }
+
+  .tools::before {
+    content: none;
+  }
+}

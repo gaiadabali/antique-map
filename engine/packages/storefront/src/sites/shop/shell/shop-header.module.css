@@ -9,7 +9,6 @@
   z-index: 100;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  column-gap: var(--space-7);
   align-items: center;
   block-size: var(--shop-header);
   padding-inline: var(--shop-gutter);
@@ -20,8 +19,10 @@
     box-shadow var(--dur-in) var(--ease);
 }
 
+/* The links: 64 px after the logo (the UI/UX revision of 2026-12-07), at least 48 before the icons. */
 .nav {
   min-inline-size: 0;
+  margin-inline: var(--space-8) var(--space-7);
 }
 
 .navList {
@@ -82,32 +83,7 @@
   min-block-size: 0;
 }
 
-/* The right: languages | search and the bag | the icons, a thin upright rule opening each later
-   group. The icons touch, each a `--shop-tool` target with its glyph centred: about 16 px between
-   two glyphs, twice that across a rule. The row is pulled into the gutter by the last target's
-   spare room, so the last glyph lines up with the gutter. */
-.right {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  margin-inline-end: calc((var(--shop-tool) - 1rem) / -2);
-}
-
-.tools,
-.social {
-  display: flex;
-  align-items: center;
-}
-
-.tools::before,
-.social::before {
-  content: '';
-  flex: none;
-  inline-size: var(--rule-hair);
-  block-size: 1rem;
-  margin-inline: var(--space-2);
-  background: var(--color-border-strong);
-}
+/* The right, its groups and their rules: `./header-right.module.css`. */
 
 .burger,
 .cross {
@@ -135,25 +111,14 @@
 @media (max-width: 56.25rem) {
   .header {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    column-gap: 0;
   }
 
   .logo {
     justify-self: center;
   }
 
-  .nav,
-  .locales,
-  .social {
+  .nav {
     display: none;
-  }
-
-  .tools {
-    gap: var(--space-2);
-  }
-
-  .tools::before {
-    content: none;
   }
 
   .burger {

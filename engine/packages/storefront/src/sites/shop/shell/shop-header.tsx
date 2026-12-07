@@ -16,6 +16,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
 import { useRailSteps } from '../ui/rail-steps'
+import groups from './header-right.module.css'
 import styles from './shop-header.module.css'
 
 export type ShopNavLink = {
@@ -133,13 +134,13 @@ export function ShopHeader({
           ))}
         </ul>
       </nav>
-      <div className={styles.right}>
-        <div className={styles.locales}>{locales}</div>
-        <div className={styles.tools}>
+      <div className={groups.right}>
+        <div className={groups.locales}>{locales}</div>
+        <div className={groups.tools}>
           {search}
           {bag}
         </div>
-        {social ? <div className={styles.social}>{social}</div> : null}
+        {social ? <div className={groups.social}>{social}</div> : null}
       </div>
 
       {mounted && (
