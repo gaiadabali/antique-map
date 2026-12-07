@@ -54,8 +54,8 @@ describe('registry entries', () => {
     )
   })
 
-  it('list SCH’s media storage plugin, and refuse a duplicate', () => {
-    expect(registeredPlugins({})).toHaveLength(1)
+  it('list SCH’s media storage and activity-log plugins, and refuse a duplicate', () => {
+    expect(registeredPlugins({})).toHaveLength(2)
     const plugin = ((config) => config) as Plugin
     expect(() =>
       registeredPlugins({}, [

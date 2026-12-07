@@ -16,6 +16,7 @@ import * as migration_20261116_061814_media_label from './20261116_061814_media_
 import * as migration_20261119_073601_feedback_data from './20261119_073601_feedback_data'
 import * as migration_20261123_082412_maps_url from './20261123_082412_maps_url'
 import * as migration_20261124_030215_drop_unused_shop_settings from './20261124_030215_drop_unused_shop_settings'
+import * as migration_20261207_024216_activity_log from './20261207_024216_activity_log'
 
 export const migrations = [
   {
@@ -107,5 +108,10 @@ export const migrations = [
     up: migration_20261124_030215_drop_unused_shop_settings.up,
     down: migration_20261124_030215_drop_unused_shop_settings.down,
     name: '20261124_030215_drop_unused_shop_settings',
+  },
+  {
+    up: migration_20261207_024216_activity_log.up,
+    down: migration_20261207_024216_activity_log.down,
+    name: '20261207_024216_activity_log',
   },
 ]
