@@ -91,7 +91,6 @@
 .articleLink:hover .articleTitle,
 .articleLink:focus-visible .articleTitle {
   text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 .articleMeta {

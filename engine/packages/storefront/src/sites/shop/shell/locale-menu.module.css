@@ -75,7 +75,6 @@
 .option:not([aria-current='true']):hover .code {
   text-decoration: underline;
   text-decoration-thickness: var(--rule-hair);
-  text-underline-offset: 0.45em;
 }
 
 @media (prefers-reduced-motion: no-preference) {

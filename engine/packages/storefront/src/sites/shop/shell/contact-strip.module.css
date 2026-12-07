@@ -23,7 +23,6 @@
 .item a:hover,
 .item a:focus-visible {
   text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 /* The bar: one centred line of 12 px words, each a 32 px target, with the footer's icons at the

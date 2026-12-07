@@ -35,6 +35,15 @@
   --shop-title-about: 500 3rem / 1.2 var(--font-display); /* 48 */
   --shop-numeral: 500 2rem / 2.5rem var(--font-display); /* the process band's 01 02 03 */
 
+  /* Every underline sits under the letters' tails, 3 px below them, never through a p, g or y (the
+     UI/UX revision of 2026-12-07): 3 px, as the header's links' line sits under their words. Both
+     inherit, so a link inside running text and a button take them too; the links' own rule reads
+     the knob (`@engine/site` shell). */
+  --link-underline-offset: 0.1875rem;
+
+  text-underline-position: under;
+  text-underline-offset: var(--link-underline-offset);
+
   /* colours the shop's own components name */
   --shop-well: var(--primitive-oei-well);
   --shop-well-hover: var(--primitive-oei-well-hover);

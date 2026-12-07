@@ -55,7 +55,6 @@
 
 a.category:hover {
   text-decoration: underline;
-  text-underline-offset: 0.15em;
   text-decoration-thickness: var(--rule-hair);
 }
 

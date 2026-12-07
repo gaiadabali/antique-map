@@ -79,7 +79,6 @@
 .card:focus-visible .title {
   text-decoration: underline;
   text-decoration-thickness: var(--rule-hair);
-  text-underline-offset: 0.2em;
 }
 
 @media (max-width: 56.25rem) {
