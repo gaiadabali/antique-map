@@ -7,6 +7,8 @@ export type MapPinShellProps = {
   readonly map?: ReactNode
   /** Said in the map's place when there is no map, instead of an empty frame. */
   readonly unavailableLabel?: string
+  /** A word on the last try — a link that could not be read, a location refused — read aloud. */
+  readonly message?: string
   readonly address?: string
   readonly useLocationLabel?: string
   readonly pasteLinkLabel?: string
@@ -25,6 +27,7 @@ export function MapPinShell({
   onUseLocation,
   onPasteLink,
   unavailableLabel,
+  message,
 }: MapPinShellProps): React.ReactElement {
   return (
     <div className={styles.shell}>
@@ -63,8 +66,21 @@ export function MapPinShell({
             event.preventDefault()
             onPasteLink?.(event.currentTarget.value)
           }}
+          // A pasted link is read at once, and a typed one when the field is left: a buyer who
+          // pastes and goes straight on to pay has their pin (Enter was the only way before).
+          onPaste={(event) => {
+            const pasted = event.clipboardData.getData('text')
+            if (pasted.trim() !== '') onPasteLink?.(pasted)
+          }}
+          onBlur={(event) => {
+            if (event.currentTarget.value.trim() !== '') onPasteLink?.(event.currentTarget.value)
+          }}
         />
       </div>
+
+      <p className={styles.message} role="status" aria-live="polite">
+        {message ?? ''}
+      </p>
     </div>
   )
 }

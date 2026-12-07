@@ -32,6 +32,10 @@ export const CHECKOUT_KEYS = defineMessages({
   'checkout.pinLatitude': 'Latitude',
   'checkout.pinLongitude': 'Longitude',
   'checkout.pinSearch': 'Search for an address',
+  'checkout.pinLinkUnread':
+    'We could not read a place in Indonesia from that link — copy the link again, or type the latitude and longitude.',
+  'checkout.pinLocationDenied':
+    'Your location could not be read — allow location for this site, or paste a Google Maps link.',
   'checkout.pinMapUnavailable':
     'The map is not available yet — use your location or paste a Google Maps link.',
   'checkout.notes': 'Notes for the driver (landmark, villa name) — optional',
@@ -41,7 +45,8 @@ export const CHECKOUT_KEYS = defineMessages({
   'checkout.problem.price-changed':
     'The total changed since you last saw it: it is now {total}. Check it before you pay.',
   'checkout.problem.invalid-details': 'Please check the highlighted fields.',
-  'checkout.problem.invalid-pin': 'That pin does not look right — drop it again inside Indonesia.',
+  'checkout.problem.invalid-pin':
+    'We need your delivery spot in Indonesia — use your location, paste a Google Maps link, or type the latitude and longitude.',
   'checkout.problem.checkout-disabled':
     'Online checkout is switched off for now. Message us on WhatsApp and we will take your order.',
   'checkout.problem.preview-limited':

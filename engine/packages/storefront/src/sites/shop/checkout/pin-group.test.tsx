@@ -21,7 +21,7 @@ const render = (invalid: boolean) =>
   renderToStaticMarkup(
     <PinGroup
       title="Pin your delivery spot on the map"
-      invalidMessage="That pin does not look right — drop it again inside Indonesia."
+      invalidMessage="We need your delivery spot in Indonesia — use your location, paste a Google Maps link, or type the latitude and longitude."
       invalid={invalid}
       browserKey={null}
       labels={labels}
@@ -34,13 +34,15 @@ const render = (invalid: boolean) =>
 describe('an invalid pin is shown on the pin group', () => {
   it('shows nothing extra when the pin is not refused', () => {
     const html = render(false)
-    expect(html).not.toContain('That pin does not look right')
+    expect(html).not.toContain('We need your delivery spot')
     expect(html).not.toMatch(/aria-invalid="true"/)
   })
 
   it('marks the group invalid and shows the lexicon message when the pin is refused', () => {
     const html = render(true)
-    expect(html).toContain('That pin does not look right — drop it again inside Indonesia.')
+    expect(html).toContain(
+      'We need your delivery spot in Indonesia — use your location, paste a Google Maps link, or type the latitude and longitude.',
+    )
     expect(html).toMatch(/role="group"[^>]*aria-invalid="true"/)
     expect(html).toContain('role="alert"')
     // The fallback lat/lng inputs are marked invalid and described by the message too.
