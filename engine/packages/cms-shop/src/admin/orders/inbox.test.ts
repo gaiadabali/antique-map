@@ -6,7 +6,15 @@
 import { describe, expect, it } from 'vitest'
 
 import { ORDER_STATUSES } from '../../collections/orders/statuses'
-import { INBOX_TABS, TAB_STATUSES, searchWhere, tabForStatus, tabOf, tabWhere } from './inbox'
+import {
+  INBOX_TABS,
+  TAB_STATUSES,
+  searchWhere,
+  tabForStatus,
+  tabOf,
+  tabSort,
+  tabWhere,
+} from './inbox'
 import { buyerMessage, storeMessage, waLink } from './wa'
 
 describe('the inbox tabs', () => {
@@ -104,5 +112,14 @@ describe('the WhatsApp buttons', () => {
         area: 'Villa Kecil, Ubud',
       }),
     ).toBe('Order #100042: 2× Tote, 1× Print. Drop-off: Villa Kecil, Ubud.')
+  })
+})
+
+describe('the inbox order', () => {
+  it('puts the newest order first in Needs action, the latest change first elsewhere', () => {
+    expect(tabSort('needs_action')).toBe('-createdAt')
+    for (const tab of INBOX_TABS.filter((each) => each !== 'needs_action')) {
+      expect(tabSort(tab), tab).toBe('-updatedAt')
+    }
   })
 })

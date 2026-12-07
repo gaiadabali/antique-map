@@ -81,7 +81,10 @@ export function tabWhere(tab: InboxTab, search: Where | null, store: number | nu
   return { and }
 }
 
-/** "Needs action" waits oldest first (the first in is the first served); the rest newest first. */
+/**
+ * "Needs action" shows the newest order first (the owner's call, 2026-12-07: a new order is at the
+ * top, not under the older ones); the other tabs show the latest change first.
+ */
 export function tabSort(tab: InboxTab): string {
-  return tab === 'needs_action' ? 'createdAt' : '-updatedAt'
+  return tab === 'needs_action' ? '-createdAt' : '-updatedAt'
 }
