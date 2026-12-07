@@ -8,11 +8,12 @@
  * here and **validated again on the server** (the form's server action, and `/api/x/geocode`).
  * Default centre: Denpasar.
  */
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { MapPinShell } from '@engine/ui/map-pin-shell'
 import styles from './checkout.module.css'
 import { loadMaps, type GListener, type GMarker, type GWindow } from './pin-picker-maps'
+import { readMapsLink } from './pin-link'
 
 export type Pin = { readonly lat: number; readonly lng: number }
 
@@ -25,6 +26,10 @@ export type PinPickerLabels = {
   readonly search: string
   /** Said where the map would be while there is no browser key (the fallback still works). */
   readonly mapUnavailable?: string
+  /** Said when a pasted link gives no pin in Indonesia. */
+  readonly linkUnread?: string
+  /** Said when the browser refuses or cannot find the buyer's location. */
+  readonly locationDenied?: string
 }
 
 export type PinPickerProps = {
@@ -113,6 +118,7 @@ export function PinPicker({
   const latInput = useRef<HTMLInputElement | null>(null)
   const lngInput = useRef<HTMLInputElement | null>(null)
   const latestPin = useRef<Pin | null>(null)
+  const [message, setMessage] = useState<string | undefined>(undefined)
 
   const setTypedFields = useCallback((lat: string, lng: string) => {
     if (latInput.current) latInput.current.value = lat
@@ -178,44 +184,43 @@ export function PinPicker({
   }, [browserKey, pin])
 
   const useMyLocation = useCallback(() => {
-    navigator.geolocation?.getCurrentPosition(
-      (position) => pick({ lat: position.coords.latitude, lng: position.coords.longitude }, true),
-      () => undefined,
+    if (!navigator.geolocation) {
+      setMessage(labels.locationDenied)
+      return
+    }
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setMessage(undefined)
+        pick({ lat: position.coords.latitude, lng: position.coords.longitude }, true)
+      },
+      // Refused, or no fix: said, so the buyer knows to paste a link or type the numbers.
+      () => setMessage(labels.locationDenied),
     )
-  }, [pick])
+  }, [pick, labels.locationDenied])
+
+  // The link last read, so a paste and the field's blur that follows ask once.
+  const lastLink = useRef<string | null>(null)
 
   const pasteLink = useCallback(
     (link: string) => {
-      void (async () => {
-        try {
-          const response = await fetch('/api/x/geocode', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ link }),
-          })
-          if (!response.ok) return
-          const answer = (await response.json()) as {
-            lat?: unknown
-            lng?: unknown
-            address?: unknown
-          }
-          if (
-            typeof answer.lat !== 'number' ||
-            typeof answer.lng !== 'number' ||
-            !Number.isFinite(answer.lat) ||
-            !Number.isFinite(answer.lng)
-          )
-            return
-          onPin(
-            { lat: answer.lat, lng: answer.lng },
-            typeof answer.address === 'string' ? answer.address : null,
-          )
-        } catch {
-          // A failed parse leaves the pin as it was; the buyer can type lat/lng instead.
+      const asked = link.trim()
+      if (asked === '' || asked === lastLink.current) return
+      lastLink.current = asked
+      void readMapsLink(asked).then((read) => {
+        if (read === null) {
+          // Not read (or not in Indonesia): said; the pin stays as it was, and a second try of
+          // the same link asks again.
+          lastLink.current = null
+          setMessage(labels.linkUnread)
+          return
         }
-      })()
+        setMessage(undefined)
+        setTypedFields(String(read.pin.lat), String(read.pin.lng))
+        latestPin.current = read.pin
+        onPin(read.pin, read.address)
+      })
     },
-    [onPin],
+    [onPin, setTypedFields, labels.linkUnread],
   )
 
   const typeLatLng = useCallback(
@@ -258,6 +263,7 @@ export function PinPicker({
         useLocationLabel={labels.useLocation}
         pasteLinkLabel={labels.pasteLink}
         unavailableLabel={labels.mapUnavailable}
+        message={message}
         onUseLocation={useMyLocation}
         onPasteLink={pasteLink}
       />

@@ -45,6 +45,8 @@ export function CheckoutView({ read, locale, browserKey }: CheckoutViewProps): R
     pinLongitude: text('checkout.pinLongitude'),
     pinSearch: text('checkout.pinSearch'),
     pinMapUnavailable: text('checkout.pinMapUnavailable'),
+    pinLinkUnread: text('checkout.pinLinkUnread'),
+    pinLocationDenied: text('checkout.pinLocationDenied'),
     continueToPayment: text('checkout.continueToPayment'),
     placing: text('checkout.placing'),
     invalidDetails: text('checkout.problem.invalid-details'),
