@@ -82,9 +82,13 @@
   min-width: 0;
 }
 
+/* The name's lines are 1.75 high (the UI/UX revision of 2026-12-07), so its underline under the
+   pointer keeps about 7 px clear above a wrapped second line or the size under it; the price at the
+   right takes the same height, so the two still share a baseline. */
 .name {
   margin: 0;
   font: var(--shop-text-body);
+  line-height: 1.75;
   color: var(--color-text);
 }
 
@@ -117,6 +121,7 @@
   align-self: start;
   margin: 0;
   font: var(--shop-text-body);
+  line-height: 1.75;
   font-variant-numeric: var(--numeric-tabular);
   color: var(--color-text);
   white-space: nowrap;

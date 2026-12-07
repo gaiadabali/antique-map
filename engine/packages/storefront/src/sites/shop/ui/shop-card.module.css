@@ -36,13 +36,17 @@
   text-transform: uppercase;
 }
 
-/* the words, centred under the frame: the name, then the price or the count on the next line */
+/* the words, centred under the frame: the name, then the price or the count on the next line.
+   Every line is 1.75 high (the UI/UX revision of 2026-12-07), so the name's underline under the
+   pointer keeps about 7 px clear above the next line, a wrapped name's or the price's; the padding
+   gives back the taller line's half-leading, so the words stand where they did under the frame. */
 .info {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--space-4) 0 0;
+  padding: calc(var(--space-4) - 0.225em) 0 0;
   font: var(--shop-text-meta);
+  line-height: 1.75;
   text-align: center;
 }
 
@@ -70,9 +74,11 @@
   color: var(--color-text-muted);
 }
 
-/* a rail's skeleton (`./rail-skeleton`): its two lines, as the name and the price */
+/* a rail's skeleton (`./rail-skeleton`): its two 16 px bars as the name and the price, filling
+   the same two 1.75 lines, so nothing moves when the cards arrive */
 .lines {
-  gap: 0.0625rem;
+  gap: calc(1.75em - 1rem);
+  padding-block-end: calc(1.75em - 1rem);
 }
 
 .card:hover .title,
@@ -82,10 +88,6 @@
 }
 
 @media (max-width: 56.25rem) {
-  .info {
-    line-height: 1.1875rem;
-  }
-
   .badge {
     inset-block-start: var(--space-2);
     inset-inline-start: var(--space-2);

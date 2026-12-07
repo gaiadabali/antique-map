@@ -82,9 +82,13 @@
   aspect-ratio: 4 / 3;
 }
 
+/* The title's lines are 1.6 high (the UI/UX revision of 2026-12-07), so its underline under the
+   pointer keeps about 7 px clear above a wrapped second line or the date; the top margin gives back
+   the taller line's half-leading, so the title stands where it did under the cover. */
 .articleTitle {
-  margin: var(--space-3) 0 0;
+  margin: calc(var(--space-3) - 0.175em) 0 0;
   font: var(--shop-title-sub);
+  line-height: 1.6;
   text-wrap: balance;
 }
 
