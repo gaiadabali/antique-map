@@ -31,6 +31,12 @@ export type StaffStack = {
     route: string,
     init?: { as?: Caller; json?: unknown },
   ): Promise<{ status: number; body: Record<string, unknown> | null }>
+  /** The same request, its answer as it came: status, headers and text (a CSV download, say). */
+  raw(
+    method: string,
+    route: string,
+    init?: { as?: Caller },
+  ): Promise<{ status: number; headers: Headers; text: string }>
   stop(): Promise<void>
 }
 
@@ -42,6 +48,18 @@ export async function startStaffStack(prefix: string, connect: Connect): Promise
   const payload = await connect(pushed.config, pushed.database)
   const pool = (payload.db as unknown as { pool: Pool }).pool
   const tokens = new Map<Caller, string>()
+
+  const raw: StaffStack['raw'] = async (method, route, init = {}) => {
+    const headers = new Headers()
+    const token = init.as ? tokens.get(init.as) : undefined
+    if (token) headers.set('authorization', `JWT ${token}`)
+    const response = await handleEndpoints({
+      config: pushed.config,
+      payloadInstanceCacheKey: pushed.database,
+      request: new Request(`http://localhost${route}`, { method, headers }),
+    })
+    return { status: response.status, headers: response.headers, text: await response.text() }
+  }
 
   const rest: StaffStack['rest'] = async (method, route, init = {}) => {
     const headers = new Headers()
@@ -96,6 +114,7 @@ export async function startStaffStack(prefix: string, connect: Connect): Promise
     users,
     stores,
     rest,
+    raw,
     async stop() {
       pool.on?.('error', () => {})
       await payload.destroy()

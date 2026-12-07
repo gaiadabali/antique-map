@@ -1,10 +1,9 @@
 /* The admin's lists (TASKS.md 16): a title in Cormorant, the search and filters as one paper
    bar, the table a paper panel with hairline rows and small-caps headers, the first column the
    record's link. On a phone the panel scrolls sideways inside itself, never the page. The bar
-   ticked rows show is `./theme-selection.css`; the quick filters, `./theme-filters.css`. */
+   ticked rows show is `./theme-selection.css`. */
 
 @import './theme-selection.css';
-@import './theme-filters.css';
 
 .list-header {
   margin-block-end: calc(var(--base) * 0.8);

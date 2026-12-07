@@ -16,7 +16,6 @@
     "./globals/site-settings/shop/product-page": "./src/globals/site-settings/shop/product-page.ts",
     "./hooks/product-invalidate": "./src/hooks/product-invalidate.ts",
     "./admin/views": "./src/admin/views.ts",
-    "./admin/list-filters": "./src/admin/list-filters.ts",
     "./admin/orders": "./src/admin/orders/index.ts",
     "./admin/nav-plan": "./src/admin/nav-plan.ts",
     "./admin/registry": "./src/admin/registry.ts",
