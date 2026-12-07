@@ -12,7 +12,8 @@ import type { ImportReport } from '@engine/cms-core/import/types'
 import { PRODUCT_COLUMNS } from '@engine/cms-core/import/kinds'
 import { attachImages, type AttachReport } from './attach'
 import { loadCatalogue, mockProductSkus, mockStoreCodes } from './read'
-import { retireMockProducts, retireRehearsalProducts, type RetireReport } from './retire'
+import { removeRehearsalProducts, type RehearsalReport } from './rehearsal'
+import { retireMockProducts, type RetireReport } from './retire'
 import { csvOf, productRows, stockFiles, stockRows } from './rows'
 import type { CatalogueProduct } from './types'
 
@@ -48,8 +49,8 @@ export type CatalogueRun = {
   /** Not run on a dry run (media and unpublishing cannot be rolled back): `undefined`. */
   readonly attach?: AttachReport
   readonly retire?: RetireReport
-  /** Staging's rehearsal products (`REH-…`) taken off the shop on the same run. */
-  readonly rehearsal?: RetireReport
+  /** Staging's rehearsal products (`REH-…`) removed on the same run (`./rehearsal`). */
+  readonly rehearsal?: RehearsalReport
   /** False when no legacy data was on disk: the committed additions alone were seeded. */
   readonly legacy?: boolean
 }
@@ -89,7 +90,7 @@ export async function seedCatalogue(
     ? await retireMockProducts(payload, plan.retireSkus, options.context)
     : undefined
   const rehearsal = options.publish
-    ? await retireRehearsalProducts(payload, options.context)
+    ? await removeRehearsalProducts(payload, options.context)
     : undefined
   return {
     legacy: dir !== null,
@@ -136,8 +137,8 @@ export function renderCatalogue(run: CatalogueRun): string[] {
   }
   if (run.rehearsal) {
     lines.push(
-      `rehearsal products retired: ${run.rehearsal.retired} unpublished, ` +
-        `${run.rehearsal.alreadyRetired} already retired`,
+      `rehearsal products removed: ${run.rehearsal.removed} deleted with their stock rows, ` +
+        `${run.rehearsal.kept.retired + run.rehearsal.kept.alreadyRetired} kept for their orders (off the shop)`,
     )
   }
   return lines

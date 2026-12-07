@@ -33,8 +33,8 @@ export const SEEDS_COPY = t({
   },
   catalogueTitle: { en: 'Shop products', id: 'Produk toko' },
   catalogueBody: {
-    en: 'The designs in the seed data, with their pictures, variants and stock; published. The pictures’ web sizes are made afterwards. Test products from staging rehearsals are taken off the shop.',
-    id: 'Desain di data seed, dengan gambar, varian dan stoknya; langsung terbit. Ukuran web gambar dibuat sesudahnya. Produk uji dari latihan staging diturunkan dari toko.',
+    en: 'The designs in the seed data, with their pictures, variants and stock; published. The pictures’ web sizes are made afterwards. Test products from staging rehearsals (SKU REH-…) are deleted with their stock; one an order was sold with stays, off the shop.',
+    id: 'Desain di data seed, dengan gambar, varian dan stoknya; langsung terbit. Ukuran web gambar dibuat sesudahnya. Produk uji dari latihan staging (SKU REH-…) dihapus beserta stoknya; yang pernah terjual dalam order tetap disimpan, tidak tampil di toko.',
   },
   pagesTitle: { en: 'Shop pages', id: 'Halaman toko' },
   pagesBody: {
