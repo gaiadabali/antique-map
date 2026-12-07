@@ -7,12 +7,13 @@
  * and the bag, then the owner's accounts as icons (the UI/UX revisions of 2026-12-04, the contact
  * bar above it gone, and of 2026-12-07, the logo moved to the left and the icons drawn closer) —
  * sticky, with a hairline under it, white on every page, the home's hero included (the design
- * pass: one header, no clear variant). On a phone (the UI/UX revision of 2026-12-07) the logo
- * stands at the left beside the menu button, search, the bag and the icons at the right, and the
- * links and the languages (straight under the links) move into a full-screen drawer behind the
- * menu button, which slides in from the left and back out when closed (it stays mounted until its
- * exit has played). The markup runs in the order the eye reads it on either screen, so the
- * keyboard follows the same path. Every word arrives as a prop.
+ * pass: one header, no clear variant). On a phone (the UI/UX revisions of 2026-12-07) the logo
+ * stands at the left, search, the bag and the icons at the right, then the menu button at the
+ * far right, where the drawer's close button stands; the links and the languages (straight under
+ * the links) move into a full-screen drawer behind it, which slides in from the right, the
+ * button's side, and back out when closed (it stays mounted until its exit has played). The
+ * markup runs in the order the eye reads it on either screen, so the keyboard follows the same
+ * path. Every word arrives as a prop.
  */
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
@@ -103,22 +104,6 @@ export function ShopHeader({
 
   return (
     <header className={styles.header}>
-      <button
-        ref={openRef}
-        type="button"
-        className={styles.burger}
-        aria-expanded={open}
-        aria-controls={menuId}
-        aria-label={openLabel}
-        onClick={() => {
-          setMounted(true)
-          setOpen(true)
-        }}
-      >
-        <span aria-hidden="true" />
-        <span aria-hidden="true" />
-        <span aria-hidden="true" />
-      </button>
       <div className={styles.logo}>{logo}</div>
       <nav className={styles.nav} aria-label={navLabel}>
         <ul className={styles.navList}>
@@ -144,6 +129,22 @@ export function ShopHeader({
         </div>
         {social ? <div className={groups.social}>{social}</div> : null}
       </div>
+      <button
+        ref={openRef}
+        type="button"
+        className={styles.burger}
+        aria-expanded={open}
+        aria-controls={menuId}
+        aria-label={openLabel}
+        onClick={() => {
+          setMounted(true)
+          setOpen(true)
+        }}
+      >
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+      </button>
 
       {mounted && (
         <div
