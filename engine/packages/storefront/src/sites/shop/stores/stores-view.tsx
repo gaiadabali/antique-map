@@ -272,8 +272,8 @@ export function StoresView({ data, locale, block }: Props): React.ReactElement {
             areas={sections.map(({ anchor, label }) => ({ anchor, label }))}
           />
           {sections.filter((section) => !section.region && !section.nearby).map(draw)}
-          {/* Lombok, Ubud, Amed and Canggu two to a row, one under another on a phone (the
-              UI/UX revision of 2026-11-26). */}
+          {/* Lombok, Ubud, Amed and Canggu one under another, each with two stores side by
+              side (the UI/UX revision of 2026-12-07). */}
           {regions.length > 0 ? <div className={styles.regions}>{regions.map(draw)}</div> : null}
           {sections.filter((section) => section.nearby).map(draw)}
         </>
