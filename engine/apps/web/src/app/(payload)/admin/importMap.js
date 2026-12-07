@@ -1,4 +1,5 @@
 import { DraftFromPhotosButton as DraftFromPhotosButton_7976b2dcaed22ce2b4d6916445088e21 } from '@engine/cms-gallery/admin/views'
+import { ListQuickFilters as ListQuickFilters_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
 import { ProductCategoryField as ProductCategoryField_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductStatusField as ProductStatusField_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductPhotoCell as ProductPhotoCell_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
@@ -36,6 +37,7 @@ import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc056
 /** @type import('payload').ImportMap */
 export const importMap = {
   "@engine/cms-gallery/admin/views#DraftFromPhotosButton": DraftFromPhotosButton_7976b2dcaed22ce2b4d6916445088e21,
+  "@engine/cms/admin/views#ListQuickFilters": ListQuickFilters_4013f4520eeb415b79ebee39fbe1d6a0,
   "@engine/cms-shop/admin/views#ProductCategoryField": ProductCategoryField_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductStatusField": ProductStatusField_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductPhotoCell": ProductPhotoCell_3b31e2c5d7cabfb9a5648f47c2477484,

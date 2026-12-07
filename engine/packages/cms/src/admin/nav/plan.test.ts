@@ -130,4 +130,15 @@ describe('the sidebar plan', () => {
     expect(isCurrent('/admin/orders/12', '/admin/orders')).toBe(true)
     expect(isCurrent('/admin/ordersx', '/admin/orders')).toBe(false)
   })
+
+  it('marks the list an editor was opened from, and the screens that belong to an entry', () => {
+    expect(isCurrent('/admin/collections/pages/7', '/admin/collections/pages')).toBe(true)
+    expect(isCurrent('/admin/collections/pages/create', '/admin/collections/pages')).toBe(true)
+    expect(isCurrent('/admin/collections/leads/5', '/admin/leads')).toBe(true)
+    expect(isCurrent('/admin/collections/orders/5', '/admin/orders')).toBe(true)
+    expect(isCurrent('/admin/collections/stock-levels/9', '/admin/stock')).toBe(true)
+    expect(isCurrent('/admin/staff/new', '/admin/collections/users')).toBe(true)
+    expect(isCurrent('/admin/stock-import', '/admin/stock')).toBe(false)
+    expect(isCurrent('/admin/collections/leadsx', '/admin/leads')).toBe(false)
+  })
 })

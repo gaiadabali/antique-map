@@ -8,6 +8,7 @@ import { ProductStockField as ProductStockField_3b31e2c5d7cabfb9a5648f47c2477484
 import { ProductStockCell as ProductStockCell_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductCategoryInPlace as ProductCategoryInPlace_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductListBar as ProductListBar_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
+import { ListQuickFilters as ListQuickFilters_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductDocActions as ProductDocActions_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { StoreLocationField as StoreLocationField_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { StaffForStoreLink as StaffForStoreLink_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
@@ -38,6 +39,7 @@ export const importMap = {
   "@engine/cms-shop/admin/views#ProductStockCell": ProductStockCell_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductCategoryInPlace": ProductCategoryInPlace_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductListBar": ProductListBar_3b31e2c5d7cabfb9a5648f47c2477484,
+  "@engine/cms-shop/admin/views#ListQuickFilters": ListQuickFilters_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductDocActions": ProductDocActions_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#StoreLocationField": StoreLocationField_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#StaffForStoreLink": StaffForStoreLink_3b31e2c5d7cabfb9a5648f47c2477484,
