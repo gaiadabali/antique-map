@@ -116,7 +116,10 @@ export async function checkCatalogueLayer(
       published: 4,
       held: [],
     })
-    expect(first.catalogue!.rehearsal).toEqual({ retired: 0, alreadyRetired: 0 })
+    expect(first.catalogue!.rehearsal).toEqual({
+      removed: 0,
+      kept: { retired: 0, alreadyRetired: 0 },
+    })
     // The mocks seed as drafts: those with no variant are already off sale, so the 80 split between
     // "retired" now and "already retired" (`./retire.ts`); the states below prove all 80 are off.
     const retire = first.catalogue!.retire!
