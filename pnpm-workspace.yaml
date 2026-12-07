@@ -27,10 +27,16 @@ allowBuilds:
 # line is raised: zod 3.x (another dependency's) is unaffected.
 # source-map-js 1.2.1 (GHSA-68fv-2mgg-jv7q)
 # is a build-time transitive (postcss); the fix is a patch bump.
+# ws 8.22.0 arrives through payload; 8.23.0+ fixes GHSA-37g9-w4hg-h9qr. Only the 8.x line is
+# raised: ws 7.x (another dependency's) is outside the advisory's range.
+# dompurify 3.4.15 arrives through @payloadcms/ui > monaco-editor; 3.5.0+ fixes
+# GHSA-hrxw-jjj6-2g2j (a minor bump within 3.x). Drop both once payload ships them.
 overrides:
   undici: 7.30.2
   'zod@>=4.0.0 <4.6.6': 4.6.7
   source-map-js: 1.2.2
+  'ws@>=8.0.0 <8.23.0': 8.23.1
+  'dompurify@<3.5.0': 3.5.1
 
 # Allowed advisories, each with its reason. Recheck by 2026-11-02 or on the next
 # Payload upgrade, whichever comes first.
