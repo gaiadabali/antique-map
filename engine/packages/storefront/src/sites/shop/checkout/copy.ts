@@ -32,6 +32,8 @@ export const CHECKOUT_KEYS = defineMessages({
   'checkout.pinLatitude': 'Latitude',
   'checkout.pinLongitude': 'Longitude',
   'checkout.pinSearch': 'Search for an address',
+  'checkout.pinMapUnavailable':
+    'The map is not available yet — use your location or paste a Google Maps link.',
   'checkout.notes': 'Notes for the driver (landmark, villa name) — optional',
   'checkout.giftNote': 'Gift note for the parcel (optional)',
   'checkout.backToBag': 'Back to the bag',

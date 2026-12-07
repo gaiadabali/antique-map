@@ -56,6 +56,7 @@ export type CheckoutFormLabels = {
   readonly pinLatitude: string
   readonly pinLongitude: string
   readonly pinSearch: string
+  readonly pinMapUnavailable: string
   readonly continueToPayment: string
   readonly placing: string
   readonly invalidDetails: string
@@ -221,6 +222,7 @@ export function CheckoutForm({
             latitude: labels.pinLatitude,
             longitude: labels.pinLongitude,
             search: labels.pinSearch,
+            mapUnavailable: labels.pinMapUnavailable,
           }}
           pin={pin}
           address={address}
