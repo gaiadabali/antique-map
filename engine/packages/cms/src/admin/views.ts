@@ -39,3 +39,6 @@ export { DashboardView } from './dashboard/view'
 export { CatalogueWall } from './wall/view'
 export { CatalogueWallView } from './wall/page-view'
 export { DraftFromPhotosButton } from '@engine/cms-gallery/admin/views'
+
+// The quick filters above every list (`@engine/cms-core/admin/list-filters`, `listFiltersPlugin`).
+export { ListQuickFilters } from '@engine/cms-core/admin/list-filters'

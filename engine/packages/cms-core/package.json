@@ -26,6 +26,8 @@
     "./admin/image": "./src/admin/image.ts",
     "./admin/language-link": "./src/admin/language-link.jsx",
     "./admin/nav/plan": "./src/admin/nav/plan.ts",
+    "./admin/list-filters": "./src/admin/list-filters/view.jsx",
+    "./admin/list-filters/plugin": "./src/admin/list-filters/plugin.ts",
     "./admin/nav/copy": "./src/admin/nav/copy.ts",
     "./admin/nav/view": "./src/admin/nav/view.jsx",
     "./admin/home/view": "./src/admin/home/view.jsx",

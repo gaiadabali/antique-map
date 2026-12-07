@@ -1,0 +1,111 @@
+/* The bar a list shows once rows are ticked (Payload's `list-selection`: the count, Select all, then
+   Edit, Publish, Unpublish, Delete), on every collection: a quiet toolbar on the paper with the
+   count in strong type and each action a calm button — Delete in the danger colour — instead of a
+   black slab with underlined words. In the list's header on a wide screen; pinned to the foot of
+   the screen on a phone, full width, its actions scrolling sideways. Every value is a token. */
+
+.list-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--base) * 0.25) calc(var(--base) * 0.5);
+  margin: 0;
+  padding: calc(var(--base) * 0.25) calc(var(--base) * 0.5);
+  background: var(--admin-paper);
+  color: var(--admin-ink);
+  border: 1px solid var(--admin-hairline);
+  border-radius: var(--admin-radius-control);
+  box-shadow: var(--admin-shadow-lift);
+  font: var(--admin-text-small);
+}
+
+/* The count, set apart; Payload's dashes between the groups are dropped for the bar's own gaps. */
+.list-selection > span:first-child {
+  padding-inline-end: calc(var(--base) * 0.5);
+  border-inline-end: 1px solid var(--admin-hairline);
+  font: var(--admin-text-strong);
+  font-size: var(--admin-size-small);
+  white-space: nowrap;
+}
+
+.list-selection > span:not(:first-child) {
+  display: none;
+}
+
+.list-selection__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--base) * 0.25);
+}
+
+.list-selection .list-selection__button,
+.collection-list__list-selection .list-selection__button {
+  margin: 0;
+  padding: calc(var(--base) * 0.25) calc(var(--base) * 0.5);
+  min-block-size: 2rem;
+  background: transparent;
+  color: var(--admin-ink);
+  border: 0;
+  border-radius: var(--admin-radius-control);
+  font: var(--admin-text-small);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--admin-dur) var(--admin-ease);
+}
+
+.list-selection .list-selection__button:hover,
+.collection-list__list-selection .list-selection__button:hover {
+  background: var(--admin-wash);
+}
+
+.list-selection .delete-documents__toggle,
+.collection-list__list-selection .delete-documents__toggle {
+  color: var(--admin-danger);
+}
+
+.list-selection .delete-documents__toggle:hover,
+.collection-list__list-selection .delete-documents__toggle:hover {
+  background: var(--admin-danger-tint);
+}
+
+/* A ticked box keeps its own look; the focus ring shows for the keyboard only, in the admin's
+   colour (Payload's green glow showed after every click). */
+/* Payload's glow is an `!important` rule inside its `@layer payload-default`, which no unlayered
+   rule can outweigh; its colour is `--theme-success-400`, so inside a checkbox that colour is
+   made transparent instead. */
+.checkbox-input {
+  --theme-success-400: transparent;
+}
+
+.checkbox-input:not(.checkbox-input--read-only):has(input:focus-visible) .checkbox-input__input {
+  outline: 2px solid var(--admin-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  /* Pinned to the foot of the screen, full width, clear of the phone's home bar. */
+  .collection-list__list-selection {
+    inset-inline: 0;
+    inline-size: auto;
+    padding: calc(var(--base) * 0.5) calc(var(--base) * 0.75);
+    padding-block-end: max(calc(var(--base) * 0.5), env(safe-area-inset-bottom));
+    background: var(--admin-paper);
+    border-block-start: 1px solid var(--admin-hairline);
+    box-shadow: var(--admin-shadow-popup);
+  }
+
+  .collection-list__list-selection .list-selection {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    scrollbar-width: none;
+  }
+
+  .collection-list__list-selection .list-selection__actions {
+    flex-wrap: nowrap;
+  }
+}
