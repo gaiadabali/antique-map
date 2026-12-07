@@ -54,7 +54,7 @@ export function StoreCard({
         className={styles.photo}
         src={store.photo.src}
         srcSet={store.photo.srcSet}
-        sizes={store.photo.srcSet ? '96px' : undefined}
+        sizes={store.photo.srcSet ? '144px' : undefined}
         width={store.photo.width}
         height={store.photo.height}
         alt={store.photo.alt}

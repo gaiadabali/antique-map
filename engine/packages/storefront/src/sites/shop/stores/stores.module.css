@@ -1,5 +1,6 @@
 /* The stores page (the handoff's oei.css §stores): breadcrumb and head, a sticky area sub-nav,
-   each area's stores three to a row on hairlines. Every value is a token. */
+   each area's stores two to a row on hairlines (the UI/UX revision of 2026-12-07; three before),
+   so a flagship's or Nearby's card is as wide as a region's. Every value is a token. */
 
 .page {
   width: var(--page-wrap);
@@ -124,7 +125,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--shop-gap);
   margin: 0;
   padding: 0;
@@ -142,10 +143,11 @@
   grid-template-columns: 1fr;
 }
 
-/* a photograph at the left, the words beside it */
+/* a photograph at the left, 144 px square on every card (the UI/UX revision of 2026-12-07: half
+   as large again as the 96 before), the words beside it */
 .store {
   display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
+  grid-template-columns: 9rem minmax(0, 1fr);
   column-gap: var(--space-4);
   align-items: start;
   padding: 1rem 1.5625rem 1.25rem 0;

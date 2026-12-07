@@ -37,8 +37,9 @@ type Props = {
 /** The size an own photograph is drawn at when its record names none (CSS crops it square). */
 const OWN_PHOTO_SIZE = 600
 
-/** How many stores Nearby shows before its "See all". */
-export const NEARBY_PREVIEW = 3
+/** How many stores Nearby shows before its "See all": two full rows of two (the UI/UX revision of
+ *  2026-12-07; three when a row held three). */
+export const NEARBY_PREVIEW = 4
 
 type Store = StoreVM & { readonly area: string | null }
 
