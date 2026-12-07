@@ -17,6 +17,9 @@
   /* what sticks at the top of the screen: the contact bar and the header under it */
   --shop-chrome: calc(var(--shop-strip) + var(--shop-header));
   --shop-logo: 3.5rem;
+  /* the width of the header's icon targets (search, bag, the owner's accounts): 32 px for a
+     mouse, as the contact bar's were; 44 px on touch and on a phone */
+  --shop-tool: 2rem;
   --shop-footer-logo: 5.25rem;
 
   /* type: Cormorant for titles, Karla for everything read or clicked */
@@ -93,6 +96,7 @@
   [data-site='shop'] {
     --button-height: 2.75rem;
     --button-height-small: 2.75rem;
+    --shop-tool: 2.75rem;
   }
 }
 
@@ -103,6 +107,7 @@
     --shop-section: 2.25rem;
     --shop-header: 4.25rem;
     --shop-logo: 3rem;
+    --shop-tool: 2.75rem;
     --shop-footer-logo: 4.5rem;
     --shop-title-product: 500 2.25rem / 1.17 var(--font-display);
     --shop-title-about: 500 2.25rem / 1.17 var(--font-display);

@@ -2,11 +2,11 @@
    header hides them on a phone, where the drawer has them. Every value is a token. */
 
 /* The owner's accounts beside the bag: the brands' solid marks a size under the magnifier's and the
-   bag's lines, so the three weigh as much as those two; each a 44 px target, a line under the glyph
-   for the pointer, as under the magnifier and the bag. */
+   bag's lines, so the three weigh as much as those two; each a target as wide as the magnifier's
+   and the bag's, side by side with no gap, a line under the glyph for the pointer, as under the
+   magnifier and the bag. */
 .socialList {
   display: flex;
-  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -16,7 +16,7 @@
   position: relative;
   display: inline-grid;
   place-items: center;
-  inline-size: 44px;
+  inline-size: var(--shop-tool);
   block-size: 44px;
   color: var(--color-text);
 }

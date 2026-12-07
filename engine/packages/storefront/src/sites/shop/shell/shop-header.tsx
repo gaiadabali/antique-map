@@ -1,15 +1,17 @@
 'use client'
 
 /**
- * The shop's header (the redesign of 2026-10-20, the handoff's Poster Club skeleton): three equal
- * columns — the links in small capitals at the left, the stacked logo dead centre, and at the right
- * three groups split by thin upright rules: the languages (a code with a chevron, `./locale-menu`),
- * search and the bag, then the owner's accounts as icons (the UI/UX revision of 2026-12-04: one
- * header row, the contact bar above it gone) — sticky, with a hairline under it, white on every
- * page, the home's hero included (the design pass: one header, no clear variant). On a phone the
- * links, languages and icons move into a full-screen drawer behind the menu button, which slides in
- * from the left and back out when closed (it stays mounted until its exit has played). Every word
- * arrives as a prop.
+ * The shop's header (the redesign of 2026-10-20, the handoff's Poster Club skeleton), one row: the
+ * stacked logo at the left with the links in small capitals beside it, and at the right three
+ * groups split by thin upright rules: the languages (a code with a chevron, `./locale-menu`), search
+ * and the bag, then the owner's accounts as icons (the UI/UX revisions of 2026-12-04, the contact
+ * bar above it gone, and of 2026-12-07, the logo moved to the left and the icons drawn closer) —
+ * sticky, with a hairline under it, white on every page, the home's hero included (the design
+ * pass: one header, no clear variant). On a phone the logo is centred between the menu button and
+ * search with the bag, and the links, languages and icons move into a full-screen drawer behind
+ * the menu button, which slides in from the left and back out when closed (it stays mounted until
+ * its exit has played). The markup runs in the order the eye reads it on either screen, so the
+ * keyboard follows the same path. Every word arrives as a prop.
  */
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
@@ -98,41 +100,39 @@ export function ShopHeader({
 
   return (
     <header className={styles.header}>
-      <div className={styles.left}>
-        <button
-          ref={openRef}
-          type="button"
-          className={styles.burger}
-          aria-expanded={open}
-          aria-controls={menuId}
-          aria-label={openLabel}
-          onClick={() => {
-            setMounted(true)
-            setOpen(true)
-          }}
-        >
-          <span aria-hidden="true" />
-          <span aria-hidden="true" />
-          <span aria-hidden="true" />
-        </button>
-        <nav className={styles.nav} aria-label={navLabel}>
-          <ul className={styles.navList}>
-            {links.map((link) => (
-              <li key={link.href}>
-                <a
-                  className={styles.navLink}
-                  href={link.href}
-                  aria-current={link.current ? 'page' : undefined}
-                  {...away(link)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
+      <button
+        ref={openRef}
+        type="button"
+        className={styles.burger}
+        aria-expanded={open}
+        aria-controls={menuId}
+        aria-label={openLabel}
+        onClick={() => {
+          setMounted(true)
+          setOpen(true)
+        }}
+      >
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+      </button>
       <div className={styles.logo}>{logo}</div>
+      <nav className={styles.nav} aria-label={navLabel}>
+        <ul className={styles.navList}>
+          {links.map((link) => (
+            <li key={link.href}>
+              <a
+                className={styles.navLink}
+                href={link.href}
+                aria-current={link.current ? 'page' : undefined}
+                {...away(link)}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <div className={styles.right}>
         <div className={styles.locales}>{locales}</div>
         <div className={styles.tools}>

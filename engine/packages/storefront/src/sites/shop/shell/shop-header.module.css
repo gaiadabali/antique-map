@@ -1,14 +1,15 @@
-/* The shop's header (the handoff's oei.css §header): 3 equal columns, sticky, a hairline under it;
-   white on every page, the home's hero included (the design pass). The current link and language
-   in bold and still under the pointer; the others take a line under the pointer. Every value is a
-   token. */
+/* The shop's header (the handoff's oei.css §header, the UI/UX revision of 2026-12-07): the logo at
+   the left, the links beside it, the icons at the right; sticky, a hairline under it; white on
+   every page, the home's hero included (the design pass). The current link and language in bold
+   and still under the pointer; the others take a line under the pointer. Every value is a token. */
 
 .header {
   position: sticky;
   top: var(--shop-strip);
   z-index: 100;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--space-7);
   align-items: center;
   block-size: var(--shop-header);
   padding-inline: var(--shop-gutter);
@@ -19,11 +20,8 @@
     box-shadow var(--dur-in) var(--ease);
 }
 
-.left {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-width: 0;
+.nav {
+  min-inline-size: 0;
 }
 
 .navList {
@@ -69,7 +67,7 @@
 }
 
 .logo {
-  justify-self: center;
+  justify-self: start;
   line-height: 0;
 }
 
@@ -84,32 +82,30 @@
   min-block-size: 0;
 }
 
-/* The right: the languages | search and the bag | the icons, each group after the first opening
-   with a thin upright rule. Every item is a 44 px target with its glyph centred, so the row is
-   pulled into the gutter by the last target's spare room: the last glyph lines up with the gutter. */
+/* The right: languages | search and the bag | the icons, a thin upright rule opening each later
+   group. The icons touch, each a `--shop-tool` target with its glyph centred: about 16 px between
+   two glyphs, twice that across a rule. The row is pulled into the gutter by the last target's
+   spare room, so the last glyph lines up with the gutter. */
 .right {
   justify-self: end;
   display: flex;
   align-items: center;
-  margin-inline-end: calc(-1 * var(--space-3));
+  margin-inline-end: calc((var(--shop-tool) - 1rem) / -2);
 }
 
 .tools,
 .social {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
 }
 
-/* The rule sits about 20 px from the glyphs on either side: its own space before it, and after it
-   the group's gap and the next target's spare room. */
 .tools::before,
 .social::before {
   content: '';
   flex: none;
   inline-size: var(--rule-hair);
   block-size: 1rem;
-  margin-inline-start: var(--space-2);
+  margin-inline: var(--space-2);
   background: var(--color-border-strong);
 }
 
@@ -135,12 +131,25 @@
   background: currentColor;
 }
 
-/* On a phone the languages and icons are in the drawer: the header keeps search and the bag. */
+/* On a phone: the menu button, the logo centred, search and the bag; the rest is in the drawer. */
 @media (max-width: 56.25rem) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .logo {
+    justify-self: center;
+  }
+
   .nav,
   .locales,
   .social {
     display: none;
+  }
+
+  .tools {
+    gap: var(--space-2);
   }
 
   .tools::before {
