@@ -31,8 +31,7 @@ describe.skipIf(!server)('the activity log, on a real database', () => {
   }, 180_000)
   afterAll(() => stack?.stop(), 60_000)
 
-  /** The newest rows first, read past access as a test may. */
-  const rows = async (where: Record<string, unknown> = {}) =>
+  const read = async (where: Record<string, unknown>) =>
     (
       await stack.payload.find({
         collection: 'activity-log' as never,
@@ -43,8 +42,22 @@ describe.skipIf(!server)('the activity log, on a real database', () => {
       })
     ).docs as unknown as Row[]
 
+  /**
+   * The newest rows first, read past access as a test may — once at least `count` are there: a
+   * row is written just after the save it describes, never inside it (`./plugin`), so a test
+   * waits for it (two seconds at most; a row that should not exist is looked for that long).
+   */
+  const rows = async (where: Record<string, unknown> = {}, count = 1) => {
+    let found = await read(where)
+    for (let waited = 0; found.length < count && waited < 2000; waited += 100) {
+      await new Promise((resolve) => setTimeout(resolve, 100))
+      found = await read(where)
+    }
+    return found
+  }
+
   it('logs each staff sign-in, and a refused one with the address tried', async () => {
-    const signIns = await rows({ action: { equals: 'login' } })
+    const signIns = await rows({ action: { equals: 'login' } }, 3)
     expect(signIns.map((row) => row.userEmail).sort()).toEqual([
       'editor@staff.test',
       'owner@staff.test',
@@ -127,5 +140,23 @@ describe.skipIf(!server)('the activity log, on a real database', () => {
       json: { action: 'login', summary: 'forged' },
     })
     expect(forged.status).toBe(403)
+  })
+
+  // Last: it drops the log's table. A database not yet migrated (no `activity_log`) once turned
+  // every sign-in back to the login screen — the row's failed insert aborted the sign-in's own
+  // transaction. A row that cannot be written must leave the sign-in and the save untouched.
+  it('never fails a sign-in or a save when its row cannot be written', async () => {
+    await stack.pool.query('DROP TABLE activity_log CASCADE')
+    const signIn = await stack.rest('POST', '/api/users/login', {
+      json: { email: 'editor@staff.test', password: PASSWORD },
+    })
+    expect(signIn.status).toBe(200)
+    expect(typeof signIn.body?.token).toBe('string')
+    const product = await makeProduct(stack.payload, 'OEI-NOLOG', ['OEI-NOLOG-A3'])
+    const changed = await stack.rest('PATCH', `/api/products/${product.id}`, {
+      as: 'editor',
+      json: { price: 180_000 },
+    })
+    expect(changed.status).toBe(200)
   })
 })

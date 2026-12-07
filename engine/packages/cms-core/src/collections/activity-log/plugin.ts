@@ -1,13 +1,16 @@
 /**
  * The plugin that writes the activity log (`./collection`): added last to a CMS's plugins, it
  * adds the collection and hooks every other collection and global — a save, a publish, an
- * unpublish, a draft saved and a delete by a signed-in staff member each write one row, inside
- * the save's own transaction — and the staff accounts' sign-ins, accepted or refused.
+ * unpublish, a draft saved and a delete by a signed-in staff member each write one row — and the
+ * staff accounts' sign-ins, accepted or refused.
  *
  * Not logged: writes with no signed-in staff member (a visitor's enquiry, a payment webhook, a
  * seed, a cron), the draft autosave's every keystroke, a save that changed nothing, and the
  * records that are themselves logs (analytics events, payment events, this log). A row that cannot
- * be written is reported in the server log and never fails the save it describes.
+ * be written is reported in the server log and never fails the save it describes: each row is
+ * written in its own transaction, never the save's — one failed statement inside a Postgres
+ * transaction aborts all of it, and a log missing its table (a database not yet migrated) once
+ * turned every sign-in back to the login screen.
  */
 import type {
   CollectionAfterChangeHook,
@@ -85,7 +88,17 @@ function staffOf(req: PayloadRequest): Staff | null {
 const skipped = (req: PayloadRequest, context: RequestContext | undefined) =>
   context?.activityLog === 'skip' || flag(req.query?.autosave)
 
-async function write(payload: Payload, req: PayloadRequest | undefined, entry: Entry) {
+/**
+ * Queues one row and returns at once: the save or sign-in it describes is never held for it. The
+ * row is written on its own connection once that one is free — never inside the save's
+ * transaction (one failed statement there aborts the whole save), and never awaited while the
+ * save holds its connection (a small pool would wait on itself).
+ */
+function write(payload: Payload, entry: Entry): void {
+  void writeRow(payload, entry)
+}
+
+async function writeRow(payload: Payload, entry: Entry) {
   const email = (entry.staff?.email || entry.email || '').slice(0, 200)
   const fields = (entry.fields ?? []).join(', ').slice(0, 2000)
   const title = entry.docTitle ?? ''
@@ -103,7 +116,6 @@ async function write(payload: Payload, req: PayloadRequest | undefined, entry: E
     await payload.create({
       collection: ACTIVITY_LOG_SLUG as never,
       overrideAccess: true,
-      ...(req ? { req } : {}),
       context: { activityLog: 'skip' },
       data: {
         summary,
@@ -130,7 +142,7 @@ const afterChange: CollectionAfterChangeHook = async (args) => {
   const action = actionOf(operation, before, doc, flag(req.query?.draft))
   const fields = operation === 'create' ? [] : changedFields(before, doc)
   if ((action === 'update' || action === 'draft') && fields.length === 0) return
-  await write(req.payload, req, {
+  write(req.payload, {
     action,
     target: collectionLabel(collection),
     staff,
@@ -144,7 +156,7 @@ const afterChange: CollectionAfterChangeHook = async (args) => {
 const afterDelete: CollectionAfterDeleteHook = async ({ collection, doc, id, req, context }) => {
   const staff = staffOf(req)
   if (staff === null || skipped(req, context)) return
-  await write(req.payload, req, {
+  write(req.payload, {
     action: 'delete',
     target: collectionLabel(collection),
     staff,
@@ -164,7 +176,7 @@ const afterGlobalChange: GlobalAfterChangeHook = async ({
   if (staff === null || skipped(req, context)) return
   const fields = changedFields(previousDoc, doc)
   if (fields.length === 0) return
-  await write(req.payload, req, {
+  write(req.payload, {
     action: 'update',
     target: labelOf(global.label, global.slug),
     staff,
@@ -175,7 +187,7 @@ const afterGlobalChange: GlobalAfterChangeHook = async ({
 
 const afterLogin: CollectionAfterLoginHook = async ({ collection, user, req }) => {
   const staff = { id: user.id, email: typeof user.email === 'string' ? user.email : '' }
-  await write(req.payload, req, { action: 'login', target: collectionLabel(collection), staff })
+  write(req.payload, { action: 'login', target: collectionLabel(collection), staff })
 }
 
 /** A refused sign-in: the address tried, written apart from the failed request's transaction. */
@@ -184,7 +196,7 @@ const afterLoginError: CollectionAfterErrorHook = async ({ error, req, collectio
   if (name !== 'AuthenticationError' && name !== 'LockedAuth') return
   if (!String(req.pathname ?? req.url ?? '').endsWith('/login')) return
   const tried = (req.data as { email?: unknown } | undefined)?.email
-  await write(req.payload, undefined, {
+  write(req.payload, {
     action: 'login-failed',
     target: collectionLabel(collection),
     staff: null,
