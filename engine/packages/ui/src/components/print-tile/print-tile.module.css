@@ -23,11 +23,13 @@
   aspect-ratio: 1;
 }
 
+/* `--print-stage-place` lets a site stand the print at the stage's foot (the shop's product cards,
+   so their words sit just under it); centred by default. */
 .stage {
   position: absolute;
   inset: var(--print-stage-inset, 10% 12% 13%);
   display: grid;
-  place-items: center;
+  place-items: var(--print-stage-place, center);
   container-type: size;
 }
 

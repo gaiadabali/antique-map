@@ -67,6 +67,38 @@
   color: var(--color-text-muted);
 }
 
+/* A product's card (the UI/UX revision of 2026-12-07): a square place, the frame standing at its
+   foot, so the name sits 16 px under it whatever the print's shape and every card in a row keeps
+   its words on one line; the name, then the price on the next line, centred. */
+.stacked .well {
+  --print-tile-ratio: 1;
+  --print-stage-inset: 0 11%;
+  --print-stage-place: end center;
+}
+
+.stacked .info {
+  padding: var(--space-4) 0 0;
+  text-align: center;
+}
+
+.stacked .row {
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.stacked .meta {
+  justify-content: center;
+}
+
+/* a stacked rail's skeleton (`./rail-skeleton`): its two lines, centred, as the name and price */
+.lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.0625rem;
+}
+
 .card:hover .title,
 .card:focus-visible .title {
   text-decoration: underline;
