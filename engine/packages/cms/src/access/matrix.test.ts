@@ -81,6 +81,8 @@ const MATRIX: Record<string, Row> = {
   'chat-sessions': OWNERS_ALONE,
   discounts: OWNERS_ALONE,
   events: { read: OWNER, create: OWNER, update: NOBODY, delete: NOBODY },
+  // Who did what in the admin: the owner reads it; only the server writes it (no API write).
+  'activity-log': { read: OWNER, create: NOBODY, update: NOBODY, delete: NOBODY },
   // Payload's key-value store: nobody, over any API.
   'payload-kv': { read: NOBODY, create: NOBODY, update: NOBODY, delete: NOBODY },
   'payload-locked-documents': {

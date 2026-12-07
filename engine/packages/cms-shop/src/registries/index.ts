@@ -1,11 +1,13 @@
 /**
  * The shop CMS's registries: its collections and globals checked
  * (`@engine/cms-core/registries/checks`), its admin views (`../admin/registry`), its plugins — the
- * media storage, every upload collection to the shop's own bucket (PLAN-V2 Q3) — and its jobs:
+ * media storage, every upload collection to the shop's own bucket (PLAN-V2 Q3), and the activity log
+ * (`@engine/cms-core/collections/activity-log`) — and its jobs:
  * none yet (the payment sweeps and reconcile run from the cron routes, `../shop/payments/http`).
  */
 import { checkedCollections, checkedGlobals } from '@engine/cms-core/registries/checks'
 import { uniqueEntries, type RegistryEntry } from '@engine/cms-core/registries/entries'
+import { activityLogPlugin } from '@engine/cms-core/collections/activity-log'
 import { mediaStoragePlugin } from '@engine/cms-core/registries/storage'
 import type { AdminViewConfig, CollectionConfig, GlobalConfig, Plugin } from 'payload'
 
@@ -30,5 +32,7 @@ export function shopAdminViews(
 export function shopPlugins(env: Env): Plugin[] {
   return uniqueEntries('plugins', [
     { name: 'media-storage', owner: 'SCH', value: mediaStoragePlugin(env) },
+    // Last, so it hooks every collection and global the others leave (the owner's request, 2026-12-07).
+    { name: 'activity-log', owner: 'SCH', value: activityLogPlugin() },
   ])
 }

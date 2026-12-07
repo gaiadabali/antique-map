@@ -90,6 +90,7 @@ export interface Config {
     users: User
     events: Event
     'payment-events': PaymentEvent
+    'activity-log': ActivityLog
     'payload-kv': PayloadKv
     'payload-locked-documents': PayloadLockedDocument
     'payload-preferences': PayloadPreference
@@ -124,6 +125,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>
     events: EventsSelect<false> | EventsSelect<true>
     'payment-events': PaymentEventsSelect<false> | PaymentEventsSelect<true>
+    'activity-log': ActivityLogSelect<false> | ActivityLogSelect<true>
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>
     'payload-locked-documents':
       PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>
@@ -2190,6 +2192,30 @@ export interface PaymentEvent {
   createdAt: string
 }
 /**
+ * Who did what in the admin, newest first: each change, publish and delete by a staff member, and each sign-in. Field names only — never the values. Read-only.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "activity-log".
+ */
+export interface ActivityLog {
+  id: number
+  summary?: string | null
+  action:
+    'create' | 'update' | 'draft' | 'publish' | 'unpublish' | 'delete' | 'login' | 'login-failed'
+  user?: (number | null) | User
+  /**
+   * As it was at the time, so the row stays readable if the account is removed.
+   */
+  userEmail?: string | null
+  target?: string | null
+  docId?: string | null
+  docTitle?: string | null
+  fields?: string | null
+  locale?: string | null
+  updatedAt: string
+  createdAt: string
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -2304,6 +2330,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'payment-events'
         value: number | PaymentEvent
+      } | null)
+    | ({
+        relationTo: 'activity-log'
+        value: number | ActivityLog
       } | null)
   globalSlug?: string | null
   user: {
@@ -3582,6 +3612,23 @@ export interface PaymentEventsSelect<T extends boolean = true> {
   outcome?: T
   payloadHash?: T
   receivedAt?: T
+  updatedAt?: T
+  createdAt?: T
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "activity-log_select".
+ */
+export interface ActivityLogSelect<T extends boolean = true> {
+  summary?: T
+  action?: T
+  user?: T
+  userEmail?: T
+  target?: T
+  docId?: T
+  docTitle?: T
+  fields?: T
+  locale?: T
   updatedAt?: T
   createdAt?: T
 }
