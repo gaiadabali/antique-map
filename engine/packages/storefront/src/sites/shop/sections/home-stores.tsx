@@ -12,6 +12,7 @@ import { storeDirectory, type StoreDirectoryData } from '../../../server/shop/st
 import { storesText } from '../stores/copy'
 import { areaAnchors, sectionLabels } from '../stores/stores-view'
 import { CapsLink } from '../ui/caps-link'
+import hover from '../ui/hover-line.module.css'
 import { sectionsText } from './copy'
 import styles from './sections.module.css'
 
@@ -53,7 +54,9 @@ async function Stores({ locale }: { readonly locale: SiteLocale }) {
       <ul className={styles.regions}>
         {links.map((label, index) => (
           <li key={label}>
-            <a href={`${storesHref}#${anchors[index] ?? ''}`}>{label}</a>
+            <a className={hover.line} href={`${storesHref}#${anchors[index] ?? ''}`}>
+              {label}
+            </a>
           </li>
         ))}
       </ul>

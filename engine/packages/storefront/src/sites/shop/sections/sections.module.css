@@ -148,6 +148,8 @@
   list-style: none;
 }
 
+/* no line at rest; under the pointer the header's links' line (`../ui/hover-line`, the UI/UX
+   revision of 2026-12-07) */
 .regions a {
   display: inline-flex;
   align-items: center;
