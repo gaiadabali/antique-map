@@ -138,10 +138,13 @@
   color: var(--color-text-muted);
 }
 
+/* the bar: the line at the left, the legal links and the bridge to the originals as one group in
+   the bar's middle (the UI/UX revision of 2026-12-07), the two side columns equal so it is true */
 .bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-5);
+  column-gap: var(--space-5);
   min-block-size: 2.375rem;
   padding-inline: var(--shop-gutter);
   background: var(--shop-warm);
@@ -161,22 +164,20 @@
   color: var(--color-text);
 }
 
-.legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .copyright {
   margin: 0;
   color: var(--color-text-muted);
 }
 
-.sister {
-  margin-inline-start: auto;
+.barLinks {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 @media (max-width: 56.25rem) {
@@ -213,27 +214,27 @@
     margin-inline: -0.875rem;
   }
 
-  /* Two rows 12 apart, the bridge centred on the second: each link's 24 px target circle
-     stays clear of its neighbours (WCAG 2.5.8's spacing rule) at the handoff's 18 px rows. */
+  /* One column, all centred: the links first, rows 12 apart, the line under them; each link's
+     24 px target circle stays clear of its neighbours (WCAG 2.5.8's spacing rule) at the
+     handoff's 18 px rows. */
   .bar {
-    flex-wrap: wrap;
-    gap: var(--space-3) 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: var(--space-3);
     padding-block: 0.625rem;
+    text-align: center;
   }
 
   .bar a {
     min-block-size: 1.125rem;
   }
 
-  .legal {
-    flex-basis: 100%;
-    gap: var(--space-2) var(--space-5);
+  .barLinks {
+    grid-column: 1;
+    gap: var(--space-3) var(--space-5);
   }
 
-  .sister {
-    flex-basis: 100%;
-    justify-content: center;
-    margin-inline-start: 0;
-    text-align: center;
+  .copyright {
+    order: 1;
   }
 }

@@ -73,7 +73,7 @@ const RENDERERS: Renderers = {
       allHref={createHref(SITES.shop)('browse', {}, locale)}
     />
   ),
-  steps: (block) => <Process block={block} />,
+  steps: (block, { locale }) => <Process locale={locale} block={block} />,
   story: (block, { locale }) => <Story locale={locale} block={block} />,
   originals: (block, { locale }) => <Originals locale={locale} block={block} />,
   pageHero: (block, { locale }) => <PageHero locale={locale} block={block} />,

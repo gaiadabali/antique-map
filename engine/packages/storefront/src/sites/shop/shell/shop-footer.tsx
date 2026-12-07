@@ -5,9 +5,10 @@
  * the header's links untitled; Contact flush right (the owner's social accounts from
  * `site-settings` as 16 px icons with WhatsApp's after them, then the phone, email and address —
  * the bar at the top and the menu keep WhatsApp's number in words, TASKS.md 28.2 — and the hours,
- * or the lexicon's placeholder while it answers none) — then a white bar with the legal links (CMS
- * pages), the line at the
- * bottom and the bridge to the gallery of originals. A link to anything unpublished is already
+ * or the lexicon's placeholder while it answers none) — then the bar: the line at the left and, in
+ * its middle, the legal links (CMS pages; while the owner lists none, the shop's own Privacy Policy
+ * and Terms & Conditions, each once published — the UI/UX revision of 2026-12-07) before the
+ * bridge to the gallery of originals, all with the same hover. A link to anything unpublished is
  * dropped (`server/shop/pages/navigation`); every other word is the shell's lexicon.
  */
 import type { LocaleCode } from '@engine/config/constants'
@@ -15,6 +16,7 @@ import type { SiteLocale } from '@engine/config/sites'
 import { PROXY_REQUEST_HEADERS } from '@engine/http/manifest'
 import { headers } from 'next/headers'
 
+import { loadLegalPages } from '../../../server/shop/pages/navigation/legal-pages'
 import type { NavLink, ShopNavigationVM } from '../../../server/shop/pages/navigation/load'
 import type { PublicSiteSettings } from '@engine/site/site-settings'
 import { isCurrent, navItems } from '../../../shell/primary-nav'
@@ -44,6 +46,15 @@ export async function ShopFooter({ locale, logo, settings, nav, t }: Props) {
     all.find((line) => line.key === 'whatsapp'),
   )
   const lines = all.filter((line) => line.key !== 'whatsapp')
+  // The owner's legal links, or the shop's own legal pages that are published.
+  const legal: readonly NavLink[] =
+    nav.legal.length > 0
+      ? nav.legal
+      : (await loadLegalPages(locale as SiteLocale)).map(({ page, href }) => ({
+          label: words(page === 'privacy' ? 'shell.shop.privacy' : 'shell.shop.terms'),
+          href,
+          external: false,
+        }))
   // The header's links stand in for columns the owner has not made yet.
   const explore: readonly NavLink[] =
     nav.menu.length > 0
@@ -132,28 +143,27 @@ export async function ShopFooter({ locale, logo, settings, nav, t }: Props) {
         </div>
       </div>
       <div className={styles.bar}>
-        {nav.legal.length > 0 ? (
-          <ul className={styles.legal}>
-            {nav.legal.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        ) : null}
         <p className={styles.copyright}>
           {nav.copyright ??
             words('shell.shop.copyright', { year: String(new Date().getFullYear()) })}
         </p>
-        {/* The bridge to the originals: for now the owner's live gallery site, in a new tab, until
-            the new gallery launches (then `sisterHref('gallery', locale)` again). */}
-        <a
-          className={styles.sister}
-          {...GALLERY_LIVE_LINK}
-          aria-label={t('shell.newTab', { label: nav.galleryLinkLabel ?? t('shell.sister') })}
-        >
-          {nav.galleryLinkLabel ?? t('shell.sister')}
-        </a>
+        <ul className={styles.barLinks}>
+          {legal.map((item) => (
+            <li key={item.href}>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+          <li>
+            {/* The bridge to the originals: for now the owner's live gallery site, in a new tab,
+                until the new gallery launches (then `sisterHref('gallery', locale)` again). */}
+            <a
+              {...GALLERY_LIVE_LINK}
+              aria-label={t('shell.newTab', { label: nav.galleryLinkLabel ?? t('shell.sister') })}
+            >
+              {nav.galleryLinkLabel ?? t('shell.sister')}
+            </a>
+          </li>
+        </ul>
       </div>
     </footer>
   )

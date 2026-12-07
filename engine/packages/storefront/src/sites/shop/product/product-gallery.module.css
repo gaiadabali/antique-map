@@ -46,9 +46,11 @@
   --print-stage-inset: 4% 3.5rem;
 }
 
-/* the enlarge icon, no word: a small white square in the stage's corner, inked under the pointer */
+/* the enlarge icon, no word: a small white square in the stage's corner, inked under the pointer,
+   which stays the plain arrow over it (the UI/UX revision of 2026-12-07: no magnifier there) */
 .zoom {
   position: absolute;
+  cursor: default;
   inset-block-end: var(--space-4);
   inset-inline-end: var(--space-4);
   display: grid;
