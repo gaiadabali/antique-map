@@ -105,8 +105,27 @@ export function navSections(
   })
 }
 
-/** `/admin` is current only on itself; any other entry also on the pages under it. */
+/**
+ * The screens that belong to a menu entry without sitting under its address (the owner's request,
+ * 2026-12-07: the sidebar shows where a person is, whichever door they came in by) — a lead opened
+ * from the inbox is the inbox's, a staff member being added is Staff's, a raw order or stock row is
+ * the orders inbox's or the stock matrix's.
+ */
+const RELATED: Readonly<Record<string, readonly string[]>> = {
+  '/admin/leads': ['/admin/collections/leads'],
+  '/admin/orders': ['/admin/collections/orders'],
+  '/admin/stock': ['/admin/collections/stock-levels'],
+  '/admin/collections/users': ['/admin/staff'],
+}
+
+const under = (pathname: string, href: string) =>
+  pathname === href || pathname.startsWith(`${href}/`)
+
+/**
+ * `/admin` is current only on itself; any other entry also on the pages under it — an editor
+ * opened from a list marks that list — and on the screens related to it (`RELATED`).
+ */
 export function isCurrent(pathname: string, href: string): boolean {
   if (href === '/admin') return pathname === '/admin' || pathname === '/admin/'
-  return pathname === href || pathname.startsWith(`${href}/`)
+  return under(pathname, href) || (RELATED[href] ?? []).some((path) => under(pathname, path))
 }
