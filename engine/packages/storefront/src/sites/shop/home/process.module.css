@@ -1,5 +1,5 @@
-/* The process band (the handoff's oei.css §band): since the UI/UX revision of 2026-12-07, one row
-   of two halves per step, words and picture alternating. Every value is a token. */
+/* The process band (the handoff's oei.css §band): since the UI/UX revisions of 2026-12-07, the
+   steps side by side, each a picture with its words centred under it. Every value is a token. */
 
 .band {
   padding: 2.5rem var(--shop-gutter) var(--shop-section);
@@ -14,61 +14,58 @@
   text-wrap: balance;
 }
 
+/* Three to a row, each a third of the band; fewer steps (the owner's to set, 1 to 6) stay that
+   width and sit in the middle instead of leaving an empty column at the right. */
 .steps {
-  display: grid;
-  row-gap: var(--space-8);
-  max-inline-size: 67.5rem;
-  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-7) var(--space-6);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* two equal halves; the words in the first, the picture in the second, swapped on every other
-   row so the pictures zigzag down the band */
 .step {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-areas: 'words picture';
+  display: flex;
+  flex: 0 1 calc((100% - 2 * var(--space-6)) / 3);
+  flex-direction: column;
   align-items: center;
-  column-gap: var(--space-8);
-}
-
-.step:nth-child(even) {
-  grid-template-areas: 'picture words';
-}
-
-.words {
-  grid-area: words;
-  justify-self: center;
-  inline-size: min(100%, 26rem);
+  min-inline-size: 0;
+  text-align: center;
 }
 
 .picture {
-  grid-area: picture;
-  min-inline-size: 0;
+  inline-size: 100%;
 }
 
-/* the picture's well: landscape, the framed print standing in its middle */
+/* the picture's well: square, the framed print standing at its foot as on the shop's cards, so
+   every step's words start the same distance under its frame */
 .tile {
-  --print-tile-ratio: 5 / 4;
-  --print-stage-inset: 6%;
+  --print-tile-ratio: 1;
+  --print-stage-inset: 0 11%;
+  --print-stage-place: end center;
 }
 
 .numeral {
   display: block;
+  margin-block-start: var(--space-5);
   font: var(--shop-numeral);
   color: var(--shop-umber);
 }
 
 .stepTitle {
-  margin: var(--space-4) 0 0;
-  font: var(--shop-title-page);
+  margin: var(--space-3) 0 0;
+  font: var(--shop-title-sub);
+  line-height: 1.1;
   text-wrap: balance;
 }
 
 .stepBody {
-  margin: var(--space-3) 0 0;
-  font: var(--shop-text-read);
+  max-inline-size: 22rem;
+  margin: var(--space-2) 0 0;
+  font: var(--shop-text-body);
+  line-height: 1.5;
   color: var(--color-text-muted);
 }
 
@@ -81,20 +78,12 @@
     margin-block-end: var(--space-5);
   }
 
-  .steps {
-    row-gap: var(--space-7);
+  /* one under another; the picture kept to 288 px so a step fits the screen */
+  .step {
+    flex-basis: 100%;
   }
 
-  /* one column: the picture above its words on every row */
-  .step,
-  .step:nth-child(even) {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'picture' 'words';
-    row-gap: var(--space-5);
-  }
-
-  .words {
-    justify-self: stretch;
-    inline-size: auto;
+  .picture {
+    inline-size: min(100%, 18rem);
   }
 }

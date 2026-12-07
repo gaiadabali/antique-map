@@ -1,9 +1,10 @@
 /**
  * Numbered steps (the shop home's "how a print is made", the redesign of 2026-10-20, the handoff's
  * Poster Club USP band): a full-bleed warm band, the title centred above the steps. Since the UI/UX
- * revision of 2026-12-07 ("the client wants a visual"), each step is a row of two halves that
- * alternate — its words in one, a picture in the other, the first row's picture at the right — and
- * on a phone the picture stands above the words. The words are the page's `steps` block.
+ * revisions of 2026-12-07 ("the client wants a visual", then "horizontal, the title and short
+ * description under the asset, centred"), the steps stand side by side, each a picture with its
+ * numeral, title and words centred under it; on a phone one under another. The words are the
+ * page's `steps` block.
  *
  * The block has no picture of its own yet, so the pictures are the home's stand-ins, as in the
  * story and the originals sections: every step but the last shows one of the gallery's originals
@@ -22,7 +23,7 @@ import styles from './process.module.css'
  */
 const FIRST = 3
 
-const SIZES = '(max-width: 56.25rem) 90vw, 40vw'
+const SIZES = '(max-width: 56.25rem) 18rem, 30vw'
 
 export function Process({
   locale,
@@ -41,13 +42,6 @@ export function Process({
       <ol className={styles.steps}>
         {block.steps.map((step, at) => (
           <li key={`${at}-${step.title}`} className={styles.step}>
-            <div className={styles.words}>
-              <span className={styles.numeral} aria-hidden="true">
-                {String(at + 1).padStart(2, '0')}
-              </span>
-              <h3 className={styles.stepTitle}>{step.title}</h3>
-              {step.body ? <p className={styles.stepBody}>{step.body}</p> : null}
-            </div>
             <div className={styles.picture} aria-hidden="true">
               {at < last ? (
                 <OriginalPrint
@@ -65,6 +59,11 @@ export function Process({
                 />
               )}
             </div>
+            <span className={styles.numeral} aria-hidden="true">
+              {String(at + 1).padStart(2, '0')}
+            </span>
+            <h3 className={styles.stepTitle}>{step.title}</h3>
+            {step.body ? <p className={styles.stepBody}>{step.body}</p> : null}
           </li>
         ))}
       </ol>
