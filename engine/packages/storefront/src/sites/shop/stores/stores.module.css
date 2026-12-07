@@ -1,6 +1,5 @@
 /* The stores page (the handoff's oei.css §stores): breadcrumb and head, a sticky area sub-nav,
-   each area's stores two to a row on hairlines (the UI/UX revision of 2026-12-07; three before),
-   so a flagship's or Nearby's card is as wide as a region's. Every value is a token. */
+   each area's stores two to a row on hairlines, as wide as a region's (UI/UX, 2026-12-07). */
 
 .page {
   width: var(--page-wrap);
@@ -33,8 +32,7 @@
   color: var(--color-text-muted);
 }
 
-/* On this page an anchor lands an area's title just under the sticky header and area nav, and
-   the page glides there (the shell's own scroll padding is for the header alone). */
+/* An anchor lands an area's title under the sticky header and area nav, gliding there. */
 :global(html[data-site]):has(.page) {
   --stores-nav: 3.1875rem;
 
@@ -89,8 +87,7 @@
   transition: color var(--dur-out) var(--ease);
 }
 
-/* under the pointer, the header's links' line (`../ui/hover-line`, the UI/UX revision of
-   2026-12-07) */
+/* under the pointer, the header's links' line (`../ui/hover-line`, UI/UX 2026-12-07) */
 .areaLink:focus-visible,
 .areaLink[aria-current] {
   color: var(--color-text);
@@ -143,11 +140,10 @@
   grid-template-columns: 1fr;
 }
 
-/* a photograph at the left, 144 px square on every card (the UI/UX revision of 2026-12-07: half
-   as large again as the 96 before), the words beside it */
+/* the photograph at the left, 260 px square (UI/UX 2026-12-07), or 45 % of a narrower card */
 .store {
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-columns: min(16.25rem, 45%) minmax(0, 1fr);
   column-gap: var(--space-4);
   align-items: start;
   padding: 1rem 1.5625rem 1.25rem 0;
@@ -218,8 +214,16 @@
     grid-template-columns: 1fr;
   }
 
+  /* on the phone the photograph stands above the words at its full 260 px */
   .store {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-4);
     padding-inline-end: 0;
+  }
+
+  .photo {
+    inline-size: min(100%, 16.25rem);
+    margin-block-start: 0;
   }
 }
 
