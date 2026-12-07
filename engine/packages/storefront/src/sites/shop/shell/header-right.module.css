@@ -28,18 +28,27 @@
   background: var(--color-border-strong);
 }
 
-/* On a phone the languages and the icons are in the drawer: search and the bag stay, no rule. */
+/* On a phone (the UI/UX revision of 2026-12-07) the languages are in the drawer; search and the
+   bag stay, then the rule and the owner's accounts. The targets grow to 44 px, so the rule keeps
+   about 24 px from the glyphs with 8 px of its own space, and the row fits a 320 px screen. */
 @media (max-width: 56.25rem) {
-  .locales,
-  .social {
+  .locales {
     display: none;
-  }
-
-  .tools {
-    gap: var(--space-2);
   }
 
   .tools::before {
     content: none;
+  }
+
+  .social::before {
+    margin-inline: var(--space-2);
+  }
+}
+
+/* On the narrowest phones (320 px) the five targets narrow to 40 px, still a thumb's width, so
+   the logo keeps about 24 px of air before the magnifier. */
+@media (max-width: 21.25rem) {
+  .right {
+    --shop-tool: 2.5rem;
   }
 }

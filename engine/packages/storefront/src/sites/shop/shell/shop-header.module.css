@@ -92,14 +92,16 @@
   background: currentColor;
 }
 
-/* On a phone: the menu button, the logo centred, search and the bag; the rest is in the drawer. */
+/* On a phone (the UI/UX revision of 2026-12-07): the menu button and the logo at the left, 20 px
+   between the button's lines and the logo, then search, the bag and the owner's accounts at the
+   right; the links and the languages are in the drawer. */
 @media (max-width: 56.25rem) {
   .header {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: auto auto minmax(0, 1fr);
   }
 
   .logo {
-    justify-self: center;
+    margin-inline-start: var(--space-2);
   }
 
   .nav {
@@ -234,10 +236,10 @@
   text-decoration-thickness: var(--rule-hair);
 }
 
+/* The languages straight under the links, where the accounts' icons stood before they moved into
+   the header (the UI/UX revision of 2026-12-07); the last link's hairline is the rule above them. */
 .drawerLocales {
-  margin-block-start: auto;
-  padding: var(--space-4) var(--shop-gutter) calc(var(--space-4) + env(safe-area-inset-bottom));
-  box-shadow: inset 0 var(--rule-hair) 0 var(--color-border);
+  padding: var(--space-3) var(--shop-gutter);
 }
 
 @media (prefers-reduced-motion: reduce) {

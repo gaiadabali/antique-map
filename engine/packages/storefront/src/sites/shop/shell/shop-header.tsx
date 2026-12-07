@@ -7,10 +7,11 @@
  * and the bag, then the owner's accounts as icons (the UI/UX revisions of 2026-12-04, the contact
  * bar above it gone, and of 2026-12-07, the logo moved to the left and the icons drawn closer) —
  * sticky, with a hairline under it, white on every page, the home's hero included (the design
- * pass: one header, no clear variant). On a phone the logo is centred between the menu button and
- * search with the bag, and the links, languages and icons move into a full-screen drawer behind
- * the menu button, which slides in from the left and back out when closed (it stays mounted until
- * its exit has played). The markup runs in the order the eye reads it on either screen, so the
+ * pass: one header, no clear variant). On a phone (the UI/UX revision of 2026-12-07) the logo
+ * stands at the left beside the menu button, search, the bag and the icons at the right, and the
+ * links and the languages (straight under the links) move into a full-screen drawer behind the
+ * menu button, which slides in from the left and back out when closed (it stays mounted until its
+ * exit has played). The markup runs in the order the eye reads it on either screen, so the
  * keyboard follows the same path. Every word arrives as a prop.
  */
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
@@ -186,8 +187,8 @@ export function ShopHeader({
               ))}
             </ul>
           </nav>
-          {contact}
           <div className={styles.drawerLocales}>{drawerLocales ?? locales}</div>
+          {contact}
         </div>
       )}
     </header>

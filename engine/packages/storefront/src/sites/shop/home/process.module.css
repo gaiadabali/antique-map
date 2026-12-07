@@ -1,8 +1,9 @@
 /* The process band (the handoff's oei.css §band): since the UI/UX revisions of 2026-12-07, the
-   steps side by side, each a picture with its words centred under it. Every value is a token. */
+   steps side by side, each a picture with its words centred under it, with 96 px of warm ground
+   above the title and under the steps (48 px on a phone). Every value is a token. */
 
 .band {
-  padding: 2.5rem var(--shop-gutter) var(--shop-section);
+  padding: var(--space-9) var(--shop-gutter);
   background: var(--shop-warm);
 }
 
@@ -78,7 +79,7 @@
 
 @media (max-width: 56.25rem) {
   .band {
-    padding-block: 1.3125rem var(--shop-section);
+    padding-block: var(--space-7);
   }
 
   .title {

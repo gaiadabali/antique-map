@@ -1,5 +1,6 @@
-/* The shop header's icons for the owner's accounts (`./shop-header-slot`), beside the bag; the
-   header hides them on a phone, where the drawer has them. Every value is a token. */
+/* The shop header's icons for the owner's accounts (`./shop-header-slot`), beside the bag on every
+   screen; since the UI/UX revision of 2026-12-07 the phone's drawer no longer repeats them. Every
+   value is a token. */
 
 /* The owner's accounts beside the bag: the brands' solid marks a size under the magnifier's and the
    bag's lines, so the three weigh as much as those two; each a target as wide as the magnifier's

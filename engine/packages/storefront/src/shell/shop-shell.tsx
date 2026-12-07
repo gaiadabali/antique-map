@@ -71,7 +71,8 @@ export async function ShopShell({ shell, t, children }: Props) {
       {reader !== null ? <PreviewBar locale={locale} /> : null}
       <Announcement text={announcement?.text ?? null} link={announcement?.link} t={t} />
       {/* One header row (the UI/UX revision of 2026-12-04): the contact bar above it is gone, its
-          icons beside the bag. The contact stays in the phone's menu and the footer (TASKS.md 28.2). */}
+          icons beside the bag, on a phone too (2026-12-07), so the phone's menu keeps the contact
+          lines without the icons. The contact stays in the footer as well (TASKS.md 28.2). */}
       <ShopHeaderSlot
         locale={shell.locale}
         logo={<BrandLink shell={shell} t={t} src={nav.logo.light} />}
@@ -80,15 +81,7 @@ export async function ShopShell({ shell, t, children }: Props) {
         icons={icons}
         newTab={newTab}
         menu={nav.menu}
-        contact={
-          <ContactStrip
-            contact={settings.contact}
-            locale={locale}
-            variant="menu"
-            social={settings.social}
-            newTab={newTab}
-          />
-        }
+        contact={<ContactStrip contact={settings.contact} locale={locale} variant="menu" />}
         t={t}
       />
       <main id="main" className="site-main">
