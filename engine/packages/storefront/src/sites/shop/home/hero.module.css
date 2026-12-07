@@ -64,10 +64,10 @@ p.lede {
   color: var(--color-text-muted);
 }
 
+/* the right half: the page's own white behind the frame (the UI/UX revision of 2026-12-07) */
 .wall {
   position: relative;
   min-inline-size: 0;
-  background: var(--shop-well);
 }
 
 /* The tile is the whole right half: the frame centred below the header. */

@@ -46,7 +46,8 @@
   --shop-on-umber: var(--primitive-oei-white);
   --shop-sheet-shadow: 0 -2px 8px #00000014;
 
-  /* a print framed in code: a soft-black frame, a 7 % mount, over a grey well */
+  /* a print framed in code: a soft-black frame, a 7 % mount, hung on the page itself (the UI/UX
+     revision of 2026-12-07: no grey well behind it) */
   --shop-frame: var(--primitive-oei-ink);
   --shop-frame-width: clamp(4px, 0.5cqi, 8px);
   --shop-mount-pad: 7%;
@@ -61,8 +62,8 @@
   --button-tracking: var(--shop-tracking-caps);
   --button-case: uppercase;
   --print-tile-ratio: 10 / 13;
-  --print-tile-bg: var(--shop-well);
-  --print-tile-bg-hover: var(--shop-well-hover);
+  --print-tile-bg: transparent;
+  --print-tile-bg-hover: transparent;
   --print-stage-inset: 9% 11%;
   --print-frame-width: var(--shop-frame-width);
   --print-frame-color: var(--shop-frame);
