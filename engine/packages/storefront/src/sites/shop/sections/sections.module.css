@@ -58,28 +58,34 @@
   list-style: none;
 }
 
+/* the words centred under the cover, as a shop card's (the UI/UX revision of 2026-12-07) */
 .articleLink {
   display: grid;
-  gap: var(--space-2);
+  justify-items: center;
+  gap: var(--space-1);
   color: var(--color-text);
+  text-align: center;
   text-decoration: none;
 }
 
 /* The cover hangs whole as a print in this 4 : 3 place (the shared print tile, as a product
-   card's), on the page's own white (the UI/UX revision of 2026-12-07: no grey well), so a tall
-   cover and a wide one sit alike: nothing cropped, no band left under it. */
+   card's), on the page's own white (the UI/UX revision of 2026-12-07: no grey well), standing at
+   its foot so the title sits 16 px under it whether the cover is tall or wide; nothing cropped. */
 .articleCover {
   --print-tile-ratio: 4 / 3;
+  --print-stage-inset: 0 11%;
+  --print-stage-place: end center;
 
   display: block;
   position: relative;
+  inline-size: 100%;
   aspect-ratio: 4 / 3;
-  overflow: hidden;
 }
 
 .articleTitle {
-  margin: var(--space-1) 0 0;
+  margin: var(--space-3) 0 0;
   font: var(--shop-title-sub);
+  text-wrap: balance;
 }
 
 .articleLink:hover .articleTitle,

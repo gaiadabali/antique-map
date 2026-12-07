@@ -36,7 +36,7 @@ async function safely<T>(read: () => Promise<T>, empty: T): Promise<T> {
 }
 
 function Streamed({ title, children }: { readonly title: string; readonly children: ReactNode }) {
-  return <Suspense fallback={<RailSkeleton title={title} stacked />}>{children}</Suspense>
+  return <Suspense fallback={<RailSkeleton title={title} />}>{children}</Suspense>
 }
 
 function railProps(id: string, title: string, locale: SiteLocale) {

@@ -11,7 +11,13 @@
   outline-offset: 3px;
 }
 
+/* A square place, the frame standing at its foot (the UI/UX revision of 2026-12-07), so the words
+   sit 16 px under it whatever the print's shape, and every card in a row keeps them on one line. */
 .well {
+  --print-tile-ratio: 1;
+  --print-stage-inset: 0 11%;
+  --print-stage-place: end center;
+
   position: relative;
   display: block;
 }
@@ -30,72 +36,42 @@
   text-transform: uppercase;
 }
 
+/* the words, centred under the frame: the name, then the price or the count on the next line */
 .info {
-  display: block;
-  padding: var(--shop-gap);
-}
-
-.row {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-2);
-  min-block-size: 1.0625rem;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-4) 0 0;
   font: var(--shop-text-meta);
+  text-align: center;
 }
 
 .title {
   margin: 0;
   font: inherit;
   color: inherit;
+  text-wrap: balance;
 }
 
 .aside {
-  flex: none;
   white-space: nowrap;
 }
 
-/* a Price inside keeps the row's 13 px */
+/* a Price inside keeps the line's 13 px */
 .aside > * {
   font: inherit;
 }
 
 .meta {
-  justify-content: flex-start;
+  display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0 var(--space-2);
   color: var(--color-text-muted);
 }
 
-/* A product's card (the UI/UX revision of 2026-12-07): a square place, the frame standing at its
-   foot, so the name sits 16 px under it whatever the print's shape and every card in a row keeps
-   its words on one line; the name, then the price on the next line, centred. */
-.stacked .well {
-  --print-tile-ratio: 1;
-  --print-stage-inset: 0 11%;
-  --print-stage-place: end center;
-}
-
-.stacked .info {
-  padding: var(--space-4) 0 0;
-  text-align: center;
-}
-
-.stacked .row {
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-}
-
-.stacked .meta {
-  justify-content: center;
-}
-
-/* a stacked rail's skeleton (`./rail-skeleton`): its two lines, centred, as the name and price */
+/* a rail's skeleton (`./rail-skeleton`): its two lines, as the name and the price */
 .lines {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   gap: 0.0625rem;
 }
 
@@ -108,16 +84,7 @@
 
 @media (max-width: 56.25rem) {
   .info {
-    padding: var(--space-3) 0 0;
-  }
-
-  .row {
-    display: block;
     line-height: 1.1875rem;
-  }
-
-  .aside {
-    display: block;
   }
 
   .badge {

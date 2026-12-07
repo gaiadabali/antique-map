@@ -1,11 +1,11 @@
 /**
  * The shop's card (the redesign of 2026-10-20, the handoff's Poster Club card): the print framed
  * on the page (the shared `PrintTile`, which the shop's tokens frame and mount), a small white
- * badge at its top left, then two 13 px rows — the name and the price, then a muted line. A
- * product's card is `stacked` (the UI/UX revision of 2026-12-07): its frame stands at the foot of
- * its place, the name on one line and the price on the next, centred just under it. The whole card
- * is one plain link (no prefetch: a storefront page costs a database read). Every word arrives as a
- * prop.
+ * badge at its top left, then its words in 13 px. Every card — a product, a collection, a theme —
+ * stands its frame at the foot of a square place and centres its words just under it (the UI/UX
+ * revision of 2026-12-07): the name on one line, the price or the count on the next, then a muted
+ * line. The whole card is one plain link (no prefetch: a storefront page costs a database read).
+ * Every word arrives as a prop.
  */
 import type { ReactNode } from 'react'
 
@@ -19,42 +19,28 @@ type Props = {
   /** The print's own width over height (`printRatioOf()`). */
   readonly ratio?: number
   readonly title: string
-  /** The right of the first row: a price, a count. */
+  /** The line under the name: a price, a count. */
   readonly aside?: ReactNode
-  /** The second row, muted. */
+  /** The last line, muted. */
   readonly meta?: ReactNode
   /** A word on the well's corner: Sold out, Digital mockup. */
   readonly badge?: string | null
   /** The heading level a listing gives its card names; a plain span by default. */
   readonly as?: 'h2' | 'h3' | 'span'
-  /** A product's card: the name over the price, centred, the frame just above them. */
-  readonly stacked?: boolean
 }
 
-export function ShopCard({
-  href,
-  picture,
-  ratio,
-  title,
-  aside,
-  meta,
-  badge,
-  as = 'span',
-  stacked = false,
-}: Props) {
+export function ShopCard({ href, picture, ratio, title, aside, meta, badge, as = 'span' }: Props) {
   const Title = as
   return (
-    <a href={href} className={stacked ? `${styles.card} ${styles.stacked}` : styles.card}>
+    <a href={href} className={styles.card}>
       <span className={styles.well}>
         {badge ? <span className={styles.badge}>{badge}</span> : null}
         <PrintTile ratio={ratio}>{picture ?? <PrintTileNote>{title}</PrintTileNote>}</PrintTile>
       </span>
       <span className={styles.info}>
-        <span className={styles.row}>
-          <Title className={styles.title}>{title}</Title>
-          {aside !== undefined && <span className={styles.aside}>{aside}</span>}
-        </span>
-        {meta !== undefined && <span className={`${styles.row} ${styles.meta}`}>{meta}</span>}
+        <Title className={styles.title}>{title}</Title>
+        {aside !== undefined && <span className={styles.aside}>{aside}</span>}
+        {meta !== undefined && <span className={styles.meta}>{meta}</span>}
       </span>
     </a>
   )

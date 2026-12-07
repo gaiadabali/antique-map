@@ -37,7 +37,7 @@ type Props = {
 
 export function FeaturedProducts(props: Props) {
   return (
-    <Suspense fallback={<RailSkeleton title={props.block.title} flush stacked />}>
+    <Suspense fallback={<RailSkeleton title={props.block.title} flush />}>
       <ProductsRail {...props} />
     </Suspense>
   )
@@ -75,7 +75,6 @@ async function ProductsRail({ locale, t, block, allHref }: Props) {
         const ratio = printRatioOf(product.image)
         return (
           <ShopCard
-            stacked
             key={product.slug}
             href={href('product', { slug: product.slug }, locale)}
             ratio={ratio}

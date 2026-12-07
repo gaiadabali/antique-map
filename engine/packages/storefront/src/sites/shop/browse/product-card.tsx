@@ -37,7 +37,6 @@ export function ProductCard({
   const synthetic = product.image ? syntheticLabelText(words, product.image) : null
   return (
     <ShopCard
-      stacked
       href={href}
       ratio={ratio}
       title={product.name}
