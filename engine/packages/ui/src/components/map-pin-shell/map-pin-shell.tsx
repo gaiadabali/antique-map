@@ -3,8 +3,10 @@ import type { ReactNode } from 'react'
 import styles from './map-pin-shell.module.css'
 
 export type MapPinShellProps = {
-  /** The map itself (Google Maps will be wired here in 6.3). */
+  /** The map itself (the checkout's Google Maps canvas); none while the map is unavailable. */
   readonly map?: ReactNode
+  /** Said in the map's place when there is no map, instead of an empty frame. */
+  readonly unavailableLabel?: string
   readonly address?: string
   readonly useLocationLabel?: string
   readonly pasteLinkLabel?: string
@@ -22,10 +24,17 @@ export function MapPinShell({
   placeholder = 'https://maps.app.goo.gl/...',
   onUseLocation,
   onPasteLink,
+  unavailableLabel,
 }: MapPinShellProps): React.ReactElement {
   return (
     <div className={styles.shell}>
-      <div className={styles.map}>{map}</div>
+      {map ? (
+        <div className={styles.map}>{map}</div>
+      ) : unavailableLabel ? (
+        <p className={styles.unavailable}>{unavailableLabel}</p>
+      ) : (
+        <div className={styles.map} />
+      )}
 
       {address && <div className={styles.address}>{address}</div>}
 

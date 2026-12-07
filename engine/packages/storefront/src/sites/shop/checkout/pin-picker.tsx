@@ -23,6 +23,8 @@ export type PinPickerLabels = {
   readonly latitude: string
   readonly longitude: string
   readonly search: string
+  /** Said where the map would be while there is no browser key (the fallback still works). */
+  readonly mapUnavailable?: string
 }
 
 export type PinPickerProps = {
@@ -255,6 +257,7 @@ export function PinPicker({
         address={address ?? undefined}
         useLocationLabel={labels.useLocation}
         pasteLinkLabel={labels.pasteLink}
+        unavailableLabel={labels.mapUnavailable}
         onUseLocation={useMyLocation}
         onPasteLink={pasteLink}
       />

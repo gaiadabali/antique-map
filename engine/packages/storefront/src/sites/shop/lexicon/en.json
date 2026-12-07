@@ -101,6 +101,7 @@
   "checkout.pinLatLng": "Or type latitude and longitude",
   "checkout.pinUseLocation": "Use my location",
   "checkout.pinPasteLink": "Or paste a Google Maps link",
+  "checkout.pinMapUnavailable": "The map is not available yet — use your location or paste a Google Maps link.",
   "checkout.pinLatitude": "Latitude",
   "checkout.pinLongitude": "Longitude",
   "checkout.pinSearch": "Search for an address",

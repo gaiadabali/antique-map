@@ -14,6 +14,7 @@ const labels = {
   latitude: 'Latitude',
   longitude: 'Longitude',
   search: 'Search',
+  mapUnavailable: 'The map is not available yet — use your location or paste a Google Maps link.',
 }
 
 const render = (invalid: boolean) =>
@@ -45,5 +46,18 @@ describe('an invalid pin is shown on the pin group', () => {
     // The fallback lat/lng inputs are marked invalid and described by the message too.
     expect(html).toMatch(/aria-label="Latitude"[^>]*aria-invalid="true"/)
     expect(html).toMatch(/aria-label="Longitude"[^>]*aria-invalid="true"/)
+  })
+})
+
+describe('without a map key', () => {
+  it('says the map is not available, in place of an empty frame, and keeps the fallback', () => {
+    const html = render(false)
+    expect(html).toContain(
+      'The map is not available yet — use your location or paste a Google Maps link.',
+    )
+    expect(html).not.toContain('Search')
+    expect(html).toContain('Use my location')
+    expect(html).toContain('Or paste a Google Maps link')
+    expect(html).toMatch(/aria-label="Latitude"/)
   })
 })
