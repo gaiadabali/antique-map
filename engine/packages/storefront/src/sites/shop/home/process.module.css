@@ -47,6 +47,13 @@
   --print-stage-place: end center;
 }
 
+/* every step's print one shape and one size, 4 : 5, whatever the picture's own (the UI/UX
+   revision of 2026-12-07): set on the stage, under the tile's own ratio, and the picture fills it
+   (the tile's `object-fit: cover`) */
+.tile > * {
+  --print-ratio: 0.8;
+}
+
 .numeral {
   display: block;
   margin-block-start: var(--space-5);
