@@ -1,0 +1,37 @@
+/* The shop's line under the pointer, the header's links' own (the UI/UX revision of 2026-12-07):
+   nothing at rest; under the pointer a hairline draws in from the left under the whole link, its
+   chevron included, and goes back out to the right. The header's links and its language and every
+   quiet call to action share it, so all of them look and move alike. The current page keeps none;
+   an open disclosure keeps its line. Every value is a token. */
+
+.line {
+  position: relative;
+  text-decoration: none;
+}
+
+/* 11 px above the foot of the header's 44 px link, so 2 px under the words; the same 2 px in a
+   shorter box, whose words are centred as the header's are. */
+.line::before {
+  content: '';
+  position: absolute;
+  inset-inline: var(--hover-line-inset, 0);
+  inset-block-end: calc(0.6875rem - (44px - 100%) / 2);
+  block-size: var(--rule-hair);
+  background: currentColor;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-in) var(--ease);
+}
+
+.line:not([aria-current='page'], :disabled):hover::before,
+.line[aria-expanded='true']::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line::before {
+    transition: none;
+  }
+}

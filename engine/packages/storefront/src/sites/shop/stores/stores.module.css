@@ -234,8 +234,6 @@
   font: var(--shop-text-caps);
   letter-spacing: var(--shop-tracking-caps);
   text-transform: uppercase;
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
   cursor: pointer;
 }
 

@@ -10,6 +10,7 @@
  */
 import { useEffect, useId, useRef, useState } from 'react'
 
+import hover from '../ui/hover-line.module.css'
 import styles from './locale-menu.module.css'
 
 export type LocaleOption = {
@@ -69,7 +70,7 @@ export function LocaleMenu({ options, label }: Props) {
       <button
         ref={button}
         type="button"
-        className={styles.toggle}
+        className={`${styles.toggle} ${hover.line}`}
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((was) => !was)}

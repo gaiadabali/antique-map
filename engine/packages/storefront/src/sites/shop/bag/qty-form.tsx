@@ -2,15 +2,17 @@
 
 /**
  * One line's quantity stepper and remove button (6.2; the handoff's Bag: − n + in one ruled box,
- * Remove as underlined capitals beside it). Plain forms posting to the bag's server actions, so the
- * edit works without JavaScript: each step is a submit button carrying the line's next quantity
- * (one fewer at 1 is 0, which removes the line). The labels and the one error line arrive as
- * server-rendered strings; the actions return outcomes, never prices.
+ * Remove as capitals beside it, lined under the pointer as the header's links are). Plain forms
+ * posting to the bag's server actions, so the edit works without JavaScript: each step is a submit
+ * button carrying the line's next quantity (one fewer at 1 is 0, which removes the line). The
+ * labels and the one error line arrive as server-rendered strings; the actions return outcomes,
+ * never prices.
  */
 import { useActionState } from 'react'
 
 import type { BagActionState } from '../../../server/shop/bag/actions'
 import { removeBagLineAction, setBagLineQtyAction } from '../../../server/shop/bag/actions'
+import hover from '../ui/hover-line.module.css'
 import styles from './bag.module.css'
 
 export type QtyFormProps = {
@@ -88,7 +90,12 @@ export function QtyForm({
         <input type="hidden" name="productId" value={productId} />
         <input type="hidden" name="variantSku" value={variantSku ?? ''} />
         <input type="hidden" name="qty" value="0" />
-        <button type="submit" className={styles.remove} aria-label={removeName} disabled={removing}>
+        <button
+          type="submit"
+          className={`${styles.remove} ${hover.line}`}
+          aria-label={removeName}
+          disabled={removing}
+        >
           {removeLabel}
         </button>
       </form>

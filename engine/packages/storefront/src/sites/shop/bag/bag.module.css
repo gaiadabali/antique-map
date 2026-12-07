@@ -171,7 +171,8 @@
   text-align: center;
 }
 
-/* Remove is quiet: underlined capitals, no button face; it fades under the pointer. */
+/* Remove is quiet: capitals, no button face, the header's links' line under the pointer
+   (`../ui/hover-line`, the UI/UX revision of 2026-12-07). */
 .remove {
   padding: var(--space-1) 0;
   border: none;
@@ -180,14 +181,8 @@
   letter-spacing: var(--shop-tracking-caps);
   text-transform: uppercase;
   color: var(--color-text);
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
   cursor: pointer;
   transition: opacity var(--dur-out) var(--ease);
-}
-
-.remove:hover:not(:disabled) {
-  opacity: 0.6;
 }
 
 .problem {

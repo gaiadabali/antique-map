@@ -201,25 +201,14 @@
   color: var(--color-text-muted);
 }
 
-/* "View bag" on the stock line: the line's small capitals, in ink, underlined */
+/* "View bag" on the stock line: the line's small capitals, in ink, with the header's links' line
+   under the pointer (`../ui/hover-line`, the UI/UX revision of 2026-12-07) */
 .stock .stockLink {
+  display: inline-flex;
   font: inherit;
   letter-spacing: inherit;
   color: var(--color-text);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-  transition: opacity var(--dur-out) var(--ease);
-}
-
-/* under the pointer it fades, as the footer's social icons do */
-.stock .stockLink:hover {
-  opacity: 0.6;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stock .stockLink {
-    transition: none;
-  }
+  text-decoration: none;
 }
 
 .status {

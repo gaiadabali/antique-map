@@ -15,6 +15,7 @@
  */
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
+import hover from '../ui/hover-line.module.css'
 import { useRailSteps } from '../ui/rail-steps'
 import groups from './header-right.module.css'
 import styles from './shop-header.module.css'
@@ -123,7 +124,7 @@ export function ShopHeader({
           {links.map((link) => (
             <li key={link.href}>
               <a
-                className={styles.navLink}
+                className={`${styles.navLink} ${hover.line}`}
                 href={link.href}
                 aria-current={link.current ? 'page' : undefined}
                 {...away(link)}

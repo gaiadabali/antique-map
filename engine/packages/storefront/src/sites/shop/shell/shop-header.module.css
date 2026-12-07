@@ -46,22 +46,7 @@
   color: var(--color-text);
 }
 
-.navLink::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0.6875rem;
-  block-size: var(--rule-hair);
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--dur-in) var(--ease);
-}
-
-.navLink:not([aria-current='page']):hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
+/* its line under the pointer: `../ui/hover-line`, which every quiet call to action shares */
 
 .navLink[aria-current='page'] {
   font-weight: 700;

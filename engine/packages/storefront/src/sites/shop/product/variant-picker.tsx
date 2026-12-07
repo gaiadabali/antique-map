@@ -14,6 +14,7 @@ import { useActionState, useState } from 'react'
 
 import { TextLink } from '@engine/ui/text-link'
 import { addToBagAction } from '../../../server/shop/bag/actions'
+import hover from '../ui/hover-line.module.css'
 import type { VariantPickerText } from './copy'
 import styles from './picker.module.css'
 
@@ -144,7 +145,7 @@ export function VariantPicker({
           <>
             {' · '}
             {text.added}{' '}
-            <TextLink href={bagHref} className={styles.stockLink}>
+            <TextLink href={bagHref} className={`${styles.stockLink} ${hover.line}`}>
               {text.viewBag}
             </TextLink>
           </>

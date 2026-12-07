@@ -1,13 +1,18 @@
 /* The shop header's languages (`./locale-menu`): the current code and a chevron in the header's
-   small capitals; the list hangs from the header's hairline, a white sheet with a hairline round
-   it; the current code in bold, the others underlined under the pointer, as in the header's links.
+   small capitals, drawn as the header's links; the list hangs just under the header's hairline, a
+   white sheet with a hairline round it; the current code in bold, the others underlined under the
+   pointer.
    Every value is a token. */
 
 .menu {
   position: relative;
 }
 
+/* its line under the pointer, and while the list is open: the header's links' own
+   (`../ui/hover-line`), under the code and the chevron both (the UI/UX revision of 2026-12-07) */
 .toggle {
+  --hover-line-inset: var(--space-2);
+
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -32,18 +37,11 @@
   rotate: 180deg;
 }
 
-.toggle:hover .code,
-.toggle[aria-expanded='true'] .code {
-  text-decoration: underline;
-  text-decoration-thickness: var(--rule-hair);
-  text-underline-offset: 0.45em;
-}
-
-/* The list: under the button, its top on the header's hairline (the button is a 44 px target
-   centred in the header), centred on the code. */
+/* The list: under the button, its top 4 px under the header's hairline (the button is a 44 px
+   target centred in the header; the UI/UX revision of 2026-12-07), centred on the code. */
 .panel {
   position: absolute;
-  inset-block-start: calc(100% + (var(--shop-header) - 44px) / 2);
+  inset-block-start: calc(100% + (var(--shop-header) - 44px) / 2 + var(--space-1));
   inset-inline-start: 50%;
   z-index: 1;
   min-inline-size: 4.5rem;
