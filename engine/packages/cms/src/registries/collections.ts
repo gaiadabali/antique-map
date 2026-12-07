@@ -81,7 +81,24 @@ export { assertDraftAccess }
 export function registeredCollections(
   collections: readonly CollectionConfig[] = COLLECTIONS,
 ): CollectionConfig[] {
-  return checkedCollections(collections)
+  return checkedCollections(collections.map(shopRecordsListed))
+}
+
+const hasSiteField = (collection: CollectionConfig) =>
+  collection.fields.some((field) => 'name' in field && field.name === 'site')
+
+/**
+ * The Old East Indies admin lists the shop's records alone (the owner's call, 2026-12-07): a
+ * collection both sites share here (`site`: pages, media, leads, chats…) opens filtered to the
+ * shop. The gallery's rows stay, serving its staging site, until the apps split (phase 26); the
+ * filter is the admin's list, not access.
+ */
+function shopRecordsListed(collection: CollectionConfig): CollectionConfig {
+  if (!hasSiteField(collection)) return collection
+  return {
+    ...collection,
+    admin: { ...collection.admin, baseFilter: () => ({ site: { equals: 'shop' } }) },
+  }
 }
 
 export function registeredGlobals(globals: readonly GlobalConfig[] = GLOBALS): GlobalConfig[] {

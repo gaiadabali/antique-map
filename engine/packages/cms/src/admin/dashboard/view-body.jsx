@@ -14,7 +14,7 @@ import { hasRole } from '@engine/cms-core/access'
 import { redirect } from 'next/navigation'
 
 import { fill, text } from '@engine/cms-core/admin/dashboard/copy'
-import { DashboardForbidden, isSite } from '@engine/cms-core/admin/dashboard/context'
+import { DashboardForbidden } from '@engine/cms-core/admin/dashboard/context'
 import { loadDashboard } from './loaders'
 import { AsksPanel, ChatPanel } from './panels-business'
 import {
@@ -58,10 +58,8 @@ function Controls({ language, site, period, query }) {
   return (
     <nav aria-label={t('periodLabel')} className="ix-controls">
       <div className="ix-tabs">
-        {[
-          ['gallery', 'siteGallery'],
-          ['shop', 'siteShop'],
-        ].map(([value, key]) => (
+        {/* The Old East Indies admin's dashboard is the shop's (the owner's call, 2026-12-07). */}
+        {[['shop', 'siteShop']].map(([value, key]) => (
           <a
             key={value}
             href={href(value, query)}
@@ -159,7 +157,7 @@ export async function DashboardViewBody({ initPageResult, searchParams }) {
     from: first(searchParams?.from),
     to: first(searchParams?.to),
   }
-  const site = isSite(query.site) ? query.site : 'gallery'
+  const site = 'shop'
   const period = resolvePeriod(query)
   let data = null
   let failed = false

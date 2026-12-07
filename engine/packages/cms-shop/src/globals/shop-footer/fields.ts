@@ -1,5 +1,6 @@
 /**
- * The footer's fields (`./index`): titled columns of links, then the legal links, the line at the
+ * The footer's fields (`./index`): titled columns of links, the contact column's title, then the
+ * legal links, the line at the
  * very bottom and the words of the link to Indies Gallery. The links are `../shop-links`'s.
  */
 import type { Field, Validate } from 'payload'
@@ -27,6 +28,19 @@ export const footerFields: Field[] = [
       },
     },
     fields: [linkLabel(40), linkList('links', { en: 'Links', id: 'Tautan' }, 10)],
+  },
+  {
+    name: 'contactTitle',
+    type: 'text',
+    localized: true,
+    maxLength: 40,
+    label: { en: 'Contact column: title', id: 'Kolom kontak: judul' },
+    admin: {
+      description: {
+        en: 'The title over the contact details at the right of the footer. Empty: “Contact”.',
+        id: 'Judul di atas detail kontak di kanan footer. Kosong: “Kontak”.',
+      },
+    },
   },
   {
     name: 'legalLinks',

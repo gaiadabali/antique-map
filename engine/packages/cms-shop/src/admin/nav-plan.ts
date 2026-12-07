@@ -79,7 +79,6 @@ export function shopNavSections(options: ShopNavOptions): NavSection[] {
         collection('redirects', OWNER),
         collection('order-notifications', OWNER),
         collection('payment-events', OWNER),
-        collection('events', OWNER),
         collection('activity-log', OWNER),
         ...(options.technical ?? []),
       ],

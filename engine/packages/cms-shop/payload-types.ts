@@ -2736,7 +2736,19 @@ export interface ShopHeader {
     enabled?: boolean | null
     text?: string | null
     link?: {
-      target?: ('page' | 'category' | 'product' | 'url') | null
+      target?: ('section' | 'page' | 'category' | 'product' | 'url') | null
+      section?:
+        | (
+            | 'browse'
+            | 'collection'
+            | 'stores'
+            | 'articles'
+            | 'partnership'
+            | 'search'
+            | 'tracking'
+            | 'home'
+          )
+        | null
       page?: (number | null) | Page
       category?: (number | null) | Category
       product?: (number | null) | Product
@@ -2760,7 +2772,19 @@ export interface ShopHeader {
          * Required in English, the default language; another language left blank shows the English.
          */
         label?: string | null
-        target: 'page' | 'category' | 'product' | 'url'
+        target: 'section' | 'page' | 'category' | 'product' | 'url'
+        section?:
+          | (
+              | 'browse'
+              | 'collection'
+              | 'stores'
+              | 'articles'
+              | 'partnership'
+              | 'search'
+              | 'tracking'
+              | 'home'
+            )
+          | null
         page?: (number | null) | Page
         category?: (number | null) | Category
         product?: (number | null) | Product
@@ -2801,7 +2825,19 @@ export interface ShopFooter {
                * Required in English, the default language; another language left blank shows the English.
                */
               label?: string | null
-              target: 'page' | 'category' | 'product' | 'url'
+              target: 'section' | 'page' | 'category' | 'product' | 'url'
+              section?:
+                | (
+                    | 'browse'
+                    | 'collection'
+                    | 'stores'
+                    | 'articles'
+                    | 'partnership'
+                    | 'search'
+                    | 'tracking'
+                    | 'home'
+                  )
+                | null
               page?: (number | null) | Page
               category?: (number | null) | Category
               product?: (number | null) | Product
@@ -2812,6 +2848,10 @@ export interface ShopFooter {
         id?: string | null
       }[]
     | null
+  /**
+   * The title over the contact details at the right of the footer. Empty: “Contact”.
+   */
+  contactTitle?: string | null
   /**
    * Privacy, terms, delivery and returns: shop pages, shown at the foot of every page.
    */
@@ -3014,6 +3054,7 @@ export interface ShopHeaderSelect<T extends boolean = true> {
           | T
           | {
               target?: T
+              section?: T
               page?: T
               category?: T
               product?: T
@@ -3027,6 +3068,7 @@ export interface ShopHeaderSelect<T extends boolean = true> {
     | {
         label?: T
         target?: T
+        section?: T
         page?: T
         category?: T
         product?: T
@@ -3057,6 +3099,7 @@ export interface ShopFooterSelect<T extends boolean = true> {
           | {
               label?: T
               target?: T
+              section?: T
               page?: T
               category?: T
               product?: T
@@ -3065,6 +3108,7 @@ export interface ShopFooterSelect<T extends boolean = true> {
             }
         id?: T
       }
+  contactTitle?: T
   legalLinks?:
     | T
     | {

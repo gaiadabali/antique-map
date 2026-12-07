@@ -1,6 +1,7 @@
 /**
  * A link in the shop's menu or footer (the plan's §3.5): a label in each language and where it
- * goes — a shop page, a category, a product, or a web address — picked rather than typed, so a
+ * goes — a part of the shop (all products, the collections, the stores…), a shop page, a category,
+ * a product, or a web address — picked rather than typed, so a
  * renamed page or product never leaves a dead link. The site makes the address in the visitor's
  * language (TASKS.md 27.5). Shared by `../shop-header` and `../shop-footer` (one global until
  * TASKS.md 27.6 split it in two menu entries), with who may read and write them.
@@ -25,10 +26,38 @@ export const SHOP_CHROME_ACCESS = {
   update: ownerOrEditor,
 } as const
 
-export const LINK_TARGETS = ['page', 'category', 'product', 'url'] as const
+/**
+ * The shop's own parts a link can open, each a route of `SITES.shop` the site makes in the
+ * visitor's language (`/shop`, `/id/belanja`) — what a typed web address cannot do.
+ */
+export const SHOP_SECTIONS = [
+  'browse',
+  'collection',
+  'stores',
+  'articles',
+  'partnership',
+  'search',
+  'tracking',
+  'home',
+] as const
+export type ShopSection = (typeof SHOP_SECTIONS)[number]
+
+const SECTION_LABELS: Record<ShopSection, Bilingual> = {
+  browse: { en: 'All products', id: 'Semua produk' },
+  collection: { en: 'Collections', id: 'Koleksi' },
+  stores: { en: 'Stores', id: 'Toko' },
+  articles: { en: 'Articles', id: 'Artikel' },
+  partnership: { en: 'Partnership', id: 'Kemitraan' },
+  search: { en: 'Search', id: 'Cari' },
+  tracking: { en: 'Track an order', id: 'Lacak pesanan' },
+  home: { en: 'Home', id: 'Beranda' },
+}
+
+export const LINK_TARGETS = ['section', 'page', 'category', 'product', 'url'] as const
 export type LinkTarget = (typeof LINK_TARGETS)[number]
 
 const TARGET_LABELS: Record<LinkTarget, Bilingual> = {
+  section: { en: 'A part of the shop', id: 'Bagian toko' },
   page: { en: 'A page', id: 'Halaman' },
   category: { en: 'A collection', id: 'Koleksi' },
   product: { en: 'A product', id: 'Produk' },
@@ -36,6 +65,7 @@ const TARGET_LABELS: Record<LinkTarget, Bilingual> = {
 }
 
 const MISSING: Record<LinkTarget, string> = {
+  section: 'Choose the part of the shop this link opens.',
   page: 'Choose the page this link opens.',
   category: 'Choose the collection this link opens.',
   product: 'Choose the product this link opens.',
@@ -75,6 +105,14 @@ export function linkTarget(options: { optional?: boolean } = {}): Field {
         ...(options.optional ? {} : { defaultValue: 'page' }),
         options: LINK_TARGETS.map((value) => ({ value, label: TARGET_LABELS[value] })),
         admin: { width: '35%', isClearable: Boolean(options.optional) },
+      },
+      {
+        name: 'section',
+        type: 'select',
+        label: { en: 'Part of the shop', id: 'Bagian toko' },
+        options: SHOP_SECTIONS.map((value) => ({ value, label: SECTION_LABELS[value] })),
+        validate: neededFor('section', (() => true) as Validate),
+        admin: { width: '65%', condition: shows('section') },
       },
       {
         name: 'page',
