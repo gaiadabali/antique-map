@@ -3678,63 +3678,6 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface SiteSetting {
   id: number
-  gallery?: {
-    contact?: {
-      whatsapp?: string | null
-      email?: string | null
-      phone?: string | null
-    }
-    /**
-     * One line telling visitors how fast you answer, such as "We reply within a day".
-     */
-    replyPromise?: string | null
-    hours?: string | null
-    /**
-     * A notice shown to visitors of this site, such as a holiday closure. Leave empty for none.
-     */
-    announcement?: string | null
-    social?:
-      | {
-          network?:
-            | (
-                | 'instagram'
-                | 'facebook'
-                | 'tiktok'
-                | 'youtube'
-                | 'pinterest'
-                | 'x'
-                | 'linkedin'
-                | 'threads'
-              )
-            | null
-          url: string
-          platform: string
-          id?: string | null
-        }[]
-      | null
-    /**
-     * These addresses get an email when a new enquiry arrives.
-     */
-    leadNotifyEmails?: string[] | null
-    ai?: {
-      /**
-       * Turns the chat helper on for this site. Off means visitors do not see it.
-       */
-      chatEnabled?: boolean | null
-      /**
-       * Lets staff use Draft from photos to get a suggested title and description. Off hides that button.
-       */
-      draftingEnabled?: boolean | null
-      /**
-       * The most the chat may cost in one day, in US dollars. Once it is used up, the chat pauses until tomorrow.
-       */
-      dailyBudgetUsd?: number | null
-      /**
-       * How long one visitor can chat before the chat stops for them. Raise it for longer conversations; lower it to save cost.
-       */
-      sessionTokenCap?: number | null
-    }
-  }
   shop?: {
     contact?: {
       whatsapp?: string | null
@@ -3961,6 +3904,63 @@ export interface SiteSetting {
      */
     lowStockThreshold?: number | null
   }
+  gallery?: {
+    contact?: {
+      whatsapp?: string | null
+      email?: string | null
+      phone?: string | null
+    }
+    /**
+     * One line telling visitors how fast you answer, such as "We reply within a day".
+     */
+    replyPromise?: string | null
+    hours?: string | null
+    /**
+     * A notice shown to visitors of this site, such as a holiday closure. Leave empty for none.
+     */
+    announcement?: string | null
+    social?:
+      | {
+          network?:
+            | (
+                | 'instagram'
+                | 'facebook'
+                | 'tiktok'
+                | 'youtube'
+                | 'pinterest'
+                | 'x'
+                | 'linkedin'
+                | 'threads'
+              )
+            | null
+          url: string
+          platform: string
+          id?: string | null
+        }[]
+      | null
+    /**
+     * These addresses get an email when a new enquiry arrives.
+     */
+    leadNotifyEmails?: string[] | null
+    ai?: {
+      /**
+       * Turns the chat helper on for this site. Off means visitors do not see it.
+       */
+      chatEnabled?: boolean | null
+      /**
+       * Lets staff use Draft from photos to get a suggested title and description. Off hides that button.
+       */
+      draftingEnabled?: boolean | null
+      /**
+       * The most the chat may cost in one day, in US dollars. Once it is used up, the chat pauses until tomorrow.
+       */
+      dailyBudgetUsd?: number | null
+      /**
+       * How long one visitor can chat before the chat stops for them. Raise it for longer conversations; lower it to save cost.
+       */
+      sessionTokenCap?: number | null
+    }
+  }
   updatedAt?: string | null
   createdAt?: string | null
 }
@@ -3979,7 +3979,19 @@ export interface ShopHeader {
     enabled?: boolean | null
     text?: string | null
     link?: {
-      target?: ('page' | 'category' | 'product' | 'url') | null
+      target?: ('section' | 'page' | 'category' | 'product' | 'url') | null
+      section?:
+        | (
+            | 'browse'
+            | 'collection'
+            | 'stores'
+            | 'articles'
+            | 'partnership'
+            | 'search'
+            | 'tracking'
+            | 'home'
+          )
+        | null
       page?: (number | null) | Page
       category?: (number | null) | Category
       product?: (number | null) | Product
@@ -4003,7 +4015,19 @@ export interface ShopHeader {
          * Required in English, the default language; another language left blank shows the English.
          */
         label?: string | null
-        target: 'page' | 'category' | 'product' | 'url'
+        target: 'section' | 'page' | 'category' | 'product' | 'url'
+        section?:
+          | (
+              | 'browse'
+              | 'collection'
+              | 'stores'
+              | 'articles'
+              | 'partnership'
+              | 'search'
+              | 'tracking'
+              | 'home'
+            )
+          | null
         page?: (number | null) | Page
         category?: (number | null) | Category
         product?: (number | null) | Product
@@ -4044,7 +4068,19 @@ export interface ShopFooter {
                * Required in English, the default language; another language left blank shows the English.
                */
               label?: string | null
-              target: 'page' | 'category' | 'product' | 'url'
+              target: 'section' | 'page' | 'category' | 'product' | 'url'
+              section?:
+                | (
+                    | 'browse'
+                    | 'collection'
+                    | 'stores'
+                    | 'articles'
+                    | 'partnership'
+                    | 'search'
+                    | 'tracking'
+                    | 'home'
+                  )
+                | null
               page?: (number | null) | Page
               category?: (number | null) | Category
               product?: (number | null) | Product
@@ -4055,6 +4091,10 @@ export interface ShopFooter {
         id?: string | null
       }[]
     | null
+  /**
+   * The title over the contact details at the right of the footer. Empty: “Contact”.
+   */
+  contactTitle?: string | null
   /**
    * Privacy, terms, delivery and returns: shop pages, shown at the foot of every page.
    */
@@ -4084,37 +4124,6 @@ export interface ShopFooter {
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
-  gallery?:
-    | T
-    | {
-        contact?:
-          | T
-          | {
-              whatsapp?: T
-              email?: T
-              phone?: T
-            }
-        replyPromise?: T
-        hours?: T
-        announcement?: T
-        social?:
-          | T
-          | {
-              network?: T
-              url?: T
-              platform?: T
-              id?: T
-            }
-        leadNotifyEmails?: T
-        ai?:
-          | T
-          | {
-              chatEnabled?: T
-              draftingEnabled?: T
-              dailyBudgetUsd?: T
-              sessionTokenCap?: T
-            }
-      }
   shop?:
     | T
     | {
@@ -4270,6 +4279,37 @@ export interface SiteSettingsSelect<T extends boolean = true> {
             }
         lowStockThreshold?: T
       }
+  gallery?:
+    | T
+    | {
+        contact?:
+          | T
+          | {
+              whatsapp?: T
+              email?: T
+              phone?: T
+            }
+        replyPromise?: T
+        hours?: T
+        announcement?: T
+        social?:
+          | T
+          | {
+              network?: T
+              url?: T
+              platform?: T
+              id?: T
+            }
+        leadNotifyEmails?: T
+        ai?:
+          | T
+          | {
+              chatEnabled?: T
+              draftingEnabled?: T
+              dailyBudgetUsd?: T
+              sessionTokenCap?: T
+            }
+      }
   updatedAt?: T
   createdAt?: T
   globalType?: T
@@ -4288,6 +4328,7 @@ export interface ShopHeaderSelect<T extends boolean = true> {
           | T
           | {
               target?: T
+              section?: T
               page?: T
               category?: T
               product?: T
@@ -4301,6 +4342,7 @@ export interface ShopHeaderSelect<T extends boolean = true> {
     | {
         label?: T
         target?: T
+        section?: T
         page?: T
         category?: T
         product?: T
@@ -4331,6 +4373,7 @@ export interface ShopFooterSelect<T extends boolean = true> {
           | {
               label?: T
               target?: T
+              section?: T
               page?: T
               category?: T
               product?: T
@@ -4339,6 +4382,7 @@ export interface ShopFooterSelect<T extends boolean = true> {
             }
         id?: T
       }
+  contactTitle?: T
   legalLinks?:
     | T
     | {

@@ -21,9 +21,8 @@ function FilterBar({ filter, counts, language }) {
     <form method="get" action="/admin/leads" className="ix-filter">
       <label className="ix-label">
         {L('filterSite', language)}
-        <select name="site" defaultValue={filter.site} className="ix-input">
-          <option value="">{L('filterAll', language)}</option>
-          <option value="gallery">Gallery</option>
+        {/* The Old East Indies admin's inbox is the shop's (the owner's call, 2026-12-07). */}
+        <select name="site" defaultValue="shop" className="ix-input">
           <option value="shop">Shop</option>
         </select>
       </label>
@@ -90,7 +89,7 @@ function Pager({ page, totalPages, searchParams, language }) {
   if (totalPages <= 1) return null
   const query = (p) => {
     const pairs = [
-      ['site', str(searchParams.site)],
+      ['site', 'shop'],
       ['kind', str(searchParams.kind)],
       ['status', str(searchParams.status)],
       ['page', String(p)],
@@ -126,7 +125,7 @@ export async function LeadsInboxViewBody(props) {
   const payload = props.payload
   const searchParams = props.searchParams ?? {}
   const filter = {
-    site: str(searchParams.site),
+    site: 'shop',
     kind: str(searchParams.kind),
     status: str(searchParams.status),
     page: Number(str(searchParams.page)) || 1,
