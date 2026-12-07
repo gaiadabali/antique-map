@@ -16,6 +16,13 @@ import {
 import { firstLine, loadInboxLeads, loadStatusCounts, timeAgo } from './data'
 import { L, Notice, QuietLink, str } from '@engine/cms-core/admin/shared'
 
+/** The export of what the filter shows: the shop's leads, its kind, its status ("New" by default). */
+function exportHref(filter) {
+  const query = new globalThis.URLSearchParams({ site: 'shop', status: filter.status || 'new' })
+  if (filter.kind) query.set('kind', filter.kind)
+  return `/api/leads/export?${query}`
+}
+
 function FilterBar({ filter, counts, language }) {
   return (
     <form method="get" action="/admin/leads" className="ix-filter">
@@ -50,6 +57,15 @@ function FilterBar({ filter, counts, language }) {
       <button type="submit" className="ix-btn ix-btn--quiet">
         {L('filterApply', language)}
       </button>
+      {/* The leads this filter shows, as a spreadsheet (`@engine/cms-core/collections/leads/export`). */}
+      <a
+        className="ix-btn ix-btn--quiet"
+        href={exportHref(filter)}
+        download
+        title={L('exportCsvHint', language)}
+      >
+        {L('exportCsv', language)}
+      </a>
     </form>
   )
 }
