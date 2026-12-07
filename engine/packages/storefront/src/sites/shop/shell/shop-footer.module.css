@@ -102,29 +102,28 @@
   text-decoration: none;
 }
 
-.links a:hover,
-.links a[aria-current='page'] {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+/* Under the pointer, the header's links' line (`../ui/hover-line`, the UI/UX revision of
+   2026-12-07); the current page keeps it drawn. */
+.links a[aria-current='page']::before {
+  transform: scaleX(1);
 }
 
 .social {
   column-gap: 1.25rem;
 }
 
-/* The header's icon: a 16 px glyph centred in a 32 px target pulled 8 px into its neighbours. */
+/* The header's icon: a 16 px glyph centred in a 32 px target pulled 8 px into its neighbours; under
+   the pointer the header's icons' line, 16 px wide and 6 px under the glyph. */
 .links .icon {
+  --hover-line-inset: calc(50% - 0.5rem);
+  --hover-line-top: calc(50% + 0.875rem);
+
   display: inline-grid;
   place-items: center;
   inline-size: 2rem;
   block-size: 2rem;
   margin-inline: -0.5rem;
   color: var(--color-text);
-  transition: opacity var(--dur-out) var(--ease);
-}
-
-.links .icon:hover {
-  opacity: 0.6;
 }
 
 .icon svg {
@@ -179,12 +178,6 @@
 
 .sister {
   margin-inline-start: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .links .icon {
-    transition: none;
-  }
 }
 
 @media (max-width: 56.25rem) {

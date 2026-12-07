@@ -20,6 +20,7 @@ import type { PublicSiteSettings } from '@engine/site/site-settings'
 import { isCurrent, navItems } from '../../../shell/primary-nav'
 import type { ShellText } from '../../../shell/site'
 import { GALLERY_LIVE_LINK } from '../gallery-live'
+import hover from '../ui/hover-line.module.css'
 import { ContactIcons, contactIconLinks } from './contact-icons'
 import { contactLinesOf } from './contact-strip'
 import { shopShellText } from './shell-messages'
@@ -54,6 +55,7 @@ export async function ShopFooter({ locale, logo, settings, nav, t }: Props) {
         }))
   const link = (item: NavLink) => (
     <a
+      className={hover.line}
       href={item.href}
       aria-current={!item.external && isCurrent(path, item.href) ? 'page' : undefined}
       {...(item.external
@@ -105,7 +107,7 @@ export async function ShopFooter({ locale, logo, settings, nav, t }: Props) {
               links={icons}
               newTab={(label) => t('shell.newTab', { label })}
               className={`${styles.links} ${styles.social}`}
-              linkClassName={styles.icon}
+              linkClassName={`${styles.icon} ${hover.line}`}
             />
             {lines.length > 0 ? (
               <ul className={styles.lines}>

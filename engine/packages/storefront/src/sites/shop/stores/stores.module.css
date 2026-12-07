@@ -88,7 +88,8 @@
   transition: color var(--dur-out) var(--ease);
 }
 
-.areaLink:hover,
+/* under the pointer, the header's links' line (`../ui/hover-line`, the UI/UX revision of
+   2026-12-07) */
 .areaLink:focus-visible,
 .areaLink[aria-current] {
   color: var(--color-text);

@@ -8,6 +8,7 @@
  */
 import { useEffect, useRef, useState } from 'react'
 
+import hover from '../ui/hover-line.module.css'
 import styles from './stores.module.css'
 
 type Area = { readonly anchor: string; readonly label: string }
@@ -81,7 +82,7 @@ export function AreaNav({ areas, label }: Props): React.ReactElement {
         <a
           key={area.anchor}
           href={`#${area.anchor}`}
-          className={styles.areaLink}
+          className={`${styles.areaLink} ${hover.line}`}
           aria-current={area.anchor === current ? 'location' : undefined}
           onClick={() => mark(area.anchor)}
         >
