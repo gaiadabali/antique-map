@@ -32,15 +32,14 @@
   inset-inline: calc(50% - 0.5rem);
   inset-block-end: 0.5rem;
   block-size: var(--rule-hair);
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--dur-in) var(--ease);
+  /* filled in from the left, never stretched, so it keeps one weight (`../ui/hover-line`) */
+  background: linear-gradient(currentColor 0 0) no-repeat 100% 0 / 0 100%;
+  transition: background-size var(--dur-in) var(--ease);
 }
 
 .socialLink:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+  background-position: 0 0;
+  background-size: 100% 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {

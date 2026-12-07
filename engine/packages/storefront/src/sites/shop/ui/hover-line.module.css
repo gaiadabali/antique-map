@@ -21,17 +21,19 @@
   inset-inline: var(--hover-line-inset, 0);
   inset-block-start: var(--hover-line-top, calc(50% + 0.5833em + 0.1875rem));
   block-size: var(--rule-hair);
-  background: currentColor;
+  background: linear-gradient(currentColor 0 0) no-repeat 100% 0 / 0 100%;
   pointer-events: none;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--dur-in) var(--ease);
+  transition: background-size var(--dur-in) var(--ease);
 }
 
+/* The line is filled in from the left (and emptied to the right), never stretched: a stretched
+   hairline is handed to the graphics card while it moves and blurs thicker on a scaled screen,
+   then sharpens when it stops (the UI/UX revision of 2026-12-07). Filled in, it is drawn the same
+   way moving and still, so it keeps one weight. */
 .line:not([aria-current], :disabled):hover::before,
 .line[aria-expanded='true']::before {
-  transform: scaleX(1);
-  transform-origin: left;
+  background-position: 0 0;
+  background-size: 100% 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {

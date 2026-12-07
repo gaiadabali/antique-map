@@ -105,7 +105,7 @@
 /* Under the pointer, the header's links' line (`../ui/hover-line`, the UI/UX revision of
    2026-12-07); the current page keeps it drawn. */
 .links a[aria-current='page']::before {
-  transform: scaleX(1);
+  background-size: 100% 100%;
 }
 
 .social {
