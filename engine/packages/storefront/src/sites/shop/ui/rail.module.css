@@ -1,6 +1,9 @@
 /* A rail of cards (the handoff's oei.css §rail). Every value is a token. */
 
 .section {
+  /* the band of room round the cards (`.rail`), which the arrows and nodes beside it read too */
+  --rail-room: var(--space-2);
+
   padding: var(--shop-section) var(--shop-gutter);
 }
 
@@ -53,8 +56,6 @@
    focus ring (3 px out, plus its width), and its margins take the band back: the cards stand where
    they did (the UI/UX revision of 2026-12-08: a tall print's frame lost its top edge). */
 .rail {
-  --rail-room: var(--space-2);
-
   display: flex;
   gap: var(--shop-gap);
   margin: calc(1.5625rem - var(--rail-room)) calc(-1 * var(--rail-room)) calc(-1 * var(--rail-room));
@@ -81,9 +82,76 @@
   margin-block-start: var(--space-7);
 }
 
+/* the list and, in a paged rail on a phone, the arrows beside its card; the nodes under it */
+.track {
+  position: relative;
+}
+
+.sides,
+.nodes {
+  display: none;
+}
+
 @media (max-width: 56.25rem) {
   .arrows {
     display: none;
+  }
+
+  /* a paged rail (the UI/UX revision of 2026-12-08): one card at a time, its picture as wide as
+     the page, and an arrow at either side of the picture's middle, as the gallery's above it,
+     over the white either side of the print */
+  .track[data-paged] .rail > li {
+    flex-basis: 100%;
+  }
+
+  /* over the cards, which come after it and hold positioned wells */
+  .sides {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: var(--rail-room);
+    inset-inline: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+
+  .sides button {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: opacity var(--dur-out) var(--ease);
+  }
+
+  .sides button:hover {
+    opacity: 0.6;
+  }
+
+  .sides svg {
+    inline-size: 0.625rem;
+    block-size: 1.125rem;
+  }
+
+  /* at either end the arrow that has nowhere to go fades */
+  .section:has(.nodes[data-edge='start']) .sidePrevious,
+  .section:has(.nodes[data-edge='end']) .sideNext {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  /* the nodes just under the card's price: the rail's band of room takes their margin back */
+  .track[data-paged] ~ .nodes {
+    display: block;
+    min-block-size: var(--space-5);
+    margin-block-start: var(--rail-room);
   }
 
   .rail {

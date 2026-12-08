@@ -4,7 +4,8 @@
  * cards — "More Mounted Art Prints" — with "See all Mounted Art Prints" under it; a product with no
  * collection shows the shop's first prints, "More prints". The read is the listing's, published-only
  * and projected (`server/shop/catalogue`), streamed inside `<Suspense>` so the build never touches a
- * database; with nothing else to show, or a failed read, the rail is left out.
+ * database; with nothing else to show, or a failed read, the rail is left out. On a phone it shows one
+ * card at a time, with arrows beside it and nodes under it (`paged`, the UI/UX revision of 2026-12-08).
  */
 import { Suspense } from 'react'
 
@@ -31,7 +32,7 @@ type Props = {
 
 export function SuggestedProducts(props: Props) {
   return (
-    <Suspense fallback={<RailSkeleton title={titleOf(props)} />}>
+    <Suspense fallback={<RailSkeleton title={titleOf(props)} paged />}>
       <SuggestedRail {...props} />
     </Suspense>
   )
@@ -65,6 +66,7 @@ async function SuggestedRail(props: Props) {
   return (
     <Rail
       id="product-more"
+      paged
       title={titleOf(props)}
       previousLabel={t('home.shop.railPrevious')}
       nextLabel={t('home.shop.railNext')}

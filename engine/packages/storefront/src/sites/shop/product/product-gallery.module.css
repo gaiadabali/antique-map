@@ -125,6 +125,11 @@
   font-size: 0.5625rem;
 }
 
+/* a node for each view, on a phone only (the UI/UX revision of 2026-12-08: `../ui/nodes`) */
+.nodes {
+  display: none;
+}
+
 /* the views, centred under the stage (the UI/UX revision of 2026-12-07) */
 .thumbs {
   display: flex;
@@ -226,6 +231,17 @@
 
   .next {
     inset-inline-end: 0;
+  }
+
+  /* under the stage, the views' buttons 12 px under them */
+  .nodes {
+    display: block;
+    margin-block-start: var(--space-2);
+  }
+
+  .nodes + .note,
+  .nodes ~ .thumbs {
+    margin-block-start: var(--space-3);
   }
 
   .gallery {
