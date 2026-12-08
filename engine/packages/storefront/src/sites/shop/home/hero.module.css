@@ -83,22 +83,23 @@ p.lede {
 }
 
 /* a phone and a tablet (to 900 px, the UI/UX trial of 2026-12-08), stacked: the words at their own
-   height, a little air under the header; the print fills the rest of the screen, never shorter
-   than 10rem, so the hero still fits a 667 px phone */
+   height with wide air above and below (the UI/UX revision of 2026-12-08); the print, smaller, in
+   the rest of the screen with air of its own, never shorter than 16rem, so a 667 px phone's hero
+   runs a little past the screen rather than shrink the print to a stamp */
 @media (max-width: 56.25rem) {
   .hero {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(10rem, 1fr);
+    grid-template-rows: auto minmax(16rem, 1fr);
   }
 
   .words {
-    padding-block-start: calc(var(--shop-header) + var(--space-5));
+    padding-block-start: var(--shop-header);
   }
 
   .block {
     inline-size: 100%;
     max-inline-size: none;
-    padding: var(--shop-gutter);
+    padding: var(--space-8) var(--shop-gutter);
   }
 
   .title {
@@ -106,17 +107,23 @@ p.lede {
   }
 
   .wall {
-    min-block-size: 10rem;
+    min-block-size: 16rem;
   }
 
   .wall .tile {
-    --print-stage-inset: 1.75rem 12% 2.75rem;
+    --print-stage-inset: var(--space-7) 18% var(--space-8);
   }
 }
 
-/* a tablet keeps the words' column at the desktop's measure, not one line across the screen */
+/* a tablet keeps the words' column at the desktop's measure, not one line across the screen, and
+   gives the words and the print a step more air than a phone */
 @media (min-width: 48rem) and (max-width: 56.25rem) {
   .block {
     max-inline-size: 26.875rem;
+    padding-block: var(--space-9);
+  }
+
+  .wall .tile {
+    --print-stage-inset: var(--space-8) 22% var(--space-9);
   }
 }
