@@ -144,6 +144,27 @@
   color: var(--color-text-muted);
 }
 
+/* On a tablet (768 to 900 px; the design pass of 2026-12-08) the second original's frame stands
+   at its own shape, 240 px across, not in the tall 320 x 440 stage, so it sits 30 px from the
+   title and from the words; the words, the frame and the link gather in the half's middle. */
+@media (min-width: 48rem) and (max-width: 56.25rem) {
+  .editPanel {
+    justify-content: center;
+  }
+
+  .editArt {
+    display: grid;
+    justify-items: center;
+  }
+
+  .editArt .editTile {
+    --print-stage-inset: 0;
+
+    aspect-ratio: var(--print-ratio);
+    inline-size: min(15rem, calc(20rem * var(--print-ratio)));
+  }
+}
+
 @media (max-width: 47.999rem) {
   .story {
     grid-template-columns: 1fr;
