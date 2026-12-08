@@ -114,7 +114,7 @@ function Chosen({ locale, image }: { locale: 'en' | 'id'; image: CatalogueImage 
         aspectRatio={printAspectOf(ratio)}
         src={image.url}
         srcSet={image.srcSet}
-        sizes="(max-width: 47.999rem) 80vw, 40vw"
+        sizes="(max-width: 56.25rem) 80vw, 40vw"
         alt={imageAlt(productText(locale), image)}
         priority
         unoptimized

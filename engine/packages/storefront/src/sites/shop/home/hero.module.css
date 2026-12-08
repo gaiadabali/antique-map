@@ -82,9 +82,10 @@ p.lede {
   display: block;
 }
 
-@media (max-width: 47.999rem) {
-  /* stacked: the words at their own height, a little air under the header; the print fills the
-     rest of the screen, never shorter than 10rem, so the hero still fits a 667 px phone */
+/* a phone and a tablet (to 900 px, the UI/UX trial of 2026-12-08), stacked: the words at their own
+   height, a little air under the header; the print fills the rest of the screen, never shorter
+   than 10rem, so the hero still fits a 667 px phone */
+@media (max-width: 56.25rem) {
   .hero {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(10rem, 1fr);
@@ -110,5 +111,12 @@ p.lede {
 
   .wall .tile {
     --print-stage-inset: 1.75rem 12% 2.75rem;
+  }
+}
+
+/* a tablet keeps the words' column at the desktop's measure, not one line across the screen */
+@media (min-width: 48rem) and (max-width: 56.25rem) {
+  .block {
+    max-inline-size: 26.875rem;
   }
 }
