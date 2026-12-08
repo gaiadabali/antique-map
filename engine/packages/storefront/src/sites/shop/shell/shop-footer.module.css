@@ -138,10 +138,11 @@
 }
 
 /* the bar: the line at the left, the legal links and the bridge to the originals as one group in
-   the bar's middle (the UI/UX revision of 2026-12-07), the two side columns equal so it is true */
+   the bar's middle (the UI/UX revision of 2026-12-07), the two side columns equal so it is true;
+   on a tablet's narrow desktop row the line keeps to one row, the group a little off true then */
 .bar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr);
   align-items: center;
   column-gap: var(--space-5);
   min-block-size: 2.375rem;
