@@ -83,13 +83,13 @@ p.lede {
 }
 
 /* a phone and a tablet (to 900 px, the UI/UX trial of 2026-12-08), stacked: the words at their own
-   height with wide air above and below (the UI/UX revision of 2026-12-08); the print, smaller, in
-   the rest of the screen with air of its own, never shorter than 16rem, so a 667 px phone's hero
-   runs a little past the screen rather than shrink the print to a stamp */
+   height with air above and below; the print in the rest of the screen, as much air under it as
+   over it (the UI/UX revisions of 2026-12-08), so the whole print shows inside a phone browser's
+   bars (Safari on a 390 px iPhone leaves about 664 px); never shorter than 12rem */
 @media (max-width: 56.25rem) {
   .hero {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(16rem, 1fr);
+    grid-template-rows: auto minmax(12rem, 1fr);
   }
 
   .words {
@@ -99,7 +99,7 @@ p.lede {
   .block {
     inline-size: 100%;
     max-inline-size: none;
-    padding: var(--space-8) var(--shop-gutter);
+    padding: var(--space-7) var(--shop-gutter);
   }
 
   .title {
@@ -107,11 +107,11 @@ p.lede {
   }
 
   .wall {
-    min-block-size: 16rem;
+    min-block-size: 12rem;
   }
 
   .wall .tile {
-    --print-stage-inset: var(--space-7) 18% var(--space-8);
+    --print-stage-inset: var(--space-6) 18%;
   }
 }
 
@@ -124,6 +124,6 @@ p.lede {
   }
 
   .wall .tile {
-    --print-stage-inset: var(--space-8) 22% var(--space-9);
+    --print-stage-inset: var(--space-8) 22%;
   }
 }
