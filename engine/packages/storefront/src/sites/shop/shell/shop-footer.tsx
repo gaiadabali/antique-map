@@ -5,8 +5,10 @@
  * the header's links untitled; Contact flush right (the owner's social accounts from
  * `site-settings` as 16 px icons with WhatsApp's after them, then the phone, email and address —
  * the bar at the top and the menu keep WhatsApp's number in words, TASKS.md 28.2 — and the hours,
- * or the lexicon's placeholder while it answers none) — then the bar: the line at the left and, in
- * its middle, the legal links (CMS pages; while the owner lists none, the shop's own Privacy Policy
+ * or the lexicon's placeholder while it answers none); on a phone all three stand in one centred
+ * column, the links in two (the UI/UX revision of 2026-12-08). The current page's link keeps its
+ * `aria-current` for a screen reader, but only the header shows it. Then the bar: the line at the
+ * left and, in its middle, the legal links (CMS pages; while the owner lists none, the shop's own Privacy Policy
  * and Terms & Conditions, each once published — the UI/UX revision of 2026-12-07) before the
  * bridge to the gallery of originals, all with the same hover. A link to anything unpublished is
  * dropped (`server/shop/pages/navigation`); every other word is the shell's lexicon.

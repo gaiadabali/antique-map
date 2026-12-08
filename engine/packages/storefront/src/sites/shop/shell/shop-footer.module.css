@@ -3,8 +3,9 @@
    Contact flush right (a small-capitals title over 16 px icons in 32 px targets, 20 apart) — then a
    slim bar. The design pass: the band white with no rule above it, the logo, the links and Contact
    all centred in its height, the bar in the warm of the contact bar at the top, no rule between
-   them. On a phone the groups are full-bleed rows on hairlines and the icons grow to 44 px
-   targets. Every value is a token. */
+   them. On a phone the footer is one centred column (the UI/UX revision of 2026-12-08): the logo,
+   the links in two columns between two hairlines at 70% of the content's width, then Contact, its
+   icons grown to 44 px targets. Every value is a token. */
 
 .footer {
   margin-block-start: auto;
@@ -102,10 +103,8 @@
 }
 
 /* Under the pointer, the header's links' line (`../ui/hover-line`, the UI/UX revision of
-   2026-12-07); the current page keeps it drawn. */
-.links a[aria-current='page']::before {
-  background-size: 100% 100%;
-}
+   2026-12-07). The current page is marked in the header only (the UI/UX revision of 2026-12-08):
+   here its link draws no line, at rest or under the pointer, as the header's own does not. */
 
 .social {
   column-gap: 1.25rem;
@@ -181,31 +180,65 @@
 }
 
 @media (max-width: 56.25rem) {
+  /* one centred column: the logo, the links, Contact */
   .band {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
     gap: var(--space-5);
     padding-block: 1.75rem 0.9375rem;
+    text-align: center;
   }
 
   .groups {
     display: flex;
     flex-direction: column;
-    margin-inline: calc(-1 * var(--shop-gutter));
+    inline-size: 100%;
   }
 
+  /* the links held to the middle 70% of the content, a hairline that wide above and below them */
   .explore,
-  .columns,
-  .contact {
-    padding: 0.875rem var(--shop-gutter);
-    box-shadow: inset 0 var(--rule-hair) 0 var(--shop-rule-mid);
+  .columns {
+    padding: var(--space-5) 15%;
+    background:
+      linear-gradient(var(--shop-rule-mid) 0 0) 50% 0 / 70% var(--rule-hair) no-repeat,
+      linear-gradient(var(--shop-rule-mid) 0 0) 50% 100% / 70% var(--rule-hair) no-repeat;
+  }
+
+  /* two columns, each centred, read down: the first holds the odd one when the count is odd */
+  .explore .links {
+    display: block;
+    columns: 2;
+    column-gap: var(--space-5);
+    min-block-size: 0;
+  }
+
+  .explore .links li {
+    break-inside: avoid;
+    padding-block: var(--space-1);
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+  }
+
+  .stack {
+    align-items: center;
   }
 
   .contact {
     justify-self: auto;
+    padding-block-start: var(--space-5);
   }
 
   .social {
+    justify-content: center;
     column-gap: 1.75rem;
+  }
+
+  .line {
+    margin-inline: auto;
   }
 
   .links .icon {
