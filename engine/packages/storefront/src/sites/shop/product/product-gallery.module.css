@@ -248,10 +248,29 @@
     aspect-ratio: 1 / 1.1;
   }
 
+  /* with dots and views under it, the stage gives way to a short screen, so they show inside a
+     phone browser's bars (Safari leaves a 390 px iPhone about 664 px): the screen less what stands
+     above the gallery (product.module.css), the dots and the views (116 px) and 16 px of air;
+     never under 16rem (the UI/UX revision of 2026-12-08) */
+  .stageRow[data-many] .stage {
+    max-block-size: max(16rem, calc(100svh - var(--gallery-above, 0rem) - 8.25rem));
+  }
+
   /* on a phone the arrows sit on the stage's very edge and the print keeps 36 px clear of each,
-     so it loses less of the narrow width to them */
+     so it loses less of the narrow width to them; and 56 px clear of the stage's foot, where the
+     enlarge icon sits 8 px in, so a print as tall as the stage never runs under the icon */
   .stageRow[data-many] .stage > :not(.zoom) {
-    --print-stage-inset: 4% 2.25rem;
+    --print-stage-inset: 4% 2.25rem 3.5rem;
+  }
+
+  .stageRow[data-many] .zoom {
+    inset-block-end: var(--space-2);
+    inset-inline-end: var(--space-2);
+  }
+
+  /* the arrows at the print's middle, which the clear foot lifts 20 px over the stage's */
+  .arrow {
+    inset-block-start: calc(50% - 1.25rem);
   }
 
   .previous {

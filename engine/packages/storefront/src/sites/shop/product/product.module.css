@@ -97,8 +97,17 @@ a.category:hover {
 }
 
 @media (max-width: 47.999rem) {
+  /* `--gallery-above`: what stands over the gallery on a phone, so its stage can leave the dots and
+     the views room on the screen (product-gallery.module.css): the header and 40 px, or the header,
+     the same-day band (about 80 px) and 32 px either side of the band */
   .page {
+    --gallery-above: calc(var(--shop-header) + 2.5rem);
+
     margin-block-start: calc(2.5rem - var(--space-7));
+  }
+
+  .page:has(> .banner) {
+    --gallery-above: calc(var(--shop-header) + 2 * var(--space-6) + 5rem);
   }
 
   .layout {
