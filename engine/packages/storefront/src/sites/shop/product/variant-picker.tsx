@@ -119,7 +119,8 @@ export function VariantPicker({
         </div>
       )}
 
-      {/* `data-chat-clear`: the floating chat button rises above this bar on a phone. */}
+      {/* `data-chat-clear`: the buy row, in the page on every screen (the UI/UX revision of
+          2026-12-08), so the floating chat button need not rise above it. */}
       <div className={styles.buyBar} data-chat-clear>
         <button
           type="submit"

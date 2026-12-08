@@ -59,11 +59,6 @@ a.category:hover {
   text-decoration-thickness: var(--rule-hair);
 }
 
-.delivery {
-  margin: 2.25rem 0 0;
-  font: var(--shop-text-read);
-}
-
 .original {
   margin: var(--space-4) 0 0;
   font: var(--shop-text-body);
@@ -108,7 +103,7 @@ a.category:hover {
 
   .layout {
     display: block;
-    padding: 0 1.125rem 9rem;
+    padding: 0 1.125rem var(--space-8);
   }
 
   .name {
