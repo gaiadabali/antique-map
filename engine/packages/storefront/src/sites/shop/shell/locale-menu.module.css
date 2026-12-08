@@ -101,19 +101,37 @@
   }
 }
 
-/* The phone drawer's codes: side by side, at the left, each a 44 px target. */
+/* The phone drawer's codes: side by side at the left, 16 px with a hairline rule between them, as
+   the header's between its icons (the UI/UX revision of 2026-12-08: they were the header's 12 px
+   capitals, small under the drawer's 22 px links). Each is a 44 px target, its code in the middle;
+   the list steps back by the targets' padding, so the first code lines up with the links above. */
 .links ul {
   display: flex;
-  gap: var(--space-2);
+  align-items: center;
   margin: 0;
+  margin-inline-start: calc(-1 * var(--space-3));
   padding: 0;
   list-style: none;
 }
 
+.links li {
+  display: flex;
+  align-items: center;
+}
+
+.links li + li::before {
+  content: '';
+  flex: none;
+  inline-size: var(--rule-hair);
+  block-size: 1rem;
+  margin-inline: var(--space-1);
+  background: var(--color-border-strong);
+}
+
 .links .option {
-  justify-content: flex-start;
   min-inline-size: 44px;
-  padding-inline: 0;
+  padding-inline: var(--space-3);
+  font-size: 1rem;
 }
 
 /* A language's name: said after its code, not drawn. */
