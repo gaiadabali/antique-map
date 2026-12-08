@@ -65,13 +65,14 @@
   min-block-size: 47.25rem;
 }
 
-/* the page's last band (the home always ends on it): a hairline along its foot, the content's
-   width, between it and the footer (the design pass); on a phone as on a desktop */
+/* the page's last band (the home always ends on it): a hairline along its foot, centred, 80% of the
+   content's width (the band less its two gutters), between it and the footer (the design pass); on
+   a phone as on a desktop */
 .edit:last-child::after {
   content: '';
   position: absolute;
   inset-block-end: 0;
-  inset-inline: var(--shop-gutter);
+  inset-inline: calc(var(--shop-gutter) + (100% - 2 * var(--shop-gutter)) / 10);
   border-block-end: var(--rule-hair) solid var(--color-border);
 }
 
