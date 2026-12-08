@@ -81,7 +81,7 @@
   padding-block-end: calc(1.75em - 1rem);
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   .badge {
     inset-block-start: var(--space-2);
     inset-inline-start: var(--space-2);

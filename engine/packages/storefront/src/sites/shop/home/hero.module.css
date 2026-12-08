@@ -82,7 +82,7 @@ p.lede {
   display: block;
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   /* stacked: the words at their own height, a little air under the header; the print fills the
      rest of the screen, never shorter than 10rem, so the hero still fits a 667 px phone */
   .hero {

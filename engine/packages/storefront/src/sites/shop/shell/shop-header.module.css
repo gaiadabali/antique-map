@@ -96,7 +96,7 @@
    icons so it reads as its own control, its lines on the gutter where the drawer's close button
    stands; the links and the languages are in the drawer. The header's own three columns hold the
    logo, the icons and the button, the links being hidden. */
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   .nav {
     display: none;
   }

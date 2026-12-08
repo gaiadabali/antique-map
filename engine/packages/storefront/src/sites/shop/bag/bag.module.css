@@ -38,7 +38,7 @@
   padding-block-start: var(--space-6);
 }
 
-@media (min-width: 56.3125rem) {
+@media (min-width: 48rem) {
   .columns {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 29.0625rem;
@@ -98,7 +98,7 @@
   text-decoration: none;
 }
 
-@media (min-width: 56.3125rem) {
+@media (min-width: 48rem) {
   .line {
     grid-template-columns: 5.1875rem minmax(0, 1fr) auto;
   }
@@ -209,7 +209,7 @@
 }
 
 /* a phone's thumb gets 44 px steps */
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   .step {
     inline-size: 2.75rem;
     block-size: 2.75rem;

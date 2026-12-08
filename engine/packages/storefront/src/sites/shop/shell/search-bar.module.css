@@ -129,7 +129,7 @@
   rotate: -45deg;
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   .label {
     position: absolute;
     inline-size: 1px;

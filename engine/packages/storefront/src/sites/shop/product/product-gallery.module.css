@@ -242,7 +242,7 @@
   block-size: auto;
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   .stage {
     block-size: auto;
     aspect-ratio: 1 / 1.1;

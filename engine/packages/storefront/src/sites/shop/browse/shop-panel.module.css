@@ -158,7 +158,7 @@
   background: currentColor;
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   :global(html[data-site]):has(.page) {
     --shop-panel-row: 3.75rem;
     /* Sort by's row: one sort and the space under it */

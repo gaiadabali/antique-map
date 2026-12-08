@@ -4,7 +4,7 @@
  * then Shop all, whose Sort by branch opens under it while it is the section being read. On the
  * shop page the panel follows the sections as they scroll (`./shop-panel-nav`, a client island);
  * on a narrowed page it marks the section the page belongs under and leads back to it. On a phone
- * (≤ 900 px) it is one row that sticks under the header and scrolls sideways, and Sort by a second
+ * (below 768 px) it is one row that sticks under the header and scrolls sideways, and Sort by a second
  * row under it (`./shop-panel.module.css`). The words are resolved here, on the server.
  */
 import type { SiteLocale } from '@engine/config/sites'

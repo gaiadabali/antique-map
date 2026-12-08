@@ -30,7 +30,7 @@
 
 /* The summary comes first in the source, as on a phone it reads: the order you see is the order a
    keyboard and a screen reader follow. On a desktop the grid sets it in the right-hand column. */
-@media (min-width: 56.3125rem) {
+@media (min-width: 48rem) {
   .columns {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 29.0625rem;

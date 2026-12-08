@@ -100,7 +100,7 @@
   margin-block-start: var(--rail-room);
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   .arrows {
     display: none;
   }

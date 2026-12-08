@@ -110,7 +110,7 @@
   }
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   [data-site='shop'] {
     --shop-gutter: 0.75rem;
     --shop-gap: 0.375rem;

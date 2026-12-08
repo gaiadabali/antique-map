@@ -9,7 +9,7 @@
   min-width: 0;
 }
 
-@media (min-width: 56.3125rem) {
+@media (min-width: 48rem) {
   .summary {
     position: sticky;
     top: calc(var(--shop-chrome) + var(--space-5));

@@ -32,7 +32,7 @@
    bag stay, then the rule and the owner's accounts, the menu button after them (so the row is not
    pulled into the gutter: the button is). The targets grow to 44 px, so the rule keeps about
    24 px from the glyphs with 8 px of its own space, and the row fits a 320 px screen. */
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   .right {
     margin-inline-end: 0;
   }
@@ -55,5 +55,14 @@
 @media (max-width: 21.25rem) {
   .right {
     --shop-tool: 2.5rem;
+  }
+}
+
+/* On a tablet (768 to 900 px, the desktop layout's narrowest; the design pass of 2026-12-08) the
+   links, the languages, search, the bag and the owner's accounts do not fit one row at a finger's
+   44 px targets, so the owner's accounts stand down from the header; they stay in the footer. */
+@media (min-width: 48rem) and (max-width: 56.25rem) {
+  .social {
+    display: none;
   }
 }

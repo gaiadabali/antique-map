@@ -144,7 +144,7 @@
   color: var(--color-text-muted);
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   .story {
     grid-template-columns: 1fr;
   }
@@ -182,8 +182,8 @@
   }
 
   /* the page's last band (the home always ends on it): a hairline along its foot, centred, 80% of
-     the content's width (the band less its two gutters), between it and the footer; on a phone only,
-     a desktop and a tablet across have none (the design pass) */
+     the content's width (the band less its two gutters), between it and the footer; on a phone only;
+     a desktop and a tablet, which take the desktop layout, have none (the design pass) */
   .edit:last-child::after {
     content: '';
     position: absolute;

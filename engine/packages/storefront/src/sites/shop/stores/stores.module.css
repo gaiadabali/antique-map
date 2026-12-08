@@ -191,7 +191,7 @@
   color: var(--color-text);
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   :global(html[data-site]):has(.page) {
     --stores-nav: 2.6875rem;
   }

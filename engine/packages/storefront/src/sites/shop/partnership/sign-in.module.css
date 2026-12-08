@@ -115,7 +115,7 @@
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   /* the handoff keeps its 50 px band on a phone, and the words take the story's 24 px lead */
   .section {
     grid-template-columns: 1fr;

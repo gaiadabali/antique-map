@@ -206,7 +206,7 @@
   background: var(--color-surface);
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   .hero {
     grid-template-columns: 1fr;
     block-size: auto;
