@@ -112,33 +112,81 @@
   font: var(--pager-font, var(--text-small));
 }
 
-/* The boxed pager on a phone, where Previous, the numbers and Next do not fit on one row: one
-   centred block, the numbers on its first row and Previous and Next together on the second, 8 px
-   out past the first and the last square, so Next never drops alone under the numbers (the UI/UX
-   revisions of 2026-12-08). */
+/* The boxed pager on a phone (the UI/UX revisions of 2026-12-08): as on a desktop, Previous, the
+   numbers and Next on one row, 8 px apart. To fit a phone the squares are 26 px and Previous and
+   Next lose their side padding (each stays a 44 px tall target). Only where even that does not fit
+   (Indonesian's longer words under ~350 px, English under ~295 px) the numbers take their own row
+   and Previous and Next share the row beneath, 8 px out past the first and the last square, so Next
+   never drops alone. */
 @media (max-width: 47.5rem) {
   .boxed {
+    container-type: inline-size;
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: auto auto auto;
     justify-content: center;
-    gap: 0;
+    align-items: center;
+    gap: 0 var(--space-2);
   }
 
-  .boxed .list {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    justify-self: center;
+  .boxed .list .link,
+  .boxed .ellipsis {
+    min-width: 1.625rem;
+    min-height: 1.625rem;
+    padding-inline: var(--space-1);
+  }
+
+  .boxed > .link {
+    min-width: 0;
+    padding-inline: 0;
   }
 
   .boxed > .link:first-child {
-    grid-row: 2;
-    justify-self: start;
-    margin-inline-start: calc(-1 * (var(--space-3) + var(--space-2)));
+    grid-area: 1 / 1;
+  }
+
+  .boxed .list {
+    grid-area: 1 / 2;
   }
 
   .boxed > .link:last-child {
-    grid-row: 2;
-    justify-self: end;
-    margin-inline-end: calc(-1 * (var(--space-3) + var(--space-2)));
+    grid-area: 1 / 3;
+  }
+
+  @container (max-width: 17rem) {
+    .boxed .list {
+      grid-area: 1 / 1 / 2 / -1;
+      justify-self: center;
+    }
+
+    .boxed > .link:first-child {
+      grid-area: 2 / 1;
+      justify-self: start;
+      margin-inline-start: calc(-1 * var(--space-2));
+    }
+
+    .boxed > .link:last-child {
+      grid-area: 2 / 3;
+      justify-self: end;
+      margin-inline-end: calc(-1 * var(--space-2));
+    }
+  }
+
+  @container (max-width: 20.5rem) {
+    :lang(id) .boxed .list {
+      grid-area: 1 / 1 / 2 / -1;
+      justify-self: center;
+    }
+
+    :lang(id) .boxed > .link:first-child {
+      grid-area: 2 / 1;
+      justify-self: start;
+      margin-inline-start: calc(-1 * var(--space-2));
+    }
+
+    :lang(id) .boxed > .link:last-child {
+      grid-area: 2 / 3;
+      justify-self: end;
+      margin-inline-end: calc(-1 * var(--space-2));
+    }
   }
 }
