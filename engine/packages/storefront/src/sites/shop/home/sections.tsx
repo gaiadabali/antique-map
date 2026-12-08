@@ -35,7 +35,7 @@ export function Story({ locale, block }: Locale & { readonly block: StoryVM }) {
         ) : null}
         {block.link ? <CapsLink {...linkProps(block.link)}>{block.link.label}</CapsLink> : null}
       </div>
-      <div className={styles.storyPhotos} role="group" aria-label={block.title} tabIndex={0}>
+      <div className={styles.storyPhotos} role="group" aria-label={block.title}>
         <FeaturedPrint
           locale={locale}
           index={1}

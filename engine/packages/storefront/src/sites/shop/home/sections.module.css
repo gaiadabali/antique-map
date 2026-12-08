@@ -149,29 +149,23 @@
     grid-template-columns: 1fr;
   }
 
-  /* the prints become a sideways slider of 311 px, as drawn; the slider is a named, focusable
-     group, so a keyboard can scroll it too */
+  /* the two prints one under the other (the design pass: no sideways slider), each the column's
+     width at its own shape, no empty margin round it, so the frames stand an even 32 apart */
   .storyPhotos {
     order: -1;
-    display: flex;
-    margin-inline: calc(-1 * var(--shop-gutter));
-    padding-inline: var(--shop-gutter);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-6);
   }
 
-  .storyPhotos > * {
-    flex: 0 0 19.4375rem;
-    scroll-snap-align: start;
+  .storyPhotos .photo {
+    --print-stage-inset: 0;
+
+    aspect-ratio: var(--print-ratio);
+    inline-size: min(100%, calc(28rem * var(--print-ratio)));
   }
 
-  .storyPhotos:focus-visible {
-    outline: var(--focus-width) solid var(--color-focus);
-    outline-offset: -2px;
-  }
-
-  /* under the slider: the grid's 24 plus the handoff's own 24 */
+  /* under the prints: the grid's 24 plus the handoff's own 24 */
   .storyText {
     max-inline-size: none;
     margin-block-start: var(--space-5);
@@ -186,20 +180,56 @@
     min-block-size: 0;
   }
 
+  /* one column on a phone, top to bottom: the map, a hairline, the second original, then the
+     words and the link (the design pass); each print at its own shape, no empty margin round it,
+     so the hairline stands an even 32 from both */
   .editPhoto {
-    display: none;
+    justify-items: center;
+    padding: var(--space-5) var(--space-5) 0;
   }
 
-  /* one column on a phone: no seam to draw */
+  .editPhoto .original {
+    justify-self: stretch;
+    justify-items: center;
+  }
+
+  .editPhoto .editWall {
+    --print-stage-inset: 0;
+
+    aspect-ratio: var(--print-ratio);
+    block-size: auto;
+    inline-size: min(100%, calc(26rem * var(--print-ratio)));
+  }
+
+  /* no seam between halves to draw; the hairline between the originals instead, centred, 80% of
+     the content's width */
   .editStack::before {
     display: none;
   }
 
   .editPanel {
-    padding: var(--space-5);
+    padding: var(--space-6) var(--space-5) var(--space-5);
+  }
+
+  .editPanel::before {
+    content: '';
+    inline-size: 80%;
+    margin-block-end: var(--space-6);
+    border-block-start: var(--rule-hair) solid var(--color-border);
   }
 
   .editArt {
-    inline-size: 18.125rem;
+    order: -1;
+    display: grid;
+    justify-items: center;
+    inline-size: 100%;
+    margin-block: 0 var(--space-6);
+  }
+
+  .editArt .editTile {
+    --print-stage-inset: 0;
+
+    aspect-ratio: var(--print-ratio);
+    inline-size: min(15rem, calc(20rem * var(--print-ratio)));
   }
 }

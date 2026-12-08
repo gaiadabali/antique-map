@@ -195,13 +195,11 @@
     inline-size: 100%;
   }
 
-  /* the links held to the middle 70% of the content, a hairline that wide above and below them */
+  /* the links held to the middle 70% of the content, with no hairline above or below them (the
+     design pass) */
   .explore,
   .columns {
     padding: var(--space-5) 15%;
-    background:
-      linear-gradient(var(--shop-rule-mid) 0 0) 50% 0 / 70% var(--rule-hair) no-repeat,
-      linear-gradient(var(--shop-rule-mid) 0 0) 50% 100% / 70% var(--rule-hair) no-repeat;
   }
 
   /* one link to a row, each centred (the owner's titled columns one under another too) */
