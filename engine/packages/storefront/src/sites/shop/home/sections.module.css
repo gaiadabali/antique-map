@@ -59,21 +59,9 @@
    the page's own white like the stores band before it, a hairline between them only as tall as the
    words, from the eyebrow to the link (the design pass: no grey wall, no warm panel) */
 .edit {
-  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-block-size: 47.25rem;
-}
-
-/* the page's last band (the home always ends on it): a hairline along its foot, centred, 80% of the
-   content's width (the band less its two gutters), between it and the footer (the design pass); on
-   a phone as on a desktop */
-.edit:last-child::after {
-  content: '';
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline: calc(var(--shop-gutter) + (100% - 2 * var(--shop-gutter)) / 10);
-  border-block-end: var(--rule-hair) solid var(--color-border);
 }
 
 .editPhoto {
@@ -188,8 +176,20 @@
   }
 
   .edit {
+    position: relative;
     grid-template-columns: 1fr;
     min-block-size: 0;
+  }
+
+  /* the page's last band (the home always ends on it): a hairline along its foot, centred, 80% of
+     the content's width (the band less its two gutters), between it and the footer; on a phone only,
+     a desktop and a tablet across have none (the design pass) */
+  .edit:last-child::after {
+    content: '';
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: calc(var(--shop-gutter) + (100% - 2 * var(--shop-gutter)) / 10);
+    border-block-end: var(--rule-hair) solid var(--color-border);
   }
 
   /* one column on a phone, top to bottom: the map, a hairline, the second original, then the
