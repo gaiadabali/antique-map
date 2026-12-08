@@ -242,16 +242,18 @@
   block-size: auto;
 }
 
-@media (max-width: 47.999rem) {
+/* a phone and a tablet (to 900 px), where the page stacks (product.module.css) */
+@media (max-width: 56.25rem) {
+  /* the stage gives way to a short screen, so the print, and the dots and the views under it when
+     there are more views, show inside the browser's bars (Safari leaves a 390 px iPhone about
+     664 px): the screen less what stands above the gallery (product.module.css), the dots and the
+     views (116 px) and 16 px of air; never under 16rem (the UI/UX revisions of 2026-12-08) */
   .stage {
     block-size: auto;
     aspect-ratio: 1 / 1.1;
+    max-block-size: max(16rem, calc(100svh - var(--gallery-above, 0rem) - 1rem));
   }
 
-  /* with dots and views under it, the stage gives way to a short screen, so they show inside a
-     phone browser's bars (Safari leaves a 390 px iPhone about 664 px): the screen less what stands
-     above the gallery (product.module.css), the dots and the views (116 px) and 16 px of air;
-     never under 16rem (the UI/UX revision of 2026-12-08) */
   .stageRow[data-many] .stage {
     max-block-size: max(16rem, calc(100svh - var(--gallery-above, 0rem) - 8.25rem));
   }

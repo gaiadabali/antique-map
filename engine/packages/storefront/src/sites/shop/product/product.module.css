@@ -96,7 +96,9 @@ a.category:hover {
   border-block-start: var(--rule-hair) solid var(--shop-rule-mid);
 }
 
-@media (max-width: 47.999rem) {
+/* a phone and a tablet (to 900 px: the UI/UX revision of 2026-12-08), stacked: the gallery over
+   the words */
+@media (max-width: 56.25rem) {
   /* `--gallery-above`: what stands over the gallery on a phone, so its stage can leave the dots and
      the views room on the screen (product-gallery.module.css): the header and 40 px, or the header,
      the same-day band (about 80 px) and 32 px either side of the band */
@@ -130,5 +132,14 @@ a.category:hover {
 
   .more {
     --shop-gutter: 1.125rem;
+  }
+}
+
+/* a tablet: the words in a column about a laptop's width, centred under the gallery, so the
+   product's words keep a readable line */
+@media (min-width: 48rem) and (max-width: 56.25rem) {
+  .copy {
+    max-inline-size: 30rem;
+    margin-inline: auto;
   }
 }
