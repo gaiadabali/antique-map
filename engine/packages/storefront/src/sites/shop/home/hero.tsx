@@ -56,7 +56,12 @@ type FrameProps = Props & {
 
 function Frame({ block, print, pending = false }: FrameProps) {
   return (
-    <section className={styles.hero} aria-labelledby={pending ? undefined : 'home-title'}>
+    // data-clear-header: the header lies clear over this hero until the page moves (its styles)
+    <section
+      className={styles.hero}
+      data-clear-header=""
+      aria-labelledby={pending ? undefined : 'home-title'}
+    >
       <div className={styles.words}>
         <div className={styles.block}>
           <h1 id={pending ? undefined : 'home-title'} className={styles.title}>

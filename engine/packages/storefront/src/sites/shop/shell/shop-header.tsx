@@ -6,14 +6,14 @@
  * groups split by thin upright rules: the languages (a code with a chevron, `./locale-menu`), search
  * and the bag, then the owner's accounts as icons (the UI/UX revisions of 2026-12-04, the contact
  * bar above it gone, and of 2026-12-07, the logo moved to the left and the icons drawn closer) —
- * sticky, with a hairline under it, white on every page, the home's hero included (the design
- * pass: one header, no clear variant). On a phone (the UI/UX revisions of 2026-12-07) the logo
- * stands at the left, search, the bag and the icons at the right, then the menu button at the
- * far right, where the drawer's close button stands; the links and the languages (straight under
- * the links) move into a full-screen drawer behind it, which slides in from the right, the
- * button's side, and back out when closed (it stays mounted until its exit has played). The
- * markup runs in the order the eye reads it on either screen, so the keyboard follows the same
- * path. Every word arrives as a prop.
+ * sticky, with a hairline under it, white on every page; over the home's hero it lies clear until
+ * the page moves (the UI/UX revision of 2026-12-08, a trial; `./shop-header.module.css`). On a
+ * phone (the UI/UX revisions of 2026-12-07) the logo stands at the left, search, the bag and the
+ * icons at the right, then the menu button at the far right, where the drawer's close button
+ * stands; the links and the languages (straight under the links) move into a full-screen drawer
+ * behind it, which slides in from the right, the button's side, and back out when closed (it
+ * stays mounted until its exit has played). The markup runs in the order the eye reads it on
+ * either screen, so the keyboard follows the same path. Every word arrives as a prop.
  */
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
