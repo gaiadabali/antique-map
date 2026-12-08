@@ -48,11 +48,18 @@
   block-size: 0.875rem;
 }
 
+/* A scroller clips whatever crosses its edges, up and down too, so the rail keeps a band of room
+   round its cards for a print's lift under the pointer (4 px, `@engine/ui/print-tile`) and a card's
+   focus ring (3 px out, plus its width), and its margins take the band back: the cards stand where
+   they did (the UI/UX revision of 2026-12-08: a tall print's frame lost its top edge). */
 .rail {
+  --rail-room: var(--space-2);
+
   display: flex;
   gap: var(--shop-gap);
-  margin: 1.5625rem 0 0;
-  padding: 0 0 2px;
+  margin: calc(1.5625rem - var(--rail-room)) calc(-1 * var(--rail-room)) calc(-1 * var(--rail-room));
+  padding: var(--rail-room) var(--rail-room) calc(var(--rail-room) + 2px);
+  scroll-padding-inline: var(--rail-room);
   list-style: none;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -80,7 +87,7 @@
   }
 
   .rail {
-    margin-block-start: 1.25rem;
+    margin-block-start: calc(1.25rem - var(--rail-room));
     margin-inline: calc(-1 * var(--shop-gutter));
     padding-inline: var(--shop-gutter);
     scroll-padding-inline: var(--shop-gutter);
