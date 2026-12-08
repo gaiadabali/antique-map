@@ -129,11 +129,7 @@ test('a store user: two entries, their orders as home', async ({ page }) => {
     await axeClean(page, `store-orders-${width}`)
     await openMenu(page)
     const links = page.locator('nav .nav__link')
-    await expect(links.filter({ visible: true })).toHaveText([
-      'Orders',
-      'Stock by store',
-      'Bahasa Indonesia / English',
-    ])
+    await expect(links.filter({ visible: true })).toHaveText(['Orders', 'Stock by store'])
     await page.screenshot({ path: shots(`sidebar-store-${width}`) })
   }
 })

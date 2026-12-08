@@ -272,13 +272,13 @@ test.describe('the order page', () => {
     await expect(page.getByRole('heading', { name: orderHeading(order.number) })).toBeVisible()
   })
 
-  test('an expired order: "Put these back in my bag" refills the bag', async ({ page }) => {
+  test('an expired order: "Put these back in my cart" refills the bag', async ({ page }) => {
     const order = seedOrder()
     markExpired(order.orderId)
     await page.goto(orderUrl(order.token))
-    await expect(page.getByRole('button', { name: 'Put these back in my bag' })).toBeVisible()
-    await page.getByRole('button', { name: 'Put these back in my bag' }).click()
-    await expect(page).toHaveURL(/\/bag$/)
+    await expect(page.getByRole('button', { name: 'Put these back in my cart' })).toBeVisible()
+    await page.getByRole('button', { name: 'Put these back in my cart' }).click()
+    await expect(page).toHaveURL(/\/cart$/)
     // The stepper is a named group: − / + buttons around a read-only count (the bag's redesign).
     await expect(page.getByRole('group', { name: 'Quantity' })).toContainText('1')
   })

@@ -1,0 +1,93 @@
+/* The share preview (`./share-preview.jsx`): a link card as messaging apps draw one. Tokens only. */
+
+.share-preview {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 1rem 0.5rem;
+}
+
+.share-preview__label {
+  font: var(--admin-text-strong);
+  color: var(--admin-ink);
+}
+
+.share-preview__help,
+.share-preview__note {
+  margin: 0;
+  font: var(--admin-text-small);
+  color: var(--admin-muted);
+}
+
+.share-preview__card {
+  display: grid;
+  max-inline-size: 32rem;
+  margin: 0;
+  border: 1px solid var(--admin-hairline);
+  background: var(--admin-paper);
+  box-shadow: var(--admin-shadow-lift);
+  overflow: hidden;
+}
+
+/* the picture at the 1.91 : 1 the apps crop a sharing picture to */
+.share-preview__picture {
+  aspect-ratio: 1.91 / 1;
+  background: var(--admin-mat);
+}
+
+.share-preview__picture img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.share-preview__text {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem 1rem;
+  background: var(--admin-wash);
+}
+
+.share-preview__host {
+  font: var(--admin-text-label);
+  letter-spacing: var(--admin-tracking-label);
+  text-transform: uppercase;
+  color: var(--admin-muted);
+}
+
+.share-preview__title {
+  font: var(--admin-text-strong);
+  color: var(--admin-ink-strong);
+}
+
+.share-preview__description {
+  display: -webkit-box;
+  font: var(--admin-text-small);
+  color: var(--admin-muted);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* the focus keyword's checks: where it appears, where not yet */
+.share-preview__checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share-preview__checks li {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--admin-hairline);
+  font: var(--admin-text-small);
+  color: var(--admin-warning);
+  background: var(--admin-warning-tint);
+}
+
+.share-preview__checks li[data-found='true'] {
+  color: var(--admin-success);
+  background: var(--admin-success-tint);
+}

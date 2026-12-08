@@ -40,6 +40,8 @@ import {
 import { ADMIN_GROUPS } from '@engine/cms-core/admin/groups'
 import { VOCABULARY_ACCESS, VOCABULARY_VERSIONS } from '@engine/cms-core/access/vocabulary'
 
+import { categorySeo } from './seo'
+
 const SHOP_CATALOGUE = catalogueTag('shop')
 
 const invalidateOnChange: CollectionAfterChangeHook = async (args) => {
@@ -148,35 +150,7 @@ export const Categories: CollectionConfig = {
         },
         {
           label: { en: 'Search engines', id: 'Mesin pencari' },
-          fields: [
-            {
-              name: 'seo',
-              type: 'group',
-              label: { en: 'Search engines', id: 'Mesin pencari' },
-              admin: {
-                description: {
-                  en: 'Optional. Left empty, the name and description are used.',
-                  id: 'Opsional. Bila kosong, nama dan deskripsi yang dipakai.',
-                },
-              },
-              fields: [
-                {
-                  name: 'title',
-                  type: 'text',
-                  label: { en: 'Title', id: 'Judul' },
-                  localized: true,
-                  maxLength: 70,
-                },
-                {
-                  name: 'description',
-                  type: 'textarea',
-                  label: { en: 'Description', id: 'Deskripsi' },
-                  localized: true,
-                  maxLength: 160,
-                },
-              ],
-            },
-          ],
+          fields: [categorySeo],
         },
       ],
     },

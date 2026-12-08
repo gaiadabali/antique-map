@@ -49,8 +49,6 @@ export function PinGroup({
         pin={pin}
         address={address}
         onPin={onPin}
-        invalid={invalid}
-        errorId={invalid ? ERROR_ID : undefined}
       />
       {invalid && (
         <p id={ERROR_ID} className={styles.pinError} role="alert">

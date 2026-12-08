@@ -9,6 +9,6 @@ import { publicMediaFile, type PublicMediaFile } from '@engine/cms/media/public-
 
 export type { PublicMediaFile }
 
-export async function publicMediaFileFor(id: number): Promise<PublicMediaFile | null> {
-  return publicMediaFile(await cms(), id)
+export async function publicMediaFileFor(key: number | string): Promise<PublicMediaFile | null> {
+  return publicMediaFile(await cms(), key)
 }

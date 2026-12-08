@@ -60,11 +60,19 @@
   --print-tile-ratio: 10 / 13;
   --print-tile-bg: var(--shop-well);
   --print-tile-bg-hover: var(--shop-well-hover);
-  --print-stage-inset: 9% 11%;
-  --print-frame-width: var(--shop-frame-width);
-  --print-frame-color: var(--shop-frame);
-  --print-mount-pad: var(--shop-mount-pad);
-  --print-mount: var(--shop-mount);
+  /* Every picture full bleed on its tile (the owner's feedback of 2026-12-08): no code frame, no
+     mount, no margin and no shadow — the picture whole, as wide or as tall as the tile allows; the
+     well shows only where its shape differs from the tile's. */
+  --print-stage-inset: 0;
+  --print-stage-inset-small: 0;
+  --print-stage-inset-large: 0;
+  --print-frame-width: 0;
+  --print-frame-color: transparent;
+  --print-mount-pad: 0;
+  --print-mount: transparent;
+  --print-shadow: none;
+  --print-shadow-lift: none;
+  --print-lift: 0;
   --pager-rule: var(--shop-rule-mid);
   --pager-font: 400 0.75rem / 1 var(--font-body);
   --field-label-font: var(--shop-text-caps);

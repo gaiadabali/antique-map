@@ -1,0 +1,37 @@
+/* "About this product" in the details' column: the words, folded to their first lines until
+   "Read more". Tokens only. */
+.text {
+  margin: 0;
+  font: var(--shop-text-read);
+  white-space: pre-line;
+}
+
+.folded {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+.toggle {
+  margin-block-start: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--shop-text-body);
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--rule-hair);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--color-text-strong);
+}
+
+.toggle:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: 2px;
+}

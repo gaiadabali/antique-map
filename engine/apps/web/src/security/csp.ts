@@ -45,6 +45,21 @@ const GOOGLE = [
   'https://*.googleusercontent.com',
 ] as const
 
+/**
+ * The tracking tags' hosts (the shop's Site settings → Tracking; `@engine/storefront`
+ * `sites/shop/shell/tracking-tags`): Google Tag Manager and the Google tag's beacons, and the Meta
+ * Pixel's. Their scripts need no host here — the nonced tag loads them under `strict-dynamic` —
+ * only the images and requests they send, and Tag Manager's preview frame. The shop's pages only
+ * (`tracking`): never the gallery's, never the admin.
+ */
+const TRACKING = [
+  'https://www.googletagmanager.com',
+  'https://*.google-analytics.com',
+  'https://*.analytics.google.com',
+  'https://www.facebook.com',
+  'https://connect.facebook.net',
+] as const
+
 /** A fresh nonce: 128 random bits, base64. */
 export function newNonce(): string {
   const bytes = new Uint8Array(16)
@@ -75,6 +90,8 @@ export type CspOptions = {
    * does not exist there.
    */
   readonly plainHttp?: boolean
+  /** The shop's pages, which may carry the owner's tracking tags (`TRACKING`); never the gallery's. */
+  readonly tracking?: boolean
 }
 
 type Surface = 'storefront' | 'checkout' | 'admin'
@@ -107,6 +124,11 @@ export function buildCsp(surface: Surface, nonce: string, options: CspOptions = 
     // Its one frame: the shop page preview, on the shop's own origin (27.5.a).
     frames.splice(0, frames.length, ...(options.previewOrigin ? [options.previewOrigin] : []))
     workers.push('blob:')
+  }
+  if (options.tracking && surface !== 'admin') {
+    img.push(...TRACKING)
+    connect.push(...TRACKING)
+    frames.push('https://www.googletagmanager.com')
   }
   if (surface === 'storefront' && options.previewOrigin) ancestors.push(options.previewOrigin)
   if (surface === 'checkout') {
@@ -182,6 +204,7 @@ export function contentSecurityPolicy(env: Env = process.env) {
       mediaOrigin: mediaOriginOf(env),
       previewOrigin: framed ? previewOriginOf(env) : null,
       plainHttp: siteOrigin(context.site, env)?.startsWith('http://') === true,
+      tracking: context.site === 'shop',
     })
   }
 }

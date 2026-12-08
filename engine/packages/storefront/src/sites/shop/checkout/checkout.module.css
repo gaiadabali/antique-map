@@ -1,12 +1,14 @@
-/* The checkout page (6.3.a; the redesign of 2026-10-20, the bag's skeleton): the title, the form
+/* The checkout page (6.3.a; the redesign of 2026-10-20, the cart's skeleton): the title, the form
    in sections at the left, the order summary on the warm band in a 465 px column at the right.
-   Tokens only (DESIGN-SYSTEM.md). The page breaks out of the reading column to the full width. */
+   Tokens only (DESIGN-SYSTEM.md). The page breaks out of the reading column, then keeps form and
+   summary to a centred 75 rem measure, so a wide screen has no empty middle (the owner,
+   2026-12-08). */
 .checkout {
   width: var(--page-wrap);
   margin-inline-start: 50%;
   translate: -50% 0;
   margin-block-start: calc(1.625rem - var(--space-7));
-  padding-inline: var(--shop-gutter);
+  padding-inline: max(var(--shop-gutter), calc((var(--page-wrap) - 75rem) / 2));
   padding-block-end: var(--shop-section);
 }
 
@@ -143,7 +145,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  max-inline-size: 40rem;
 }
 
 /* A section's head: the serif on the paper, no rule. */

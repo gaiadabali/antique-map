@@ -21,7 +21,8 @@ export const SiteSettings = siteSettingsGlobal({
   // shop alone). The gallery's group keeps its data and its columns — its path is `gallery` in or
   // out of a tab — hidden, for the gallery's staging site until the apps split (phase 26).
   fields: [
-    { type: 'tabs', tabs: [shopTab] },
+    // The shop's settings straight away, with no "Old East Indies" tab around them (2026-12-08).
+    ...shopTab.fields,
     ...(galleryTab.fields.map((field) => ({
       ...field,
       admin: { ...field.admin, hidden: true },

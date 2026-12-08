@@ -47,18 +47,19 @@ export function rupiahToNumber(text: string): number {
 export async function addFromProductPage(page: Page, slug: string): Promise<void> {
   const response = await page.goto(`${SHOP_ORIGIN}/product/${slug}`)
   expect(response?.status(), `product page for ${slug}`).toBe(200)
-  await page.getByRole('button', { name: 'Add to bag' }).click()
-  await expect(page.getByText('Added to your bag.')).toBeVisible()
+  await page.getByRole('button', { name: 'Add to cart' }).click()
+  await expect(page.getByText('Added to your cart.')).toBeVisible()
 }
 
-/** Types a pin into the checkout's fallback lat/lng inputs (no Maps key needed). */
+/** Sets the checkout's pin by a pasted Google Maps link (no Maps key needed). */
 export async function typePin(page: Page, pin: { lat: number; lng: number }): Promise<void> {
-  const inputs = page.locator('input[inputmode="decimal"]')
-  await inputs.nth(0).fill(String(pin.lat))
-  await inputs.nth(1).fill(String(pin.lng))
-  // The picker writes the form's hidden lat/lng only once its reverse geocode answers — instant
-  // locally (no Maps key), a real Google call on staging. Submit before then and the order is
-  // refused for a missing pin, so wait until the pin is in the form.
+  if (!(await page.locator('#map-link').isVisible())) {
+    await page.getByRole('radio', { name: 'Google Maps link' }).check()
+  }
+  await page.locator('#map-link').fill(`https://www.google.com/maps/@${pin.lat},${pin.lng},17z`)
+  await page.locator('#map-link').blur()
+  // The link is read by the server (`/api/x/geocode`) before the form's hidden lat/lng are set.
+  // Submit before then and the order is refused for a missing pin, so wait until the pin is in.
   await expect(page.locator('input[type="hidden"][name="lat"]')).toHaveValue(String(pin.lat))
   await expect(page.locator('input[type="hidden"][name="lng"]')).toHaveValue(String(pin.lng))
 }

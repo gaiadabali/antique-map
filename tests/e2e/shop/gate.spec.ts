@@ -74,8 +74,6 @@ const SITE_ORIGIN = process.env.SITE_ORIGIN ?? SHOP_ORIGIN
 const CRON_SECRET = process.env.CRON_SECRET ?? envVar('CRON_SECRET') ?? 'dev-only-not-a-secret'
 const SHOTS = process.env.GATE_SHOTS ?? 'docs/gates/shop-payment'
 
-/** Denpasar, the pin picker's own default centre (`pin-picker.tsx`). */
-const DEFAULT_CENTRE = { lat: -8.6705, lng: 115.2126 }
 /**
  * Jakarta: past the last distance band from every Bali store. Since K2 (the plan's
  * `old-east-indies-cms.md` §7; TASKS.md 27.3) the bands price an order at checkout and a staff quote
@@ -161,20 +159,21 @@ async function sellableUnvariantedProducts(
 async function addFromProductPage(page: Page, slug: string): Promise<void> {
   const response = await page.goto(`${SHOP_ORIGIN}/product/${slug}`)
   expect(response?.status(), `product page for ${slug}`).toBe(200)
-  await page.getByRole('button', { name: 'Add to bag' }).click()
-  await expect(page.getByText('Added to your bag.')).toBeVisible()
+  await page.getByRole('button', { name: 'Add to cart' }).click()
+  await expect(page.getByText('Added to your cart.')).toBeVisible()
 }
 
 /**
- * Types a pin into the checkout's fallback lat/lng inputs (no Maps key needed — `pin-picker.tsx`).
- * Filling the latitude field alone leaves no pin — `typeLatLng` only picks once both fields parse
- * to a finite number (`parseCoordinate`) — so the delivery note (not a fee: 6.6.c retired it)
- * stays the only thing shown below the review until both fields have landed.
+ * Sets the checkout's pin by a pasted Google Maps link (no Maps key needed — `pin-picker.tsx`;
+ * no typed coordinates since 2026-12-08), and waits until the form holds it.
  */
 async function typePin(page: Page, pin: { lat: number; lng: number }): Promise<void> {
-  const inputs = page.locator('input[inputmode="decimal"]')
-  await inputs.nth(0).fill(String(pin.lat))
-  await inputs.nth(1).fill(String(pin.lng))
+  if (!(await page.locator('#map-link').isVisible())) {
+    await page.getByRole('radio', { name: 'Google Maps link' }).check()
+  }
+  await page.locator('#map-link').fill(`https://www.google.com/maps/@${pin.lat},${pin.lng},17z`)
+  await page.locator('#map-link').blur()
+  await expect(page.locator('input[type="hidden"][name="lat"]')).toHaveValue(String(pin.lat))
 }
 
 /**
@@ -436,7 +435,7 @@ test.describe('the shop payment gate (6.5.c, 6.6.c)', () => {
     const pair = await findSellablePair(page, request)
     await addFromProductPage(page, pair.a.slug)
     await addFromProductPage(page, pair.b.slug)
-    await page.goto(`${SHOP_ORIGIN}/bag`)
+    await page.goto(`${SHOP_ORIGIN}/cart`)
     await shoot(page, 'bag-two-lines-390')
     const bagLines = page.locator('main').getByRole('listitem')
     await expect(bagLines).toHaveCount(2)
@@ -448,13 +447,6 @@ test.describe('the shop payment gate (6.5.c, 6.6.c)', () => {
       whatsapp: '0812 3456 7890',
       email: 'e2e-shop-gate@example.test',
     })
-
-    // The typed-pin (0, 0) race (6-followup) still applies: typing only the latitude must leave
-    // no pin, so a submit right after could never silently send (0, 0).
-    const inputs = page.locator('input[inputmode="decimal"]')
-    await inputs.nth(0).fill(String(DEFAULT_CENTRE.lat))
-    const halfPinAlerts = (await page.getByRole('alert').allTextContents()).filter((t) => t.trim())
-    expect(halfPinAlerts, 'no refusal for a half-typed pin').toEqual([])
 
     await typePin(page, PAST_LAST_BAND)
 
@@ -595,7 +587,7 @@ test.describe('the shop payment gate (6.5.c, 6.6.c)', () => {
   ): Promise<string> {
     const [product] = await sellableUnvariantedProducts(request, await listProducts(request))
     expect(product, 'a sellable product for the abandoned-order case').toBeDefined()
-    await page.goto(`${SHOP_ORIGIN}/bag`)
+    await page.goto(`${SHOP_ORIGIN}/cart`)
     await addFromProductPage(page, product!.slug)
     await page.goto(`${SHOP_ORIGIN}/checkout`)
     await fillContact(page, contact)
@@ -666,7 +658,7 @@ test.describe('the shop payment gate (6.5.c, 6.6.c)', () => {
     await expect(
       page.getByRole('heading', { name: /couldn't confirm delivery in time/i }),
     ).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Put these back in my bag' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Put these back in my cart' })).toBeVisible()
     await shoot(page, 'order-expired-unquoted-390')
     await axeBothWidths(page, 'order page, expired (never quoted)')
   })
@@ -702,7 +694,7 @@ test.describe('the shop payment gate (6.5.c, 6.6.c)', () => {
     expect(expired.status, 'the order after the sweep').toBe('expired')
 
     await page.goto(`${SHOP_ORIGIN}/order/${encodeURIComponent(token)}`)
-    await expect(page.getByRole('button', { name: 'Put these back in my bag' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Put these back in my cart' })).toBeVisible()
     await shoot(page, 'order-expired-quoted-390')
     await axeBothWidths(page, 'order page, expired (quoted, unpaid)')
   })

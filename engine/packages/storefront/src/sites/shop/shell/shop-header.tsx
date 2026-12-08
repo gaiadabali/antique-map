@@ -31,11 +31,15 @@ type Props = {
   readonly logo: ReactNode
   readonly links: readonly ShopNavLink[]
   readonly locales: ReactNode
+  /** The header's language dropdown; the phone's drawer keeps `locales`, the plain list. */
+  readonly localeMenu: ReactNode
   /** The contact details, in the phone's menu (TASKS.md 28.2). */
   readonly contact?: ReactNode
   /** The search toggle (`./search-bar`). */
   readonly search: ReactNode
   readonly bag: ReactNode
+  /** The owner's accounts and WhatsApp beside the bag (a wide screen; the menu on a phone). */
+  readonly icons?: ReactNode
   readonly navLabel: string
   readonly openLabel: string
   readonly closeLabel: string
@@ -46,9 +50,11 @@ export function ShopHeader({
   logo,
   links,
   locales,
+  localeMenu,
   contact,
   search,
   bag,
+  icons,
   navLabel,
   openLabel,
   closeLabel,
@@ -124,9 +130,10 @@ export function ShopHeader({
       </div>
       <div className={styles.logo}>{logo}</div>
       <div className={styles.right}>
-        <div className={styles.locales}>{locales}</div>
+        <div className={styles.locales}>{localeMenu}</div>
         {search}
         {bag}
+        {icons}
       </div>
 
       {mounted && (

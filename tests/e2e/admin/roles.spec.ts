@@ -95,13 +95,12 @@ for (const role of ROLES) {
       } else {
         expect(Object.keys(groups)).toEqual(Object.keys(SIDEBARS[role]).map((en) => GROUPS_ID[en]))
       }
-      // The home link above the groups (not for store staff), and the language link under them.
+      // The home link above the groups (not for store staff); no language link (taken out on the
+      // owner's note, 2026-12-08 — the language is set on the account page).
       const home = page.locator('nav #nav-link-today')
       if (role === 'storeA') await expect(home).toHaveCount(0)
       else await expect(home).toHaveText(language === 'en' ? 'Today' : 'Hari ini')
-      await expect(page.locator('nav a[href="/admin/account#language-select"]')).toHaveText(
-        'Bahasa Indonesia / English',
-      )
+      await expect(page.locator('nav a[href="/admin/account#language-select"]')).toHaveCount(0)
       // The Orders link — the orders inbox, TASKS.md 27.3 (owner, editor and store staff).
       await expect(page.locator('nav .nav__link[href="/admin/orders"]')).toHaveText(
         language === 'en' ? 'Orders' : 'Pesanan',

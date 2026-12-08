@@ -19,7 +19,14 @@ export type SitemapEntry = {
   readonly lastModified?: Date
 }
 
-export const excludedPrefixes = ['/admin', '/api', '/track', '/checkout', '/bag', '/order'] as const
+export const excludedPrefixes = [
+  '/admin',
+  '/api',
+  '/track',
+  '/checkout',
+  '/cart',
+  '/order',
+] as const
 
 /** The number of `<url>` entries (one per locale) a single sitemap file may hold before the route
  * must split into a sitemap index (the sitemaps protocol's own 50,000-URL cap, kept at 45,000). */

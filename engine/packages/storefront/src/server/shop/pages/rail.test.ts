@@ -41,7 +41,7 @@ describe('what a rail reads', () => {
   })
 
   it('asks the products read for the right filter and size', () => {
-    expect(railQuery({ source: 'newest' })).toEqual({ where: [], sort: '-updatedAt', limit: 6 })
+    expect(railQuery({ source: 'newest' })).toEqual({ where: [], sort: '-createdAt', limit: 6 })
     expect(railQuery({ source: 'category', categoryId: 7 }).where).toEqual([
       { category: { equals: 7 } },
     ])

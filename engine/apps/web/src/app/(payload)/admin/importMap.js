@@ -1,4 +1,5 @@
 import { DraftFromPhotosButton as DraftFromPhotosButton_7976b2dcaed22ce2b4d6916445088e21 } from '@engine/cms-gallery/admin/views'
+import { ProductNameCell as ProductNameCell_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductCategoryField as ProductCategoryField_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductStatusField as ProductStatusField_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductPhotoCell as ProductPhotoCell_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
@@ -7,6 +8,7 @@ import { RupiahCell as RupiahCell_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engi
 import { ProductVariantsField as ProductVariantsField_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductStockField as ProductStockField_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductStockCell as ProductStockCell_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
+import { SharePreview as SharePreview_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductCategoryInPlace as ProductCategoryInPlace_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductListBar as ProductListBar_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductDocActions as ProductDocActions_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
@@ -16,6 +18,7 @@ import { LeadReplyBlock as LeadReplyBlock_4013f4520eeb415b79ebee39fbe1d6a0 } fro
 import { LeadSourceBlock as LeadSourceBlock_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
 import { CreatePartnerButton as CreatePartnerButton_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
 import { PartnerLeadsList as PartnerLeadsList_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
+import { SharePreview as SharePreview_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
 import { AddStaffButton as AddStaffButton_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
 import { AdminNav as AdminNav_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
 import { AdminIcon as AdminIcon_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
@@ -36,6 +39,7 @@ import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc056
 /** @type import('payload').ImportMap */
 export const importMap = {
   "@engine/cms-gallery/admin/views#DraftFromPhotosButton": DraftFromPhotosButton_7976b2dcaed22ce2b4d6916445088e21,
+  "@engine/cms-shop/admin/views#ProductNameCell": ProductNameCell_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductCategoryField": ProductCategoryField_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductStatusField": ProductStatusField_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductPhotoCell": ProductPhotoCell_3b31e2c5d7cabfb9a5648f47c2477484,
@@ -44,6 +48,7 @@ export const importMap = {
   "@engine/cms-shop/admin/views#ProductVariantsField": ProductVariantsField_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductStockField": ProductStockField_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductStockCell": ProductStockCell_3b31e2c5d7cabfb9a5648f47c2477484,
+  "@engine/cms-shop/admin/views#SharePreview": SharePreview_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductCategoryInPlace": ProductCategoryInPlace_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductListBar": ProductListBar_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductDocActions": ProductDocActions_3b31e2c5d7cabfb9a5648f47c2477484,
@@ -53,6 +58,7 @@ export const importMap = {
   "@engine/cms/admin/views#LeadSourceBlock": LeadSourceBlock_4013f4520eeb415b79ebee39fbe1d6a0,
   "@engine/cms/admin/views#CreatePartnerButton": CreatePartnerButton_4013f4520eeb415b79ebee39fbe1d6a0,
   "@engine/cms-shop/admin/views#PartnerLeadsList": PartnerLeadsList_3b31e2c5d7cabfb9a5648f47c2477484,
+  "@engine/cms/admin/views#SharePreview": SharePreview_4013f4520eeb415b79ebee39fbe1d6a0,
   "@engine/cms/admin/views#AddStaffButton": AddStaffButton_4013f4520eeb415b79ebee39fbe1d6a0,
   "@engine/cms/admin/views#AdminNav": AdminNav_4013f4520eeb415b79ebee39fbe1d6a0,
   "@engine/cms/admin/views#AdminIcon": AdminIcon_4013f4520eeb415b79ebee39fbe1d6a0,

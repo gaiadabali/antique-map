@@ -48,8 +48,8 @@ describe('each host serves its own site, in its own tree', () => {
   })
 
   it('gives one path to each site’s own page, never the other’s', () => {
-    // `/bag` is the shop's bag and only a page slug on the gallery; `/makers` the other way round.
-    expect(decide('shop', '/bag').to).toBe('/shop/en/cart')
+    // `/cart` is the shop's cart; `/bag` only a page slug on the gallery; `/makers` the other way round.
+    expect(decide('shop', '/cart').to).toBe('/shop/en/cart')
     expect(decide('gallery', '/bag').to).toBe('/gallery/en/page/bag')
     expect(decide('gallery', '/makers').to).toBe('/gallery/en/maker')
     expect(decide('shop', '/makers').to).toBe('/shop/en/page/makers')
@@ -145,7 +145,7 @@ describe('what the proxy sets on what it passes on', () => {
       'Referrer-Policy': 'no-referrer',
       'X-Robots-Tag': 'noindex',
     })
-    expect(decide('shop', '/bag').setResponse).toEqual({})
+    expect(decide('shop', '/cart').setResponse).toEqual({})
   })
 
   it('supplies a User-Agent only when the request has none, and drops a client’s CSP', () => {
@@ -216,7 +216,7 @@ describe('the tenth tracking guess in a minute is throttled (TASKS.md 7.3.c)', (
 
   it('a non-tracking surface is never counted against the budget', () => {
     for (let i = 0; i < TRACKING_GUESSES_PER_MINUTE * 2; i++) {
-      expect(decide('shop', '/bag', { 'x-forwarded-for': '8.8.8.8' })).toMatchObject({
+      expect(decide('shop', '/cart', { 'x-forwarded-for': '8.8.8.8' })).toMatchObject({
         kind: 'rewrite',
       })
     }

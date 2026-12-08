@@ -28,6 +28,11 @@ export const PUBLIC_IMAGE_SELECT = {
   width: true,
   height: true,
   assetId: true,
+  // The shop serves an image's own file under its name (`@engine/media/contract`
+  // `originalImagePath()`): whether it may is read from these three.
+  kind: true,
+  subject: true,
+  mimeType: true,
   derivatives: { status: true },
 } as const
 

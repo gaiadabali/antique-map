@@ -2,13 +2,11 @@
  * The shop's contact details (TASKS.md 28.2; the owner's feedback of 2026-11-19: "contact details
  * on the top of the page and at the bottom; also in the drop-down list"): the phone, WhatsApp and
  * email from `site-settings.shop.contact` (`@engine/site/site-settings`, public fields only). No
- * address: the owner took it out of the header, the footer and the menu (2026-11-24). Drawn twice
- * from one list: as the slim bar above the header (`bar`) and inside the phone's menu (`menu`); the
- * footer has its own Contact column. With no detail set, nothing is drawn.
+ * address: the owner took it out of the header, the footer and the menu (2026-11-24). Drawn inside
+ * the phone's menu; the footer has its own Contact column. With no detail set, nothing is drawn.
  *
- * The bar (the design pass) also carries the footer's icons at its right — the owner's accounts and
- * WhatsApp (`./contact-icons`), WhatsApp then as its icon alone, not in words too — and stays at
- * the top of the screen with the header under it.
+ * The slim bar above the header is gone (the owner, 2026-12-08): its icons — the owner's accounts
+ * and WhatsApp (`./contact-icons`) — sit beside the bag in the header (`HeaderContactIcons`).
  */
 import type { SiteLocale } from '@engine/config/sites'
 import type { PublicSiteSettings } from '@engine/site/site-settings'
@@ -60,17 +58,38 @@ export function contactLinesOf(
   return lines
 }
 
-export function ContactStrip({
+/** The header's icons beside the bag: the owner's accounts, then WhatsApp (a wide screen only). */
+export function HeaderContactIcons({
   contact,
   locale,
-  variant,
   social,
   newTab,
 }: {
   readonly contact: PublicSiteSettings['contact']
   readonly locale: SiteLocale
-  readonly variant: 'bar' | 'menu'
-  /** The icons (the bar's and the menu's): the owner's accounts (WhatsApp's from `contact`). */
+  readonly social: PublicSiteSettings['social']
+  readonly newTab: (label: string) => string
+}) {
+  const whatsapp = contactLinesOf(contact, locale).find((line) => line.key === 'whatsapp')
+  return (
+    <ContactIcons
+      links={contactIconLinks(social, whatsapp)}
+      newTab={newTab}
+      className={styles.headerIcons}
+      linkClassName={styles.headerIconLink}
+    />
+  )
+}
+
+export function ContactStrip({
+  contact,
+  locale,
+  social,
+  newTab,
+}: {
+  readonly contact: PublicSiteSettings['contact']
+  readonly locale: SiteLocale
+  /** The menu's icons: the owner's accounts (WhatsApp's from `contact`). */
   readonly social?: PublicSiteSettings['social']
   /** An icon's name with "opens in a new tab", from the shell's lexicon. */
   readonly newTab?: (label: string) => string
@@ -82,17 +101,14 @@ export function ContactStrip({
         lines.find((line) => line.key === 'whatsapp'),
       )
     : []
-  // The menu leaves WhatsApp out (the owner's request, 2026-11-24); the bar shows WhatsApp as its
-  // icon alone (the design pass).
-  const hidden = new Set<Line['key']>()
-  if (variant === 'menu' || icons.some((icon) => icon.icon === 'whatsapp')) hidden.add('whatsapp')
-  const shown = lines.filter((line) => !hidden.has(line.key))
+  // The menu leaves WhatsApp's words out (the owner's request, 2026-11-24).
+  const shown = lines.filter((line) => line.key !== 'whatsapp')
   if (shown.length === 0 && icons.length === 0) return null
   return (
     <nav
-      className={variant === 'bar' ? styles.bar : styles.menu}
+      className={styles.menu}
       aria-label={sectionsText(locale)('contact.label')}
-      data-contact={variant}
+      data-contact="menu"
     >
       {shown.length > 0 ? (
         <ul className={styles.list}>

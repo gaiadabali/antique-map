@@ -69,5 +69,6 @@ export const Pages = withShopPagePreview(
     access: PAGES_ACCESS,
     hooks: { afterChange: [invalidation.afterChange], afterDelete: [invalidation.afterDelete] },
     contentFields: [shopPageLayout()],
+    sharePreview: '@engine/cms-shop/admin/views#SharePreview',
   }),
 ) satisfies { slug: 'pages' }

@@ -1,12 +1,13 @@
 /**
  * The product page (6.1.b; the redesign of 2026-10-20, the handoff's King & McGaw skeleton): a
  * 12-column grid. Columns 1–6 hold the gallery — the print framed on a white stage, the other views
- * under it, Enlarge. Columns 8–12 hold the details: the name large, its collection as a link (no
+ * centred under it, a click on the picture enlarging it. Columns 8–12 hold the details: the name large, its collection as a link (no
  * "Reproduction · SKU" line: a tag the visitor does not need, the GM's review of 2026-11-24), the
  * price and the sizes (each its own price, which changes with the choice), Add
  * to bag, the stock, the delivery note and the original it was made from — the two proof points
- * are gone (the owner's feedback of 2026-11-19, TASKS.md 28.2). "About this product" follows in columns
- * 2–6. The words come from the lexicon, the fixed ones from the settings (`./page-copy`); the prices are whole rupiah the server formats.
+ * are gone (the owner's feedback of 2026-11-19, TASKS.md 28.2). "About this product" sits under the
+ * name, folded to its first lines with "Read more", and the band under the picture and the buy block
+ * holds recommendations instead (the owner's feedback of 2026-12-08). The words come from the lexicon, the fixed ones from the settings (`./page-copy`); the prices are whole rupiah the server formats.
  * Above it all, the same-day promise, as on the shop's listing: the owner asked for it "on landing
  * page and shop pages", and "Shop pages" is the feedback's own heading for this page's points.
  */
@@ -23,11 +24,19 @@ import { productText, variantPickerText, type ProductText } from './copy'
 import { productPageCopy, type ProductPageCopy } from './page-copy'
 import { ProductGallery, type GalleryView } from './product-gallery'
 import styles from './product.module.css'
+import { ReadMore } from './read-more'
 import { imageAlt, syntheticLabelText } from './synthetic'
 import { VariantPicker, type PickerVariant } from './variant-picker'
 
 /** Options that are the shop's finishes get the "?" that explains them. */
 const FINISH = /\b(mounted|framed)\b/i
+
+/** A description longer than this, or of more than three paragraphs, folds behind "Read more". */
+const FOLD_AT = 320
+
+function isLong(description: string): boolean {
+  return description.length > FOLD_AT || description.split(/\n\s*\n/).length > 3
+}
 
 export function ProductView({
   product,
@@ -36,6 +45,7 @@ export function ProductView({
   pageCopy,
   original = null,
   banner = null,
+  recommendations = null,
 }: {
   readonly product: ProductVM
   readonly locale: SiteLocale
@@ -52,6 +62,8 @@ export function ProductView({
   readonly original?: React.ReactNode
   /** The same-day promise across the top (`../sections/promo`); `null` draws none. */
   readonly banner?: React.ReactNode
+  /** The rail under the picture and the buy block (`./recommendations`); `null` draws none. */
+  readonly recommendations?: React.ReactNode
 }): React.ReactElement {
   const text = productText(locale)
   const copy = pageCopy ?? productPageCopy(text, null, null)
@@ -96,6 +108,8 @@ export function ProductView({
             caption={product.name}
             closeLabel={text('product.closeEnlarge')}
             viewsLabel={text('product.views')}
+            previousLabel={text('product.previousView')}
+            nextLabel={text('product.nextView')}
           />
         </div>
 
@@ -112,6 +126,20 @@ export function ProductView({
               <span className={styles.category}>{product.category.label}</span>
             ))}
 
+          {product.description !== '' && (
+            <section className={styles.about} aria-labelledby="product-about">
+              <h2 id="product-about" className={styles.aboutTitle}>
+                {text('product.description')}
+              </h2>
+              <ReadMore
+                text={product.description}
+                long={isLong(product.description)}
+                moreLabel={text('product.readMore')}
+                lessLabel={text('product.readLess')}
+              />
+            </section>
+          )}
+
           <VariantPicker
             productId={product.id}
             sku={product.sku}
@@ -122,7 +150,7 @@ export function ProductView({
             bagHref={bagHref}
           />
 
-          <p className={styles.delivery}>{copy.delivery}</p>
+          {copy.delivery && <p className={styles.delivery}>{copy.delivery}</p>}
 
           {original}
           {original === null && product.relatedWork && (
@@ -138,18 +166,7 @@ export function ProductView({
         </div>
       </div>
 
-      {/* Under the picture and the buy block: a warm band, the title at the left, the words in the
-          details' column at the right. */}
-      {product.description !== '' && (
-        <section className={styles.story} aria-labelledby="product-story">
-          <div className={styles.storyInner}>
-            <h2 id="product-story" className={styles.storyTitle}>
-              {text('product.description')}
-            </h2>
-            <p className={styles.storyText}>{product.description}</p>
-          </div>
-        </section>
-      )}
+      {recommendations}
     </article>
   )
 }

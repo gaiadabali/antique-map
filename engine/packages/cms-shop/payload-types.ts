@@ -209,11 +209,19 @@ export interface Product {
       }[]
     | null
   /**
-   * Optional. Left empty, the product’s name and description are used.
+   * Optional. Left empty, the product’s name, description and first photo are used.
    */
   seo?: {
+    /**
+     * The words people search to find this, e.g. “Bali map print”. The preview below checks it appears in the title, the description and the address. Not shown on the site.
+     */
+    focusKeyword?: string | null
     title?: string | null
     description?: string | null
+    /**
+     * Shown when the product is shared on WhatsApp, Facebook or X; best 1200 × 630. Left empty, the first photo is used.
+     */
+    image?: (number | null) | Media
   }
   /**
    * The address of its page. Made once from the name; renaming the record never changes it, so links keep working.
@@ -349,11 +357,19 @@ export interface Category {
    */
   image?: (number | null) | Media
   /**
-   * Optional. Left empty, the name and description are used.
+   * Optional. Left empty, the name, the short description and the cover picture are used.
    */
   seo?: {
+    /**
+     * The words people search to find this, e.g. “Bali map print”. The preview below checks it appears in the title, the description and the address. Not shown on the site.
+     */
+    focusKeyword?: string | null
     title?: string | null
     description?: string | null
+    /**
+     * Shown when the category is shared on WhatsApp, Facebook or X; best 1200 × 630. Left empty, the cover picture is used.
+     */
+    image?: (number | null) | Media
   }
   /**
    * The address of its page. Made once from the name; renaming the record never changes it, so links keep working.
@@ -1000,6 +1016,14 @@ export interface Page {
               anchor?: string | null
               url?: string | null
             }
+            /**
+             * Optional. Empty: one of the newest products’ prints.
+             */
+            firstImage?: (number | null) | Media
+            /**
+             * Optional. Empty: one of the newest products’ prints.
+             */
+            secondImage?: (number | null) | Media
             id?: string | null
             blockName?: string | null
             blockType: 'story'
@@ -1284,10 +1308,14 @@ export interface Page {
    * Optional. Left empty, the page’s title and first words are used.
    */
   seo?: {
+    /**
+     * The words people search to find this, e.g. “Bali map print”. The preview below checks it appears in the title, the description and the address. Not shown on the site.
+     */
+    focusKeyword?: string | null
     title?: string | null
     description?: string | null
     /**
-     * Shown when the page is shared on WhatsApp, Facebook or X; best 1200 × 630. Left empty, the site’s own card is used.
+     * Shown when the page is shared on WhatsApp, Facebook or X; best 1200 × 630. Left empty, the page’s first picture or the site’s own card is used.
      */
     image?: (number | null) | Media
   }
@@ -1638,8 +1666,10 @@ export interface ProductsSelect<T extends boolean = true> {
   seo?:
     | T
     | {
+        focusKeyword?: T
         title?: T
         description?: T
+        image?: T
       }
   slug?: T
   category?: T
@@ -1662,8 +1692,10 @@ export interface CategoriesSelect<T extends boolean = true> {
   seo?:
     | T
     | {
+        focusKeyword?: T
         title?: T
         description?: T
+        image?: T
       }
   slug?: T
   position?: T
@@ -2117,6 +2149,8 @@ export interface PagesSelect<T extends boolean = true> {
                     anchor?: T
                     url?: T
                   }
+              firstImage?: T
+              secondImage?: T
               id?: T
               blockName?: T
             }
@@ -2307,6 +2341,7 @@ export interface PagesSelect<T extends boolean = true> {
   seo?:
     | T
     | {
+        focusKeyword?: T
         title?: T
         description?: T
         image?: T
@@ -2492,6 +2527,9 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface SiteSetting {
   id: number
+  /**
+   * Settings for the online shop: contact, checkout and delivery, emails, promotions, the chat helper, the product page’s words, stock and the tracking snippets. The menu and footer are under Content → Header and Footer.
+   */
   shop?: {
     contact?: {
       whatsapp?: string | null
@@ -2704,7 +2742,7 @@ export interface SiteSetting {
      */
     productPage?: {
       /**
-       * Under the button. {freeOver} becomes the free-delivery amount set under Checkout and delivery.
+       * Under the button. Empty by default: the page shows no line. {freeOver} becomes the free-delivery amount set under Checkout and delivery — the delivery banner above already names it.
        */
       deliveryLine?: string | null
       /**
@@ -2717,6 +2755,19 @@ export interface SiteSetting {
      * A store’s count at or below this number is shown as low stock.
      */
     lowStockThreshold?: number | null
+    /**
+     * Paste each tool’s snippet as its maker gives it (Google Tag Manager, Google tag, Meta Pixel…). Only <script> and <noscript> tags are taken. A tool that sends data to a new address also needs that address allowed by the site’s developer. Tell visitors on the privacy page which tools are used.
+     */
+    tracking?: {
+      /**
+       * What the tool says to paste into <head>. For Tag Manager: its first part, the <script>.
+       */
+      headSnippet?: string | null
+      /**
+       * What the tool says to paste right after <body>, if anything. For Tag Manager: its second part, the <noscript>.
+       */
+      bodySnippet?: string | null
+    }
   }
   updatedAt?: string | null
   createdAt?: string | null
@@ -3035,6 +3086,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
               finishHelp?: T
             }
         lowStockThreshold?: T
+        tracking?:
+          | T
+          | {
+              headSnippet?: T
+              bodySnippet?: T
+            }
       }
   updatedAt?: T
   createdAt?: T

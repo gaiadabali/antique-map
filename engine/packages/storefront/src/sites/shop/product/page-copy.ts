@@ -14,6 +14,7 @@ import type { ProductPageSettings } from '@engine/site/site-settings'
 import type { ProductText } from './copy'
 
 export type ProductPageCopy = {
+  /** Empty unless the owner wrote one (the owner's feedback of 2026-12-08: no line by default). */
   readonly delivery: string
   readonly finishHelp: { readonly label: string; readonly text: string }
 }
@@ -39,7 +40,10 @@ export function deliveryLine(template: string, freeOverIdr: number | null): stri
     .trim()
 }
 
-/** The owner's words where set, else the lexicon's, with the free-delivery amount filled in. */
+/**
+ * The owner's words where set, else the lexicon's, with the free-delivery amount filled in. The
+ * delivery line has no lexicon words: unset, the page shows none.
+ */
 export function productPageCopy(
   text: ProductText,
   settings: ProductPageSettings | null,
@@ -51,7 +55,7 @@ export function productPageCopy(
     finishHelp: null,
   }
   return {
-    delivery: deliveryLine(own.deliveryLine ?? text('product.delivery'), freeOverIdr),
+    delivery: own.deliveryLine ? deliveryLine(own.deliveryLine, freeOverIdr) : '',
     finishHelp: {
       label: own.finishHelpLabel ?? text('product.finishHelpLabel'),
       text: own.finishHelp ?? text('product.finishHelp'),

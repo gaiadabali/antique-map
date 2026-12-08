@@ -35,7 +35,13 @@ const layout = shopPageLayout(isShop)
 export const Pages = withShopPagePreview(
   pagesCollection({
     group: ADMIN_GROUPS.content,
-    site: recordSiteField(),
+    // Hidden (the owner's request, 2026-12-08): the admin is the shop's, so a new page is a shop page;
+    // a gallery page keeps its stored site.
+    site: {
+      ...recordSiteField(),
+      defaultValue: 'shop',
+      admin: { position: 'sidebar', hidden: true },
+    },
     description: {
       en: 'Pages of either site. A shop page is built from sections: its home is the page with the address “home”, the partnership page “partnership”, the stores page “stores”.',
       id: 'Halaman kedua situs. Halaman toko disusun dari bagian-bagian: berandanya adalah halaman dengan alamat “home”, halaman kemitraan “partnership”, halaman toko “stores”.',
@@ -51,5 +57,6 @@ export const Pages = withShopPagePreview(
     },
     contentFields: [layout, ...galleryPageFields(isGallery)],
     sidebarFields: [galleryPageKind(isGallery)],
+    sharePreview: '@engine/cms/admin/views#SharePreview',
   }),
 ) satisfies { slug: 'pages' }

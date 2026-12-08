@@ -6,6 +6,7 @@
 export { CreatePartnerButton } from './partners/create-partner-button'
 export { PartnerLeadsList } from './partners/partner-leads'
 export { LanguageLink } from '@engine/cms-core/admin/language-link'
+export { SharePreview } from '@engine/cms-core/admin/share-preview'
 export { AdminNav, HomeView } from './shell'
 export { StockImportView } from './stock-import/view'
 export { StockMatrixView } from './stock-matrix/view'
@@ -22,6 +23,7 @@ export {
   ProductCategoryInPlace,
   ProductDocActions,
   ProductListBar,
+  ProductNameCell,
   ProductPhotoCell,
   ProductPhotosField,
   ProductStatusField,

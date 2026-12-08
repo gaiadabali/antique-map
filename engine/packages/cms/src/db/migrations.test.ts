@@ -42,9 +42,17 @@ describe('the migration set', () => {
       expect(text).not.toMatch(/import \{ MigrateUpArgs/)
       const up = text.indexOf('export async function up(')
       expect(text.indexOf("SET LOCAL lock_timeout = '5s'")).toBeGreaterThan(up)
-      // Before up()'s first schema statement, whichever it is: a migration may only ALTER.
-      const firstStatement = up + text.slice(up).search(/\b(CREATE|ALTER|DROP)\s/)
-      expect(firstStatement).toBeGreaterThan(up)
+      // Before up()'s first schema statement, whichever it is: a migration may only ALTER. A data
+      // migration (an UPDATE or a DELETE alone, as `delivery_line_copy`) has none, and still sets
+      // the timeout.
+      const offset = text.slice(up).search(/\b(CREATE|ALTER|DROP)\s/)
+      if (offset < 0) {
+        expect(text, `${name}: a migration with no schema change`).toMatch(
+          /\b(UPDATE|DELETE FROM)\s/,
+        )
+        continue
+      }
+      const firstStatement = up + offset
       expect(text.indexOf("SET LOCAL lock_timeout = '5s'")).toBeLessThan(firstStatement)
     }
   })

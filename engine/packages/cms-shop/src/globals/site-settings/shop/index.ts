@@ -23,6 +23,7 @@ import { checkoutFields } from './checkout'
 import { notificationFields } from './notifications'
 import { productPageFields } from './product-page'
 import { storefrontFields } from './storefront'
+import { trackingFields } from './tracking'
 
 export { keepCodeInStep } from './checkout'
 export { ORDER_EMAILS, type EmailCopy, type OrderEmail } from './notifications'
@@ -61,14 +62,24 @@ const stockFields: Field[] = [
 export const shopTab: Tab = {
   label: { en: 'Old East Indies', id: 'Old East Indies' },
   description: {
-    en: 'Settings for the online shop: contact, checkout and delivery, emails, promotions, the chat helper, the product page’s words and stock. The menu and footer are under Menu and footer.',
-    id: 'Pengaturan toko daring: kontak, checkout dan pengiriman, email, promosi, asisten chat, teks halaman produk, dan stok. Menu dan footer ada di Menu dan footer.',
+    en: 'Settings for the online shop: contact, checkout and delivery, emails, promotions, the chat helper, the product page’s words, stock and the tracking snippets. The menu and footer are under Menu and footer.',
+    id: 'Pengaturan toko daring: kontak, checkout dan pengiriman, email, promosi, asisten chat, teks halaman produk, stok, dan snippet pelacakan. Menu dan footer ada di Menu dan footer.',
   },
   fields: [
     {
       name: 'shop',
       type: 'group',
-      label: { en: 'Old East Indies', id: 'Old East Indies' },
+      // No title and no frame of its own (the owner's note, 2026-12-08): these are the shop's
+      // settings, the only site this admin sets — a group named "Old East Indies" read as if
+      // another site's could sit beside it. The name stays, so the data's path does not change.
+      label: false,
+      admin: {
+        hideGutter: true,
+        description: {
+          en: 'Settings for the online shop: contact, checkout and delivery, emails, promotions, the chat helper, the product page’s words, stock and the tracking snippets. The menu and footer are under Content → Header and Footer.',
+          id: 'Pengaturan toko daring: kontak, checkout dan pengiriman, email, promosi, asisten chat, teks halaman produk, stok, dan snippet pelacakan. Menu dan footer ada di Konten → Header dan Footer.',
+        },
+      },
       fields: [
         {
           type: 'tabs',
@@ -98,6 +109,7 @@ export const shopTab: Tab = {
               fields: productPageFields,
             },
             { label: { en: 'Stock', id: 'Stok' }, fields: stockFields },
+            { label: { en: 'Tracking', id: 'Pelacakan' }, fields: trackingFields },
           ],
         },
       ],

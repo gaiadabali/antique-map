@@ -30,7 +30,7 @@ export function FindOrder({ locale }: FindOrderProps): React.ReactElement {
   )
 
   return (
-    <div className={styles.tracking}>
+    <div className={[styles.tracking, styles.findPage].join(' ')}>
       <PageHead id="find-order-title" title={text('tracking.find.title')} />
       <form
         action={submit}

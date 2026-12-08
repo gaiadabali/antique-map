@@ -120,7 +120,7 @@ const shop = {
       search: 'search',
       product: 'product',
       collection: 'collections',
-      cart: 'bag',
+      cart: 'cart',
       checkout: 'checkout',
       tracking: 'track',
       order: 'order',

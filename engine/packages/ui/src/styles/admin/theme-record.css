@@ -1,5 +1,8 @@
 /* The admin's record pages, their frame (TASKS.md 16): the header and save bar, the side panel,
-   the form's groups and sections as paper panels, tabs, and uploads in a mat. Tokens only. */
+   the form's groups and sections as paper panels, tabs (`./theme-tabs.css`), and uploads in a mat.
+   Tokens only. */
+
+@import './theme-tabs.css';
 
 /* ---- the record's header and save bar -------------------------------------------------------- */
 
@@ -128,35 +131,6 @@
 .group-field__title {
   font: var(--admin-text-heading);
   color: var(--admin-ink-strong);
-}
-
-.tabs-field__tabs {
-  border-bottom: 1px solid var(--admin-hairline);
-  gap: calc(var(--base) * 1.2);
-}
-
-.tabs-field__tab-button {
-  opacity: 1;
-  font: var(--admin-text-body);
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--admin-muted);
-  padding-block: calc(var(--base) * 0.5);
-  border-bottom: 2px solid transparent;
-  margin-block-end: -1px;
-}
-
-.tabs-field__tab-button:hover {
-  color: var(--admin-ink-strong);
-}
-
-.tabs-field__tab-button--active {
-  color: var(--admin-ink-strong);
-  border-bottom-color: var(--admin-accent);
-}
-
-.tabs-field__tab-button--active::after {
-  display: none;
 }
 
 /* Uploads: the picture in a mat, as on the sites. */

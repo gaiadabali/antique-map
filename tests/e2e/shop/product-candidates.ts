@@ -13,7 +13,7 @@ export const HOST_HEADER = { Host: `shop.localhost:${PORT}` }
 // The real host, for page navigation (Chromium resolves `*.localhost` by itself) and for a
 // forced server-action replay, which must hit the exact origin Next's own CSRF check expects.
 export const SHOP_ORIGIN = `http://shop.localhost:${PORT}`
-/** The chosen variant's price: the picker's `price` element (CSS Modules' `<hash>_price`). */
+/** The chosen variant's price: the picker's `price` element (CSS Modules' `<hash>_price`); the page's first — "You may also like" cards below carry prices too. */
 export const PRICE = '[class$="_price"], [class*="_price "]'
 
 type ProductSummary = { readonly id: number; readonly slug: string }

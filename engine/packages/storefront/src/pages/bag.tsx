@@ -11,7 +11,7 @@ import type { LocaleProps } from './props'
 
 /**
  * The route directory is `cart`, the internal route the shop's surface map names
- * (`SURFACE_ROUTES.cart`); the public addresses are `/bag` (en) and `/keranjang` (id), which the
+ * (`SURFACE_ROUTES.cart`); the public addresses are `/cart` (en) and `/keranjang` (id), which the
  * proxy rewrites here — the bag is never reached at `/shop/cart`.
  */
 /** A private page: titled for the tab, never indexed, never given a sharing card. */

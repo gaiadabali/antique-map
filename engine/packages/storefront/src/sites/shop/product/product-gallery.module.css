@@ -10,18 +10,100 @@
 
 /* the stage: white, 531 px tall, the framed print centred in it */
 .stage {
+  position: relative;
   display: grid;
   block-size: 33.1875rem;
   background: var(--color-surface);
 }
 
-.stage > * {
+/* the views in one row the buyer swipes; each fills the stage and snaps into place */
+.track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  position: relative;
+  display: grid;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.stage > :first-child,
+.slide > :first-child {
   --print-tile-bg: var(--color-surface);
   --print-tile-bg-hover: var(--color-surface);
   --print-stage-inset: 4%;
 
   aspect-ratio: auto;
   block-size: 100%;
+}
+
+/* previous and next, at the stage's sides; the swipe is the phone's way, so they show from the
+   tablet up */
+.arrow {
+  position: absolute;
+  inset-block-start: 50%;
+  z-index: 1;
+  display: none;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: var(--rule-hair) solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: var(--text-body-large);
+  line-height: 1;
+  translate: 0 -50%;
+  cursor: pointer;
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.arrow:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--space-1);
+}
+
+.previous {
+  inset-inline-start: var(--space-3);
+}
+
+.next {
+  inset-inline-end: var(--space-3);
+}
+
+@media (min-width: 56.3125rem) {
+  .arrow {
+    display: grid;
+  }
+}
+
+/* the whole picture is the button that enlarges it */
+.zoom {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.zoom:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--space-1));
 }
 
 .note,
@@ -45,6 +127,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
+  justify-content: center;
   gap: var(--shop-gap);
   margin: var(--space-4) 0 0;
   padding: 0;
@@ -70,38 +153,6 @@
 .thumb > * {
   --print-tile-ratio: 1;
   --print-stage-inset: 12%;
-}
-
-.under {
-  display: flex;
-  margin-block-start: var(--space-6);
-}
-
-.enlarge {
-  display: inline-flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  block-size: 3rem;
-  border: var(--rule-hair) solid var(--color-text);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: var(--shop-text-body);
-  cursor: pointer;
-  transition:
-    background-color var(--dur-out) var(--ease),
-    color var(--dur-out) var(--ease);
-}
-
-.enlarge svg {
-  inline-size: 1rem;
-  block-size: 1rem;
-}
-
-.enlarge:hover {
-  background: var(--color-text);
-  color: var(--color-surface);
 }
 
 /* the lightbox: the picture on white in an ink frame, its caption in small capitals beneath */

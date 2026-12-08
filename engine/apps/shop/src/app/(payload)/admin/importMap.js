@@ -1,3 +1,4 @@
+import { ProductNameCell as ProductNameCell_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductCategoryField as ProductCategoryField_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductStatusField as ProductStatusField_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductPhotoCell as ProductPhotoCell_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
@@ -6,6 +7,7 @@ import { RupiahCell as RupiahCell_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engi
 import { ProductVariantsField as ProductVariantsField_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductStockField as ProductStockField_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductStockCell as ProductStockCell_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
+import { SharePreview as SharePreview_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductCategoryInPlace as ProductCategoryInPlace_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductListBar as ProductListBar_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { ProductDocActions as ProductDocActions_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
@@ -28,6 +30,7 @@ import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc056
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "@engine/cms-shop/admin/views#ProductNameCell": ProductNameCell_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductCategoryField": ProductCategoryField_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductStatusField": ProductStatusField_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductPhotoCell": ProductPhotoCell_3b31e2c5d7cabfb9a5648f47c2477484,
@@ -36,6 +39,7 @@ export const importMap = {
   "@engine/cms-shop/admin/views#ProductVariantsField": ProductVariantsField_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductStockField": ProductStockField_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductStockCell": ProductStockCell_3b31e2c5d7cabfb9a5648f47c2477484,
+  "@engine/cms-shop/admin/views#SharePreview": SharePreview_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductCategoryInPlace": ProductCategoryInPlace_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductListBar": ProductListBar_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#ProductDocActions": ProductDocActions_3b31e2c5d7cabfb9a5648f47c2477484,

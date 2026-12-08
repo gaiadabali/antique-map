@@ -55,24 +55,26 @@ test('a payment after expiry is paid at its store, flagged, and the owner clears
 
   // Place the order at DPS-004, as shop.spec does.
   await buyer.goto(`${SHOP}/product/${PRODUCT}`)
-  await buyer.getByRole('button', { name: 'Add to bag' }).click()
-  await expect(buyer.getByText('Added to your bag.')).toBeVisible()
+  await buyer.getByRole('button', { name: 'Add to cart' }).click()
+  await expect(buyer.getByText('Added to your cart.')).toBeVisible()
   await buyer.goto(`${SHOP}/checkout`)
   await buyer.waitForLoadState('networkidle')
   const fields: [RegExp, string][] = [
     [/full name/i, REHEARSAL_NAME],
     [/whatsapp/i, '0812 0000 1030'],
     [/email/i, rehearsalEmail('late', widthOf(info))],
-    [/address/i, 'REHEARSAL 10.3 - late payment drill, ignore'],
+    [/notes for the driver/i, 'REHEARSAL 10.3 - late payment drill, ignore'],
   ]
   await expect(async () => {
     for (const [label, value] of fields) await buyer.getByLabel(label).fill(value)
     await buyer.waitForTimeout(750)
     for (const [label, value] of fields) await expect(buyer.getByLabel(label)).toHaveValue(value)
   }).toPass({ timeout: 20_000 })
-  const pin = buyer.locator('input[inputmode="decimal"]')
-  await pin.nth(0).fill(String(PIN.lat))
-  await pin.nth(1).fill(String(PIN.lng))
+  // The pin by a pasted Google Maps link (no Maps key needed; no typed coordinates since 2026-12-08).
+  await buyer.getByRole('radio', { name: 'Google Maps link' }).check()
+  await buyer.locator('#map-link').fill(`https://www.google.com/maps/@${PIN.lat},${PIN.lng},17z`)
+  await buyer.locator('#map-link').blur()
+  await expect(buyer.locator('input[type="hidden"][name="lat"]')).toHaveValue(String(PIN.lat))
   await buyer.getByRole('button', { name: 'Continue to payment' }).click()
   await expect(buyer).toHaveURL(/\/order\//)
   const orderUrl = buyer.url()

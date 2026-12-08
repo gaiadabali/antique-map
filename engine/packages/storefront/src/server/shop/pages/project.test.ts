@@ -73,6 +73,15 @@ describe("a shop page's blocks, projected", () => {
     expect(blocks[2]).toMatchObject({ products: { source: 'category', categoryId: 7 } })
   })
 
+  it("gives a story its editor's two pictures, or none where a print stands in", () => {
+    const [story] = projectBlocks(
+      // An unpopulated picture (an id alone, a draft read at depth 0) is no picture.
+      [{ id: 's', blockType: 'story', title: 'For shops', firstImage: 12, secondImage: null }],
+      href,
+    )
+    expect(story).toMatchObject({ type: 'story', title: 'For shops', images: [null, null] })
+  })
+
   it('leaves out a link whose words or address is missing', () => {
     const [cta] = projectBlocks(
       [{ id: 'x', blockType: 'callToAction', title: 'Visit', linkLabel: 'Go', link: {} }],

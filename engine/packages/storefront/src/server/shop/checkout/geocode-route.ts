@@ -7,13 +7,14 @@
 import { readCappedText } from '@engine/chat/server/capped-body'
 import { clientAddress } from '@engine/http/limits'
 
+import { addressPin } from './address-pin'
 import { geocode } from './geocode'
 
 const MAX_BODY_BYTES = 4096
 
 export async function POST(request: Request): Promise<Response> {
   // Capped while read (a chunked body has no Content-Length); over the cap is refused like a bad
-  // payload, i.e. an empty input. The payload is a pin or a pasted link — well under 4 KB.
+  // payload, i.e. an empty input. The payload is a pin, a pasted link or a typed address — well under 4 KB.
   const read = await readCappedText(request, MAX_BODY_BYTES).catch(() => null)
   const body = read === 'too-large' ? null : read
   let parsed: unknown = null
@@ -27,14 +28,17 @@ export async function POST(request: Request): Promise<Response> {
   const input =
     typeof parsed === 'object' && parsed !== null ? (parsed as Record<string, unknown>) : {}
 
-  const answer = await geocode(
-    { lat: input.lat, lng: input.lng, link: input.link },
-    {
-      // The address nginx appended, never the whole header: a client chooses its leading entries.
-      address: clientAddress(request.headers),
-      // `||`, not `??`: a blank key in a host's .env means no key (no outbound call).
-      serverKey: process.env.GOOGLE_MAPS_SERVER_KEY || null,
-    },
-  )
+  const deps = {
+    // The address nginx appended, never the whole header: a client chooses its leading entries.
+    address: clientAddress(request.headers),
+    // `||`, not `??`: a blank key in a host's .env means no key (no outbound call).
+    serverKey: process.env.GOOGLE_MAPS_SERVER_KEY || null,
+  }
+  // A typed address (the checkout's "Address" choice) is searched; a pin or a link is read.
+  if (input.query !== undefined) {
+    const found = await addressPin(input.query, deps)
+    return Response.json(found, { status: found.ok ? 200 : found.status })
+  }
+  const answer = await geocode({ lat: input.lat, lng: input.lng, link: input.link }, deps)
   return Response.json(answer, { status: answer.ok ? 200 : answer.status })
 }

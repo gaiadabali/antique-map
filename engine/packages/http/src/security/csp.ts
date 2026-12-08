@@ -33,6 +33,21 @@ const GOOGLE = [
   'https://*.googleusercontent.com',
 ] as const
 
+/**
+ * The tracking tags' hosts (the shop's Site settings → Tracking; `@engine/storefront`
+ * `sites/shop/shell/tracking-tags`): Google Tag Manager and the Google tag's beacons, and the Meta
+ * Pixel's. Their scripts need no host here — the nonced tag loads them under `strict-dynamic` —
+ * only the images and requests they send, and Tag Manager's preview frame. The shop's pages only
+ * (`tracking`): never the gallery's, never the admin.
+ */
+const TRACKING = [
+  'https://www.googletagmanager.com',
+  'https://*.google-analytics.com',
+  'https://*.analytics.google.com',
+  'https://www.facebook.com',
+  'https://connect.facebook.net',
+] as const
+
 export type CspSurface = 'storefront' | 'checkout' | 'admin'
 
 export type CspOptions = {
@@ -44,6 +59,8 @@ export type CspOptions = {
   readonly previewOrigin?: string | null
   /** The site is served over plain http (a `*.localhost` one): no `upgrade-insecure-requests`. */
   readonly plainHttp?: boolean
+  /** The shop's pages, which may carry the owner's tracking tags (`TRACKING`); never the gallery's. */
+  readonly tracking?: boolean
 }
 
 /** A fresh nonce: 128 random bits, base64. */
@@ -73,6 +90,11 @@ export function buildCsp(surface: CspSurface, nonce: string, options: CspOptions
     connect.splice(0, connect.length, `'self'`)
     frames.splice(0, frames.length, ...(options.previewOrigin ? [options.previewOrigin] : []))
     workers.push('blob:')
+  }
+  if (options.tracking && surface !== 'admin') {
+    img.push(...TRACKING)
+    connect.push(...TRACKING)
+    frames.push('https://www.googletagmanager.com')
   }
   if (surface === 'storefront' && options.previewOrigin) ancestors.push(options.previewOrigin)
   if (surface === 'checkout') {
