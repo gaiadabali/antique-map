@@ -13,11 +13,26 @@
   position: relative;
 }
 
+/* the views side by side, one in sight: the track slides to the next as the rails do (`../ui/rail`,
+   the UI/UX revision of 2026-12-08), a swipe stopping at every view */
+.track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
 /* the stage: white, 531 px tall, the framed print centred in it; the whole stage is the button
    that enlarges the view (the UI/UX revision of 2026-12-07: no Enlarge button under it) */
 .stage {
   position: relative;
   display: grid;
+  flex: none;
   inline-size: 100%;
   block-size: 33.1875rem;
   padding: 0;
@@ -25,9 +40,17 @@
   background: var(--color-surface);
   color: var(--color-text);
   cursor: zoom-in;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
+/* the ring 3 px outside the stage, as before the track: drawn by the track, which would clip the
+   stage's own */
 .stage:focus-visible {
+  outline: none;
+}
+
+.track:has(> .stage:focus-visible) {
   outline: var(--focus-width) solid var(--color-focus);
   outline-offset: 3px;
 }

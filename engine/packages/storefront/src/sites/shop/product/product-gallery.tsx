@@ -2,15 +2,16 @@
 
 /**
  * The product page's gallery (the redesign of 2026-10-20, the handoff's King & McGaw gallery; the
- * UI/UX revision of 2026-12-07): one view at a time on a white stage, which is itself the button
- * that opens it large in a dialog — a small enlarge icon in its corner says so, with no word — and,
- * when there are more views, an arrow at either side of the stage to step through them and the
- * views as small buttons centred under it, a node for each view between the two (the UI/UX
- * revisions of 2026-12-08). Escape, the close button or the backdrop close the
- * dialog, and focus goes back to the stage. The pictures are rendered on the server and handed in;
- * this part only chooses which one shows. Every word is a prop.
+ * UI/UX revisions of 2026-12-07 and 2026-12-08): the views side by side in a track that shows one
+ * at a time and slides from one to the next as the rails do (`../ui/rail`), by a swipe, an arrow at
+ * either side of the stage, a node under it or a view's small button — smoothly, or at once for a
+ * visitor who asks for less motion. The view in the track is itself the button that opens it large
+ * in a dialog — a small enlarge icon in its corner says so, with no word — and the views out of
+ * sight are inert. Escape, the close button or the backdrop close the dialog, and focus goes back
+ * to the stage. The pictures are rendered on the server and handed in; this part only moves the
+ * track and reads where it stands. Every word is a prop.
  */
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { Dialog } from '@engine/ui/dialog'
 import { Nodes } from '../ui/nodes'
@@ -50,6 +51,21 @@ const arrow = (path: string) => (
   </svg>
 )
 
+const enlarge = (
+  <span className={styles.zoom} aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+    </svg>
+  </span>
+)
+
 export function ProductGallery({
   views,
   empty,
@@ -61,37 +77,61 @@ export function ProductGallery({
   previousLabel,
   nextLabel,
 }: Props) {
+  const track = useRef<HTMLDivElement>(null)
   const [at, setAt] = useState(0)
   const [open, setOpen] = useState(false)
   const view = views[at]
   const many = views.length > 1
-  // The arrows go round: past the last view, the first again.
-  const step = (by: 1 | -1) => setAt((now) => (now + by + views.length) % views.length)
+
+  // Where the track stands, read as it moves: one view is one track's width.
+  useEffect(() => {
+    const element = track.current
+    if (!element || !many) return
+    let frame = 0
+    const read = () => {
+      frame = 0
+      const width = element.clientWidth
+      if (width > 0) setAt(Math.min(views.length - 1, Math.round(element.scrollLeft / width)))
+    }
+    const later = () => {
+      if (frame === 0) frame = requestAnimationFrame(read)
+    }
+    element.addEventListener('scroll', later, { passive: true })
+    return () => {
+      element.removeEventListener('scroll', later)
+      if (frame !== 0) cancelAnimationFrame(frame)
+    }
+  }, [many, views.length])
+
+  const show = (index: number) => {
+    const element = track.current
+    if (!element) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    element.scrollTo({ left: index * element.clientWidth, behavior: still ? 'auto' : 'smooth' })
+  }
+  // The arrows go round: past the last view, the track slides back to the first.
+  const step = (by: 1 | -1) => show((at + by + views.length) % views.length)
+
   return (
     <div className={styles.gallery}>
       <div className={styles.stageRow} data-many={many || undefined}>
-        {view ? (
-          <button
-            type="button"
-            className={styles.stage}
-            aria-label={enlargeLabel}
-            aria-haspopup="dialog"
-            onClick={() => setOpen(true)}
-          >
-            {view.stage}
-            <span className={styles.zoom} aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+        {views.length > 0 ? (
+          <div ref={track} className={styles.track}>
+            {views.map((each, index) => (
+              <button
+                key={index}
+                type="button"
+                className={styles.stage}
+                aria-label={enlargeLabel}
+                aria-haspopup="dialog"
+                inert={index !== at}
+                onClick={() => setOpen(true)}
               >
-                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-              </svg>
-            </span>
-          </button>
+                {each.stage}
+                {enlarge}
+              </button>
+            ))}
+          </div>
         ) : (
           <div className={styles.stage}>{empty}</div>
         )}
@@ -118,7 +158,7 @@ export function ProductGallery({
       </div>
       {many && (
         <div className={styles.nodes}>
-          <Nodes count={views.length} at={at} onPick={setAt} />
+          <Nodes count={views.length} at={at} onPick={show} />
         </div>
       )}
       {view?.note ? <span className={styles.note}>{view.note}</span> : null}
@@ -131,7 +171,7 @@ export function ProductGallery({
                 className={styles.thumb}
                 aria-label={each.label}
                 aria-pressed={index === at}
-                onClick={() => setAt(index)}
+                onClick={() => show(index)}
               >
                 {each.thumb}
               </button>

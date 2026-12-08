@@ -15,7 +15,12 @@ function onClick(event: MouseEvent) {
   if (!rail || !first) return
   const direction = arrow.getAttribute(RAIL_STEP_ATTRIBUTE) === '-1' ? -1 : 1
   const gap = parseFloat(getComputedStyle(rail).columnGap) || 0
-  rail.scrollBy({ left: direction * (first.offsetWidth + gap), behavior: 'smooth' })
+  // A visitor who asks for less motion sees the next card at once.
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  rail.scrollBy({
+    left: direction * (first.offsetWidth + gap),
+    behavior: still ? 'auto' : 'smooth',
+  })
 }
 
 export function useRailSteps() {
