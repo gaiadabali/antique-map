@@ -92,6 +92,14 @@
   display: none;
 }
 
+/* a paged rail's nodes, on every screen (the UI/UX revisions of 2026-12-08), just under the
+   cards' prices: the rail's band of room takes their margin back */
+.track[data-paged] ~ .nodes {
+  display: block;
+  min-block-size: var(--space-5);
+  margin-block-start: var(--rail-room);
+}
+
 @media (max-width: 56.25rem) {
   .arrows {
     display: none;
@@ -145,13 +153,6 @@
   .section:has(.nodes[data-edge='end']) .sideNext {
     opacity: 0.3;
     cursor: default;
-  }
-
-  /* the nodes just under the card's price: the rail's band of room takes their margin back */
-  .track[data-paged] ~ .nodes {
-    display: block;
-    min-block-size: var(--space-5);
-    margin-block-start: var(--rail-room);
   }
 
   .rail {

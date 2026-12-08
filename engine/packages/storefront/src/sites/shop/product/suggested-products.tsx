@@ -5,7 +5,8 @@
  * collection shows the shop's first prints, "More prints". The read is the listing's, published-only
  * and projected (`server/shop/catalogue`), streamed inside `<Suspense>` so the build never touches a
  * database; with nothing else to show, or a failed read, the rail is left out. On a phone it shows one
- * card at a time, with arrows beside it and nodes under it (`paged`, the UI/UX revision of 2026-12-08).
+ * card at a time, with arrows beside it; on every screen nodes under it (`paged`, the UI/UX revisions
+ * of 2026-12-08).
  */
 import { Suspense } from 'react'
 

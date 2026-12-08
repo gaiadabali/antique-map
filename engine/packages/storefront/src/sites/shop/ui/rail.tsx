@@ -6,7 +6,8 @@
  * data attributes and the header's one delegated listener (`./rail-steps`) does the scrolling.
  * A `paged` rail (the product page's, the UI/UX revision of 2026-12-08) shows one card at a time
  * on a phone, an arrow at either side of its picture and a node for each card under it
- * (`./rail-nodes`, its only client part); on a desktop it is the same four-card rail.
+ * (`./rail-nodes`, its only client part); on a desktop it is the four-card rail with the arrows in
+ * its head, and its nodes under it too.
  * Every word arrives as a prop.
  */
 import { Children, type ReactNode } from 'react'

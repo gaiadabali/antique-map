@@ -5,8 +5,8 @@
  * UI/UX revision of 2026-12-07): one view at a time on a white stage, which is itself the button
  * that opens it large in a dialog — a small enlarge icon in its corner says so, with no word — and,
  * when there are more views, an arrow at either side of the stage to step through them and the
- * views as small buttons centred under it; on a phone a node for each view sits between the two
- * (the UI/UX revision of 2026-12-08). Escape, the close button or the backdrop close the
+ * views as small buttons centred under it, a node for each view between the two (the UI/UX
+ * revisions of 2026-12-08). Escape, the close button or the backdrop close the
  * dialog, and focus goes back to the stage. The pictures are rendered on the server and handed in;
  * this part only chooses which one shows. Every word is a prop.
  */
