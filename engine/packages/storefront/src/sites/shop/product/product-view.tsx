@@ -5,8 +5,9 @@
  * details: the name large, its collection as a link (no "Reproduction · SKU" line: a tag the
  * visitor does not need, the GM's review of 2026-11-24), the price, "About this product" under it
  * (the UI/UX revision of 2026-12-07), the sizes (each its own price, which changes with the
- * choice), Add to bag, the stock, the delivery note and the original it was made from — the two
- * proof points are gone (the owner's feedback of 2026-11-19, TASKS.md 28.2). Under it all, more
+ * choice), Add to bag, the stock and the original it was made from — the two proof points are gone
+ * (the owner's feedback of 2026-11-19, TASKS.md 28.2), and the delivery note (the UI/UX revision of
+ * 2026-12-08: the fee is told at checkout). Under it all, more
  * prints of the same collection (`more`, `./suggested-products`). The words come from the lexicon,
  * the fixed ones from the settings (`./page-copy`); the prices are whole rupiah the server formats.
  * Above it all, the same-day promise, as on the shop's listing: the owner asked for it "on landing
@@ -139,8 +140,6 @@ export function ProductView({
             bagHref={bagHref}
             underPrice={about}
           />
-
-          <p className={styles.delivery}>{copy.delivery}</p>
 
           {original}
           {original === null && product.relatedWork && (
