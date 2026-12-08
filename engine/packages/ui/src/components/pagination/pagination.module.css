@@ -113,9 +113,9 @@
 }
 
 /* The boxed pager on a phone, where Previous, the numbers and Next do not fit on one row: one
-   centred block, the numbers on its first row and Previous and Next together on the second, flush
-   with the first and the last square, so Next never drops alone under the numbers (the UI/UX
-   revision of 2026-12-08). */
+   centred block, the numbers on its first row and Previous and Next together on the second, 8 px
+   out past the first and the last square, so Next never drops alone under the numbers (the UI/UX
+   revisions of 2026-12-08). */
 @media (max-width: 47.5rem) {
   .boxed {
     display: grid;
@@ -133,12 +133,12 @@
   .boxed > .link:first-child {
     grid-row: 2;
     justify-self: start;
-    margin-inline-start: calc(-1 * var(--space-3));
+    margin-inline-start: calc(-1 * (var(--space-3) + var(--space-2)));
   }
 
   .boxed > .link:last-child {
     grid-row: 2;
     justify-self: end;
-    margin-inline-end: calc(-1 * var(--space-3));
+    margin-inline-end: calc(-1 * (var(--space-3) + var(--space-2)));
   }
 }
