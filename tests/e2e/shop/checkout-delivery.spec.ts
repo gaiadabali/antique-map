@@ -43,7 +43,7 @@ async function candidateProducts(request: APIRequestContext): Promise<string[]> 
 
 /** Adds the first product (and option) whose add button is enabled; false when none is. */
 async function addOneInStock(page: Page, slugs: readonly string[]): Promise<boolean> {
-  const add = page.getByRole('button', { name: 'Add to bag' })
+  const add = page.getByRole('button', { name: 'Add to cart' })
   for (const slug of slugs) {
     await page.goto(`${SHOP_ORIGIN}/product/${slug}`)
     const radios = page.getByRole('radio')
@@ -52,7 +52,7 @@ async function addOneInStock(page: Page, slugs: readonly string[]): Promise<bool
       if (options > 0) await radios.nth(i).check({ force: true })
       if (await add.isEnabled()) {
         await add.click()
-        await expect(page.getByText('Added to your bag.')).toBeVisible()
+        await expect(page.getByText('Added to your cart.')).toBeVisible()
         return true
       }
     }
@@ -61,9 +61,12 @@ async function addOneInStock(page: Page, slugs: readonly string[]): Promise<bool
 }
 
 async function typePin(page: Page, pin: { lat: number; lng: number }): Promise<void> {
-  const inputs = page.locator('input[inputmode="decimal"]')
-  await inputs.nth(0).fill(String(pin.lat))
-  await inputs.nth(1).fill(String(pin.lng))
+  if (!(await page.locator('#map-link').isVisible())) {
+    await page.getByRole('radio', { name: 'Google Maps link' }).check()
+  }
+  await page.locator('#map-link').fill(`https://www.google.com/maps/@${pin.lat},${pin.lng},17z`)
+  await page.locator('#map-link').blur()
+  await expect(page.locator('input[type="hidden"][name="lat"]')).toHaveValue(String(pin.lat))
 }
 
 const preview = (page: Page) => page.getByTestId('delivery-preview')
@@ -81,13 +84,15 @@ test('the checkout shows the delivery fee and the total to pay before paying', a
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const added = await addOneInStock(page, await candidateProducts(request))
-  expect(added, 'a product in stock to put in the bag').toBe(true)
+  expect(added, 'a product in stock to put in the cart').toBe(true)
   await page.goto(`${SHOP_ORIGIN}/checkout`)
 
   const items = rupiah(
     await page.locator('dt', { hasText: 'Items total' }).locator('xpath=../dd').innerText(),
   )
-  await expect(preview(page)).toContainText('Pin your spot to see the delivery price')
+  await expect(preview(page)).toContainText(
+    'Enter your address or a Google Maps link to see the delivery price',
+  )
   expect(rupiah(await page.getByTestId('total-to-pay').innerText())).toBe(items)
 
   await typePin(page, DENPASAR)
@@ -114,4 +119,35 @@ test('the checkout shows the delivery fee and the total to pay before paying', a
   expect(far.total).toBe(items)
   expect(await page.locator('input[name="expectedTotalIdr"]').inputValue()).toBe(String(items))
   await page.screenshot({ path: shots('checkout-staff-quote-1280'), fullPage: true })
+})
+
+test('the buyer chooses an address or a Google Maps link; the checkout and tracking sit centred on a wide screen', async ({
+  page,
+  request,
+}) => {
+  // The owner's feedback of 2026-12-08: no latitude/longitude, no "Use my location".
+  await page.setViewportSize({ width: 1280, height: 900 })
+  const added = await addOneInStock(page, await candidateProducts(request))
+  expect(added, 'a product in stock to put in the cart').toBe(true)
+  await page.goto(`${SHOP_ORIGIN}/checkout`)
+  await expect(page.getByRole('radio', { name: 'Address' })).toBeChecked()
+  await expect(page.getByRole('textbox', { name: 'Address' })).toBeVisible()
+  await page.getByRole('radio', { name: 'Google Maps link' }).check()
+  await expect(page.getByRole('textbox', { name: /paste a google maps link/i })).toBeVisible()
+  // No map preview box: the link field sits right under the choice.
+  const choice = await page.getByRole('radio', { name: 'Google Maps link' }).boundingBox()
+  const link = await page.locator('#map-link').boundingBox()
+  expect(link!.y - (choice!.y + choice!.height), 'no empty map box between them').toBeLessThan(160)
+  await expect(page.getByRole('main')).not.toContainText(/latitude|longitude|use my location/i)
+
+  const centred = async (path: string, heading: RegExp) => {
+    await page.goto(`${SHOP_ORIGIN}${path}`)
+    await page.setViewportSize({ width: 2560, height: 900 })
+    const title = await page.getByRole('heading', { level: 1, name: heading }).boundingBox()
+    expect(title!.x, `${path}: the column starts well in from the left`).toBeGreaterThan(500)
+  }
+  await centred('/checkout', /your order/i)
+  await page.screenshot({ path: shots('checkout-centred-2560'), fullPage: true })
+  await centred('/track', /find my order/i)
+  await page.screenshot({ path: shots('track-centred-2560') })
 })

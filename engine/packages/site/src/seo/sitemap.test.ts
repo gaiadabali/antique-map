@@ -39,13 +39,13 @@ describe('buildSitemap', () => {
       [
         { paths: { en: '/', id: '/id/' } },
         { paths: { en: '/admin/x', id: '/id/admin/x' } },
-        { paths: { en: '/bag', id: '/id/bag' } },
+        { paths: { en: '/cart', id: '/id/cart' } },
       ],
       'https://oldeastindies.com',
     )
     expect(xml).toContain('<loc>https://oldeastindies.com/</loc>')
     expect(xml).not.toContain('/admin')
-    expect(xml).not.toContain('/bag')
+    expect(xml).not.toContain('/cart')
   })
 
   it('emits lastmod when given', () => {
@@ -64,7 +64,7 @@ describe('isIndexable', () => {
     expect(isIndexable('/api/anything')).toBe(false)
     expect(isIndexable('/track/123')).toBe(false)
     expect(isIndexable('/checkout')).toBe(false)
-    expect(isIndexable('/bag')).toBe(false)
+    expect(isIndexable('/cart')).toBe(false)
     expect(isIndexable('/order/123')).toBe(false)
   })
 

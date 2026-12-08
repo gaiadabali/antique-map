@@ -13,8 +13,8 @@ export const SHOP_SHELL_MESSAGES = defineMessages({
   'shell.shop.searchField': 'Search the shop',
   'shell.shop.searchSubmit': 'Search',
   'shell.shop.searchClose': 'Close search',
-  'shell.shop.bag': 'Bag',
-  'shell.shop.bagCount': 'Bag, {count} items',
+  'shell.shop.bag': 'Cart',
+  'shell.shop.bagCount': 'Cart, {count} items',
   'shell.shop.home': 'Home',
   'shell.shop.breadcrumb': 'Breadcrumb',
   // The footer's last line when the owner sets none (TASKS.md 27.5.c).

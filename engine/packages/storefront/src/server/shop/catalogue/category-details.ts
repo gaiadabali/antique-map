@@ -23,6 +23,8 @@ export type CategoryDetails = {
   readonly description: string | null
   readonly seoTitle: string | null
   readonly seoDescription: string | null
+  /** The owner's sharing picture (`seo.image`), for the page's metadata; `null` when left empty. */
+  readonly seoImage: CatalogueImage | null
   readonly image: CatalogueImage | null
 }
 
@@ -43,7 +45,7 @@ export async function categoryDetails(locale: SiteLocale): Promise<readonly Cate
       slug: true,
       label: true,
       description: true,
-      seo: { title: true, description: true },
+      seo: { title: true, description: true, image: true },
       image: true,
     },
     populate: { media: { ...PUBLIC_IMAGE_SELECT, provenance: true } },
@@ -63,6 +65,7 @@ export async function categoryDetails(locale: SiteLocale): Promise<readonly Cate
       description: str(doc.description),
       seoTitle: str(seo.title),
       seoDescription: str(seo.description),
+      seoImage: imageOf(seo.image),
       image: imageOf(doc.image),
     })
   }

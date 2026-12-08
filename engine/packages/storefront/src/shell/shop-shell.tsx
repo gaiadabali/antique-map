@@ -27,8 +27,10 @@ import { loadSiteSettings } from '@engine/site/site-settings'
 import { loadShopNavigation } from '../server/shop/pages/navigation/load'
 import { announcementLive } from '../server/shop/pages/navigation/resolve'
 import { previewReader } from '../server/shop/pages/preview'
-import { ContactStrip } from '../sites/shop/shell/contact-strip'
+import { ContactStrip, HeaderContactIcons } from '../sites/shop/shell/contact-strip'
+import { LocaleMenu } from '../sites/shop/shell/locale-menu'
 import { PreviewBar } from '../sites/shop/shell/preview-bar'
+import { TrackingTags } from '../sites/shop/shell/tracking-tags'
 import { ShopFooter } from '../sites/shop/shell/shop-footer'
 import { ShopHeaderSlot } from '../sites/shop/shell/shop-header-slot'
 import { shopOrigin, type ShellText } from './site'
@@ -56,25 +58,25 @@ export async function ShopShell({ shell, t, children }: Props) {
       </a>
       {reader !== null ? <PreviewBar locale={locale} /> : null}
       <Announcement text={announcement?.text ?? null} link={announcement?.link} t={t} />
-      {/* The contact at the top of every page, in the menu and in the footer (TASKS.md 28.2); the
-          bar also carries the footer's icons and stays at the top (the design pass). */}
-      <ContactStrip
-        contact={settings.contact}
-        locale={locale}
-        variant="bar"
-        social={settings.social}
-        newTab={(label) => t('shell.newTab', { label })}
-      />
       <ShopHeaderSlot
         locale={shell.locale}
         logo={<BrandLink shell={shell} t={t} src={nav.logo.light} />}
         locales={<LocaleSwitcher shell={shell} t={t} />}
+        localeMenu={<LocaleMenu shell={shell} t={t} />}
         menu={nav.menu}
+        // The owner's accounts and WhatsApp beside the bag (the owner, 2026-12-08: no contact bar).
+        icons={
+          <HeaderContactIcons
+            contact={settings.contact}
+            locale={locale}
+            social={settings.social}
+            newTab={(label) => t('shell.newTab', { label })}
+          />
+        }
         contact={
           <ContactStrip
             contact={settings.contact}
             locale={locale}
-            variant="menu"
             social={settings.social}
             newTab={(label) => t('shell.newTab', { label })}
           />
@@ -107,6 +109,8 @@ export async function ShopShell({ shell, t, children }: Props) {
         suggestions={suggestedStarts(chatText, 'shop')}
         contact={chatContact(settings.contact)}
       />
+      {/* The owner's tracking tags, when set (Site settings → Tracking). */}
+      <TrackingTags snippet={settings.tracking} />
     </ChatPageProvider>
   )
 }

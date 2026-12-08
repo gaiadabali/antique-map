@@ -32,6 +32,7 @@ import type { ArrayField, Field, Validate } from 'payload'
 import { adminComponent, categoryPicker, publishing, stock } from './admin'
 import { bestSeller, themes } from './merchandising'
 import { skuOfCopy, slugOfCopy } from './duplicate'
+import { productSeo } from './seo'
 import { wholeNumber } from './money'
 import { SKU_MAX_LENGTH, trimSku, validateProductSku, validateVariantSku } from './skus'
 
@@ -157,7 +158,12 @@ const name: Field = {
   localized: true,
   maxLength: 160,
   validate: requiredInDefaultLocale('Give the product its name in English.'),
-  admin: { width: '60%', description: IN_DEFAULT_LOCALE_NOTE },
+  // In the list, the name opens the product (`admin/products/row-link`).
+  admin: {
+    width: '60%',
+    description: IN_DEFAULT_LOCALE_NOTE,
+    components: { Cell: adminComponent('ProductNameCell') },
+  },
 }
 
 const description: Field = {
@@ -223,34 +229,6 @@ export const originalStockNumber: Field = {
   },
 }
 
-const seo: Field = {
-  name: 'seo',
-  type: 'group',
-  label: { en: 'Search engines', id: 'Mesin pencari' },
-  admin: {
-    description: {
-      en: 'Optional. Left empty, the product’s name and description are used.',
-      id: 'Opsional. Bila kosong, nama dan deskripsi produk yang dipakai.',
-    },
-  },
-  fields: [
-    {
-      name: 'title',
-      type: 'text',
-      label: { en: 'Title', id: 'Judul' },
-      localized: true,
-      maxLength: 70,
-    },
-    {
-      name: 'description',
-      type: 'textarea',
-      label: { en: 'Description', id: 'Deskripsi' },
-      localized: true,
-      maxLength: 160,
-    },
-  ],
-}
-
 const slug = slugField({ from: 'name' })
 /** The address, which a duplicate takes the next free one of (`./duplicate`). */
 const slugOfProduct: Field = {
@@ -283,7 +261,7 @@ export function productFields(options: ProductFieldOptions): Field[] {
     price,
     variants,
     stock,
-    ...foldSections([seo], new Set(['seo'])),
+    ...foldSections([productSeo], new Set(['seo'])),
     slugOfProduct,
     category,
     themes,

@@ -1027,10 +1027,14 @@ export interface Page {
    * Optional. Left empty, the page’s title and first words are used.
    */
   seo?: {
+    /**
+     * The words people search to find this, e.g. “Bali map print”. The preview below checks it appears in the title, the description and the address. Not shown on the site.
+     */
+    focusKeyword?: string | null
     title?: string | null
     description?: string | null
     /**
-     * Shown when the page is shared on WhatsApp, Facebook or X; best 1200 × 630. Left empty, the site’s own card is used.
+     * Shown when the page is shared on WhatsApp, Facebook or X; best 1200 × 630. Left empty, the page’s first picture or the site’s own card is used.
      */
     image?: (number | null) | Media
   }
@@ -1792,6 +1796,7 @@ export interface PagesSelect<T extends boolean = true> {
   seo?:
     | T
     | {
+        focusKeyword?: T
         title?: T
         description?: T
         image?: T

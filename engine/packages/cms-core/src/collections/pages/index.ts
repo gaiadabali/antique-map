@@ -50,9 +50,11 @@ export type PagesOptions = SharedCollectionOptions & {
   readonly slugDescription: Bilingual
   /** Cache expiry after a change and a delete (the CMS knows its cache tags). */
   readonly hooks?: Pick<NonNullable<CollectionConfig['hooks']>, 'afterChange' | 'afterDelete'>
+  /** The share preview's component path in this CMS's import map (`admin/share-preview`). */
+  readonly sharePreview?: string
 }
 
-const seo: Field = {
+const seo = (sharePreview: string | undefined): Field => ({
   name: 'seo',
   type: 'group',
   label: { en: 'SEO', id: 'SEO' },
@@ -63,6 +65,19 @@ const seo: Field = {
     },
   },
   fields: [
+    {
+      name: 'focusKeyword',
+      type: 'text',
+      label: { en: 'Focus keyword', id: 'Kata kunci utama' },
+      localized: true,
+      maxLength: 60,
+      admin: {
+        description: {
+          en: 'The words people search to find this, e.g. “Bali map print”. The preview below checks it appears in the title, the description and the address. Not shown on the site.',
+          id: 'Kata yang dicari orang untuk menemukan ini, mis. “cetakan peta Bali”. Pratinjau di bawah memeriksa kata ini ada di judul, deskripsi dan alamat. Tidak tampil di situs.',
+        },
+      },
+    },
     {
       name: 'title',
       type: 'text',
@@ -85,13 +100,37 @@ const seo: Field = {
       label: { en: 'Social sharing picture', id: 'Gambar media sosial' },
       admin: {
         description: {
-          en: 'Shown when the page is shared on WhatsApp, Facebook or X; best 1200 × 630. Left empty, the site’s own card is used.',
-          id: 'Tampil saat halaman dibagikan di WhatsApp, Facebook atau X; ideal 1200 × 630. Bila kosong, kartu situs yang dipakai.',
+          en: 'Shown when the page is shared on WhatsApp, Facebook or X; best 1200 × 630. Left empty, the page’s first picture or the site’s own card is used.',
+          id: 'Tampil saat halaman dibagikan di WhatsApp, Facebook atau X; ideal 1200 × 630. Bila kosong, gambar pertama halaman atau kartu situs yang dipakai.',
         },
       },
     },
+    ...(sharePreview ? [sharePreviewField(sharePreview)] : []),
   ],
-}
+})
+
+/** The card a link to the page makes, read live from the form (the owner's request, 2026-12-08). */
+const sharePreviewField = (path: string): Field => ({
+  name: 'sharePreview',
+  type: 'ui',
+  label: { en: 'Share preview', id: 'Pratinjau saat dibagikan' },
+  admin: {
+    disableListColumn: true,
+    components: {
+      Field: {
+        path,
+        clientProps: {
+          title: 'seo.title',
+          description: 'seo.description',
+          image: 'seo.image',
+          fallbackTitle: 'title',
+          keyword: 'seo.focusKeyword',
+          slug: 'slug',
+        },
+      },
+    },
+  },
+})
 
 /** Lower-case letters, digits and single hyphens, at most 96 characters. */
 export const validatePageSlug = (value: unknown) => {
@@ -146,7 +185,7 @@ export function pagesCollection(options: PagesOptions): CollectionConfig & { slu
           },
           {
             label: { en: 'Search engines', id: 'Mesin pencari' },
-            fields: [seo],
+            fields: [seo(options.sharePreview)],
           },
         ],
       },

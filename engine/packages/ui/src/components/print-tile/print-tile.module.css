@@ -4,8 +4,8 @@
    whole. The shadow falls from the print's own edges, never from an empty letterbox.
    Every value is a token — no raw colour, no font-family. */
 
-/* A site may set the knobs (sites/shop/tokens/layout.css: the shop frames each print in code on
-   a grey well); the fallbacks are the gallery's. */
+/* A site may set the knobs (sites/shop/tokens/layout.css: the shop shows each picture full bleed
+   on its tile, unframed); the fallbacks are the gallery's. */
 .tile {
   position: relative;
   display: block;
@@ -32,11 +32,11 @@
 }
 
 .small .stage {
-  inset: 9% 10% 11%;
+  inset: var(--print-stage-inset-small, 9% 10% 11%);
 }
 
 .large .stage {
-  inset: 6% 8% 8%;
+  inset: var(--print-stage-inset-large, 6% 8% 8%);
 }
 
 .print {
@@ -47,7 +47,7 @@
   border: var(--print-frame-width, 0) solid var(--print-frame-color, transparent);
   padding: var(--print-mount-pad, 0);
   background: var(--print-mount, var(--color-surface-raised));
-  box-shadow: var(--shadow-print);
+  box-shadow: var(--print-shadow, var(--shadow-print));
   transition:
     box-shadow var(--dur-in) var(--ease-out),
     translate var(--dur-in) var(--ease-out);
@@ -79,8 +79,8 @@
 
 :global(a):hover .print,
 :global(a):focus-visible .print {
-  translate: 0 calc(-1 * var(--space-1));
-  box-shadow: var(--shadow-print-lift);
+  translate: 0 calc(-1 * var(--print-lift, var(--space-1)));
+  box-shadow: var(--print-shadow-lift, var(--shadow-print-lift));
 }
 
 :global(a):hover .print:has(.note),

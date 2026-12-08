@@ -13,6 +13,8 @@
 import { createHref, appOrigin, SITES, type SiteLocale } from '@engine/config/sites'
 import type { CollectionConfig, LivePreviewConfig } from 'payload'
 
+type PreviewUrl = NonNullable<NonNullable<CollectionConfig['admin']>['preview']>
+
 import { recordsCarrySite } from '../../site'
 
 /** The widths the admin offers, as the site is checked (DESIGN-SYSTEM.md §3). */
@@ -50,7 +52,17 @@ export const SHOP_PAGE_PREVIEW: LivePreviewConfig = {
     previewUrlOf(data, locale?.code, undefined, !recordsCarrySite(req?.payload, 'pages')),
 }
 
+/**
+ * Payload's Preview button on a page's edit view: the same address as the frame, in a new tab, so
+ * the page can be checked full size (the owner's request, 2026-12-08).
+ */
+export const shopPagePreviewUrl: PreviewUrl = (doc, { locale, req }) =>
+  previewUrlOf(doc, locale, undefined, !recordsCarrySite(req?.payload, 'pages'))
+
 /** `collection` with the shop page preview on its edit view (admin wiring only: no field changes). */
 export function withShopPagePreview<C extends CollectionConfig>(collection: C): C {
-  return { ...collection, admin: { ...collection.admin, livePreview: SHOP_PAGE_PREVIEW } }
+  return {
+    ...collection,
+    admin: { ...collection.admin, livePreview: SHOP_PAGE_PREVIEW, preview: shopPagePreviewUrl },
+  }
 }

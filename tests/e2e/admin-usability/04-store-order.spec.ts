@@ -29,28 +29,32 @@ test.describe.serial('R4 store user moves an order to delivered', () => {
     const BUY_SLUG = dps004Slug()
     const html = await (await page.request.get(`${SHOP}/product/${BUY_SLUG}`)).text()
     expect(
-      html.includes('Add to bag') && !/addButton"[^>]*disabled/.test(html),
+      html.includes('Add to cart') && !/addButton"[^>]*disabled/.test(html),
       `${BUY_SLUG} sellable`,
     ).toBe(true)
     await page.goto(`${SHOP}/product/${BUY_SLUG}`)
-    await page.getByRole('button', { name: 'Add to bag' }).click()
-    await expect(page.getByText('Added to your bag.')).toBeVisible()
+    await page.getByRole('button', { name: 'Add to cart' }).click()
+    await expect(page.getByText('Added to your cart.')).toBeVisible()
     await page.goto(`${SHOP}/checkout`)
     await page.waitForLoadState('networkidle')
     const fields: [RegExp, string][] = [
       [/full name/i, MARK],
       [/whatsapp/i, '0812 0000 1040'],
       [/email/i, `rehearsal-10-4.${width}.${RUN}@example.test`],
-      [/address/i, 'REHEARSAL 10.4 - Jl. Teuku Umar, Denpasar (timed admin test, ignore)'],
+      [
+        /notes for the driver/i,
+        'REHEARSAL 10.4 - Jl. Teuku Umar, Denpasar (timed admin test, ignore)',
+      ],
     ]
     await expect(async () => {
       for (const [label, value] of fields) await page.getByLabel(label).fill(value)
       await page.waitForTimeout(750)
       for (const [label, value] of fields) await expect(page.getByLabel(label)).toHaveValue(value)
     }).toPass({ timeout: 20_000 })
-    const pin = page.locator('input[inputmode="decimal"]')
-    await pin.nth(0).fill(String(PIN.lat))
-    await pin.nth(1).fill(String(PIN.lng))
+    // The pin by a pasted Google Maps link (no Maps key needed; no typed coordinates since 2026-12-08).
+    await page.getByRole('radio', { name: 'Google Maps link' }).check()
+    await page.locator('#map-link').fill(`https://www.google.com/maps/@${PIN.lat},${PIN.lng},17z`)
+    await page.locator('#map-link').blur()
     await expect(page.locator('input[type="hidden"][name="lat"]')).toHaveValue(String(PIN.lat))
     await expect(page.locator('input[type="hidden"][name="lng"]')).toHaveValue(String(PIN.lng))
     await page.getByRole('button', { name: 'Continue to payment' }).click()

@@ -3,7 +3,8 @@
  * the site itself (TASKS.md 27.5.b): the redesign of 2026-10-20's sections, in order, with the
  * lexicon's words. Since the owner's feedback of 2026-11-19 (TASKS.md 28.2, F3): two offers —
  * become a retailer, customised wholesale products — each leading to the one enquiry, and no link
- * to the partners' sign-in, which stays at the foot of the page for existing accounts.
+ * to the partners' sign-in. Since 2026-12-08 the page ends at the enquiry: the sign-in box is gone
+ * (the owner's feedback); its block stays in the page builder.
  */
 import type { SiteLocale } from '@engine/config/sites'
 
@@ -82,13 +83,6 @@ export function defaultPartnershipBlocks(locale: SiteLocale): readonly ShopBlock
       body: t('partnership.enquireBody'),
       talkFirst: t('partnership.talkFirst'),
       whatsappMessage: t('partnership.whatsappMessage'),
-    },
-    {
-      type: 'partnerSignIn',
-      id: 'partnership-signin',
-      eyebrow: t('partnership.signInEyebrow'),
-      title: t('partnership.signInTitle'),
-      body: t('partnership.signInBody'),
     },
   ]
 }

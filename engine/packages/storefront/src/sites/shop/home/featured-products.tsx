@@ -8,21 +8,14 @@
  */
 import { Suspense } from 'react'
 
-import { createHref, SITES } from '@engine/config/sites'
-
-import { Price } from '@engine/ui/price'
-import { printAspectOf, printRatioOf } from '@engine/ui/print-tile'
-import { ResponsiveImage } from '@engine/ui/responsive-image'
-import { productText } from '../product/copy'
-import { imageAlt, syntheticLabelText } from '../product/synthetic'
 import {
   loadFeaturedProducts,
   type FeaturedProduct,
 } from '../../../server/shop/home/load-featured-products'
 import { CapsLink } from '../ui/caps-link'
+import { FeaturedCard } from './featured-card'
 import { Rail } from '../ui/rail'
 import { RailSkeleton } from '../ui/rail-skeleton'
-import { ShopCard } from '../ui/shop-card'
 import type { ProductRailVM } from '../../../server/shop/pages/blocks'
 import styles from './home.module.css'
 import type { HomeText } from './home-messages'
@@ -60,8 +53,6 @@ async function ProductsRail({ locale, t, block, allHref }: Props) {
       </section>
     )
   }
-  const words = productText(locale)
-  const href = createHref(SITES.shop)
   return (
     <Rail
       id={`rail-${block.id}`}
@@ -71,36 +62,14 @@ async function ProductsRail({ locale, t, block, allHref }: Props) {
       more={block.linkLabel ? <CapsLink href={allHref}>{block.linkLabel}</CapsLink> : undefined}
       flush
     >
-      {products.map((product) => {
-        const ratio = printRatioOf(product.image)
-        return (
-          <ShopCard
-            key={product.slug}
-            href={href('product', { slug: product.slug }, locale)}
-            ratio={ratio}
-            title={product.name}
-            badge={product.image ? syntheticLabelText(words, product.image) : null}
-            aside={
-              <>
-                {t('home.shop.pricePrefix')} <Price amount={product.price} />
-              </>
-            }
-            picture={
-              product.image ? (
-                <ResponsiveImage
-                  variant="fill"
-                  aspectRatio={printAspectOf(ratio)}
-                  src={product.image.url}
-                  srcSet={product.image.srcSet}
-                  alt={imageAlt(words, product.image)}
-                  sizes="(max-width: 56.25rem) 45vw, 24vw"
-                  unoptimized
-                />
-              ) : null
-            }
-          />
-        )
-      })}
+      {products.map((product) => (
+        <FeaturedCard
+          key={product.slug}
+          product={product}
+          locale={locale}
+          pricePrefix={t('home.shop.pricePrefix')}
+        />
+      ))}
     </Rail>
   )
 }

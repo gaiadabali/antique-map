@@ -58,9 +58,13 @@ export function BrandLink({
   )
 }
 
-export async function LocaleSwitcher({ shell, t }: { shell: ShellFrame; t: ShellT }) {
+/** Each locale's address of the page being read (its home when the page has none there). */
+export async function localeLinks(shell: ShellFrame): Promise<{
+  readonly current: LocaleCode
+  readonly links: readonly { readonly locale: LocaleCode; readonly href: string }[]
+}> {
   const current = shell.locales.find((each) => each.current)?.locale ?? shell.locale
-  const hrefs = await Promise.all(
+  const links = await Promise.all(
     shell.locales.map(async ({ locale, href: homeHref }) => ({
       locale,
       href:
@@ -69,6 +73,11 @@ export async function LocaleSwitcher({ shell, t }: { shell: ShellFrame; t: Shell
           : await keptPathHref(shell.site.key, locale as SiteLocale, homeHref),
     })),
   )
+  return { current, links }
+}
+
+export async function LocaleSwitcher({ shell, t }: { shell: ShellFrame; t: ShellT }) {
+  const { current, links: hrefs } = await localeLinks(shell)
   return (
     <nav className="site-locales" aria-label={t('shell.languages')}>
       <ul>

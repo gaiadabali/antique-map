@@ -56,6 +56,8 @@ export type StoryVM = Of<
     body: string | null
     facts: readonly string[]
     link: BlockLink | null
+    /** The editor's two pictures beside the words; `null`: a newest product's print stands in. */
+    images: readonly [CatalogueImage | null, CatalogueImage | null]
   }
 >
 export type OriginalsVM = Of<

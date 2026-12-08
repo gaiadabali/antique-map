@@ -31,7 +31,7 @@ export const PAYMENT_KEYS = defineMessages({
   'order.tryAgain': 'Try again',
   'order.expiredTitle': 'The time to pay ran out at {time}.',
   'order.expiredBody': 'Nothing was charged, and the items went back on the shelf.',
-  'order.putBackInBag': 'Put these back in my bag',
+  'order.putBackInBag': 'Put these back in my cart',
   'order.lateChargeTitle':
     "We received a payment after the order expired — we'll contact you on WhatsApp today.",
   'order.total': 'Total',

@@ -5,11 +5,12 @@
   width: var(--page-wrap);
   margin-inline-start: 50%;
   translate: -50% 0;
-  padding-inline: var(--shop-gutter);
+  /* The head and the content share one 44 rem column, centred (the owner, 2026-12-08). */
+  padding-inline: max(var(--shop-gutter), calc((var(--page-wrap) - 44rem) / 2));
   padding-block-end: var(--section-space);
 }
 
-/* The order's own content keeps a reading measure, left-aligned inside the full-width wrap. */
+/* The order's own content keeps a reading measure, in the page's centred column. */
 .content {
   display: flex;
   flex-direction: column;
@@ -21,6 +22,12 @@
 .content p[role='status'] {
   margin: 0;
   font: var(--text-body);
+}
+
+/* The find page holds only its form: the column narrows to the form, so the form itself sits
+   centred (the owner, 2026-12-08). */
+.findPage {
+  padding-inline: max(var(--shop-gutter), calc((var(--page-wrap) - 29.0625rem) / 2));
 }
 
 .find {

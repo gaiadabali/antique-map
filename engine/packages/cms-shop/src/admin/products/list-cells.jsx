@@ -3,7 +3,8 @@
  * photos, price, total stock, status"). Server components for a field's `admin.components.Cell`:
  * Payload hands a cell the row but not the request, so the person is read once per request from
  * the session (`viewerOf`) and every read is theirs (`overrideAccess: false`, `./data`). The
- * page's stock totals are one query (`totalsBatch`), not one per row. `.jsx`: see
+ * page's stock totals are one query (`totalsBatch`), not one per row. The photo opens the product
+ * (`./row-link`): it is the list's first column, the one Payload expects to link. `.jsx`: see
  * `../leads/shared.jsx`'s header.
  */
 import { headers } from 'next/headers'
@@ -11,6 +12,7 @@ import { cache } from 'react'
 
 import { L } from './copy'
 import { coverOf, stockTotals, totalsBatch } from './data'
+import { RowLink } from './row-link'
 
 /** The signed-in person, once per request. */
 const viewerOf = cache(async (payload) => {
@@ -29,13 +31,26 @@ function languageOf(i18n) {
   return i18n?.language === 'id' ? 'id' : 'en'
 }
 
-export async function ProductPhotoCell({ cellData, payload, i18n }) {
+export async function ProductPhotoCell({ cellData, collectionSlug, rowData, payload, i18n }) {
   const user = payload ? await viewerOf(payload) : null
   const url = payload ? await coverOf(payload, user, cellData) : null
-  if (!url) {
-    return <span className="pe-thumb pe-thumb--none">{L('noPhoto', languageOf(i18n))}</span>
-  }
-  return <img className="pe-thumb" src={url} alt="" loading="lazy" />
+  const photo = url ? (
+    <img className="pe-thumb" src={url} alt="" loading="lazy" />
+  ) : (
+    <span className="pe-thumb pe-thumb--none">{L('noPhoto', languageOf(i18n))}</span>
+  )
+  return (
+    <RowLink
+      collectionSlug={collectionSlug ?? 'products'}
+      rowData={rowData}
+      label={
+        [rowData?.name, rowData?.sku].find((v) => typeof v === 'string' && v !== '') ??
+        `#${rowData?.id ?? ''}`
+      }
+    >
+      {photo}
+    </RowLink>
+  )
 }
 
 export async function ProductStockCell({ rowData, payload, i18n }) {

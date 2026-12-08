@@ -35,7 +35,7 @@ import { Textarea } from '@engine/ui/textarea'
 import { submitOrderAction, type SubmitState } from '../../../server/shop/checkout/actions'
 import styles from './checkout.module.css'
 import { DeliveryPreview, type DeliveryPreviewLabels } from './delivery-preview'
-import { PinGroup } from './pin-group'
+import { LocateDelivery } from './locate-delivery'
 import type { Pin } from './pin-picker'
 
 export type CheckoutFormLabels = {
@@ -50,15 +50,16 @@ export type CheckoutFormLabels = {
   readonly notes: string
   readonly giftNote: string
   readonly mapPinRequired: string
-  readonly pinUseLocation: string
   readonly pinPasteLink: string
-  readonly pinLatLng: string
-  readonly pinLatitude: string
-  readonly pinLongitude: string
   readonly pinSearch: string
-  readonly pinMapUnavailable: string
   readonly pinLinkUnread: string
-  readonly pinLocationDenied: string
+  readonly locateBy: string
+  readonly locateAddress: string
+  readonly locateLink: string
+  readonly addressFinding: string
+  readonly addressFound: string
+  readonly addressNotFound: string
+  readonly addressNoSearch: string
   readonly continueToPayment: string
   readonly placing: string
   readonly invalidDetails: string
@@ -180,16 +181,6 @@ export function CheckoutForm({
 
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>{labels.deliveryTitle}</h2>
-        <Input
-          key={`address-${submissionId}`}
-          id="checkout-address"
-          name="address"
-          label={labels.address}
-          error={bad('delivery.address')}
-          autoComplete="street-address"
-          defaultValue={values?.address}
-          required
-        />
         <input type="hidden" name="locale" defaultValue={locale} />
         <input
           key={`lat-${submissionId}`}
@@ -212,25 +203,33 @@ export function CheckoutForm({
           name="expectedTotalIdr"
           defaultValue={shownTotal.current}
         />
-        <PinGroup
-          title={labels.mapPinRequired}
-          invalidMessage={labels.invalidPin}
-          invalid={pinInvalid}
-          browserKey={browserKey}
+        <LocateDelivery
           labels={{
-            useLocation: labels.pinUseLocation,
-            pasteLink: labels.pinPasteLink,
-            latLng: labels.pinLatLng,
-            latitude: labels.pinLatitude,
-            longitude: labels.pinLongitude,
-            search: labels.pinSearch,
-            mapUnavailable: labels.pinMapUnavailable,
-            linkUnread: labels.pinLinkUnread,
-            locationDenied: labels.pinLocationDenied,
+            locateBy: labels.locateBy,
+            locateAddress: labels.locateAddress,
+            locateLink: labels.locateLink,
+            address: labels.address,
+            addressFinding: labels.addressFinding,
+            addressFound: labels.addressFound,
+            addressNotFound: labels.addressNotFound,
+            addressNoSearch: labels.addressNoSearch,
+            mapPinRequired: labels.mapPinRequired,
+            invalidPin: labels.invalidPin,
+            invalidDetails: labels.invalidDetails,
+            pin: {
+              pasteLink: labels.pinPasteLink,
+              search: labels.pinSearch,
+              linkUnread: labels.pinLinkUnread,
+            },
           }}
+          browserKey={browserKey}
           pin={pin}
-          address={address}
+          place={address}
           onPin={onPin}
+          addressInvalid={bad('delivery.address') !== undefined}
+          pinInvalid={pinInvalid}
+          addressValue={values?.address}
+          submissionId={submissionId}
         />
         <Textarea
           key={`notes-${submissionId}`}

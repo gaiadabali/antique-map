@@ -1,7 +1,7 @@
 /**
  * The shop home's last sections (the redesign of 2026-10-20, the handoff's Poster Club story and
  * editorial skeletons): a story — its words at the left, two of the shop's framed prints beside
- * them (no photographs of shops or hotels exist yet) — and the bridge to the originals: two of the
+ * them (the editor's own photographs when set, else the newest products' prints) — and the bridge to the originals: two of the
  * gallery's own antiques, one on the left half, one framed in the sister gallery's warm panel. The
  * words are the page's `story` and `originals` blocks.
  */
@@ -39,12 +39,14 @@ export function Story({ locale, block }: Locale & { readonly block: StoryVM }) {
         <FeaturedPrint
           locale={locale}
           index={1}
+          chosen={block.images[0]}
           sizes="(max-width: 56.25rem) 80vw, 33vw"
           className={styles.photo}
         />
         <FeaturedPrint
           locale={locale}
           index={2}
+          chosen={block.images[1]}
           sizes="(max-width: 56.25rem) 80vw, 33vw"
           className={styles.photo}
         />

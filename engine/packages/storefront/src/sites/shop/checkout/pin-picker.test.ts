@@ -1,29 +1,11 @@
 /**
- * `parseCoordinate` (6-followup): a typed lat/lng field counts only when its trimmed text is
- * non-empty and parses to a finite number — `Number('')` is `0`, which used to read as a pin
- * near (0, 0) while a field was still empty.
- *
  * `pickPin` (6-followup-4 #1): the repo has no jsdom, so `PinPicker` itself cannot be rendered and
  * dragged in a test; `pickPin` is the pure decision `pick()` delegates to, so these two scenarios
  * are exercised directly instead.
  */
 import { describe, expect, it, vi } from 'vitest'
 
-import { parseCoordinate, pickPin, type Pin } from './pin-picker'
-
-describe('parseCoordinate', () => {
-  it.each([
-    ['', null],
-    ['  ', null],
-    ['-', null],
-    ['abc', null],
-    ['-8.6705', -8.6705],
-    ['115.2126', 115.2126],
-    ['1e400', null],
-  ])('parseCoordinate(%j) -> %j', (input, expected) => {
-    expect(parseCoordinate(input)).toBe(expected)
-  })
-})
+import { pickPin, type Pin } from './pin-picker'
 
 describe('pickPin', () => {
   it('a pin typed then submitted at once carries lat and lng', () => {

@@ -38,6 +38,7 @@ describe('each site has its own tree', () => {
     expect(layout).toContain(`site="${site}"`)
   })
 
+  // The admin's root layout is the third: Payload checks the session there, per request.
   it('carries no route segment config but the root layouts’ instant = false', () => {
     const SEGMENT_CONFIG =
       /^export const (?:dynamic|revalidate|fetchCache|runtime|preferredRegion|maxDuration|dynamicParams|instant)\b/m
@@ -45,7 +46,12 @@ describe('each site has its own tree', () => {
       .filter((path) => SEGMENT_CONFIG.test(readFileSync(path, 'utf8')))
       .map((path) => relative(SRC, path).split('\\').join('/'))
       .sort()
-    expect(configured).toEqual(SITE_KEYS.map((site) => `app/(${site})/${site}/[locale]/layout.tsx`))
+    expect(configured).toEqual(
+      [
+        'app/(payload)/layout.tsx',
+        ...SITE_KEYS.map((site) => `app/(${site})/${site}/[locale]/layout.tsx`),
+      ].sort(),
+    )
   })
 
   it('declares the manifest’s proxy matcher, copied literally', () => {

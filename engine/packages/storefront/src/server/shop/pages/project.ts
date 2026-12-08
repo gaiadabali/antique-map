@@ -129,6 +129,7 @@ function blockOf(row: Row, id: string, href: SurfaceHref): ShopBlockVM | null {
             body: text(row.body),
             facts: linesOf(row.facts),
             link: linkOf(row.linkLabel, row.link, href),
+            images: [imageOf(row.firstImage), imageOf(row.secondImage)],
           }
     case 'originals':
       return title === null

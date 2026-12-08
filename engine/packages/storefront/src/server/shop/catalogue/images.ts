@@ -4,6 +4,7 @@
  */
 import {
   MEDIA_PROVENANCES,
+  originalImagePath,
   SYNTHETIC_LABEL,
   type MediaProvenance,
   type SyntheticLabel,
@@ -24,9 +25,11 @@ const syntheticLabelOf = (provenance: unknown): SyntheticLabel | null => {
 }
 
 /**
- * An image as the shop shows it: the public derivative, once the media pipeline has published it
- * (`../../media/public-image`), never the record's own file — that route is staff-only and
- * answers 403 to the public, so a not-yet-processed image is no image here, not that fallback.
+ * An image as the shop shows it: the very file its CMS holds, under its own name
+ * (`/api/x/image/<filename>`, the owner's choice, 2026-12-08), served whole. A record that file
+ * route does not serve (a gallery work's image) shows its public derivative ladder instead, once the
+ * media pipeline has published it — never Payload's own file route, which is staff-only and
+ * answers 403 to the public.
  */
 export function imageOf(media: unknown): CatalogueImage | null {
   if (typeof media !== 'object' || media === null) return null
@@ -36,9 +39,10 @@ export function imageOf(media: unknown): CatalogueImage | null {
   // (the print in a mat or a frame) is no image here, so a product shows its next real picture.
   // A composite — the artwork itself with the shop's logo tile on it — stays, unlabelled.
   if (isMockup(record.provenance)) return null
-  const url = derivativeUrlOf(record)
+  const original = originalImagePath(record)
+  const url = original ?? derivativeUrlOf(record)
   if (url === null) return null
-  const srcSet = derivativeSrcSetOf(record)
+  const srcSet = original === null ? derivativeSrcSetOf(record) : null
   return {
     url,
     alt: record.alt,

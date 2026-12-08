@@ -3,10 +3,10 @@
  * products rails, how a print is made, the trade story and the bridge to the originals. Each
  * holds its words; the pictures and products come from the catalogue (the hero's lead print, the
  * rails), so a block never goes stale when a product changes — unless the owner picks them: the
- * hero's picture, a rail's products (`./rail-source`; TASKS.md 27.1.c).
+ * hero's picture, a rail's products (`./rail-source`; TASKS.md 27.1.c), the story's two pictures.
  */
 import { IMAGES_ONLY } from '@engine/cms-core/collections/media/kinds'
-import type { Block } from 'payload'
+import type { Block, Field } from 'payload'
 
 import { anchor, line, lines, link, paragraph } from './fields'
 import { railSource } from './rail-source'
@@ -119,7 +119,33 @@ export const StoryBlock: Block = {
     lines('facts', { en: 'Facts', id: 'Fakta' }, 6),
     line('linkLabel', { en: 'Link', id: 'Tautan' }, { max: 60 }),
     link('link', { en: 'Link goes to', id: 'Tautan menuju' }),
+    // The two pictures beside the words (the owner's request, 2026-12-08): photographs of the
+    // shops, hotels and offices the prints hang in. Empty: the newest products' prints stand in.
+    {
+      type: 'row',
+      fields: [
+        storyPicture('firstImage', { en: 'First picture', id: 'Gambar pertama' }),
+        storyPicture('secondImage', { en: 'Second picture', id: 'Gambar kedua' }),
+      ],
+    },
   ],
+}
+
+function storyPicture(name: string, label: { en: string; id: string }): Field {
+  return {
+    name,
+    type: 'upload',
+    relationTo: 'media',
+    filterOptions: IMAGES_ONLY,
+    label,
+    admin: {
+      width: '50%',
+      description: {
+        en: 'Optional. Empty: one of the newest products’ prints.',
+        id: 'Opsional. Kosong: cetakan salah satu produk terbaru.',
+      },
+    },
+  }
 }
 
 export const OriginalsBlock: Block = {

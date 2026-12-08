@@ -56,6 +56,7 @@ export function defaultHomeBlocks(
       body: t('home.shop.tradeBodyMore'),
       facts: [t('home.shop.tradeFact1'), t('home.shop.tradeFact3')],
       link: { label: t('home.shop.tradeCta'), href: href('partnership'), external: false },
+      images: [null, null],
     },
     {
       type: 'originals',

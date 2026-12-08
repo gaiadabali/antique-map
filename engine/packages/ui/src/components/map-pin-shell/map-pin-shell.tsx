@@ -35,17 +35,18 @@ export function MapPinShell({
         <div className={styles.map}>{map}</div>
       ) : unavailableLabel ? (
         <p className={styles.unavailable}>{unavailableLabel}</p>
-      ) : (
-        <div className={styles.map} />
-      )}
+      ) : null}
 
       {address && <div className={styles.address}>{address}</div>}
 
-      <div className={styles.actions}>
-        <button type="button" className={styles.button} onClick={onUseLocation}>
-          {useLocationLabel}
-        </button>
-      </div>
+      {/* The locate button only where the caller offers it (the shop's checkout no longer does). */}
+      {onUseLocation ? (
+        <div className={styles.actions}>
+          <button type="button" className={styles.button} onClick={onUseLocation}>
+            {useLocationLabel}
+          </button>
+        </div>
+      ) : null}
 
       {/* A div, not a form: the shell sits inside the checkout's own form, and a form in a form is
           invalid HTML (the server's parser drops the inner one, so hydration disagrees). Enter in

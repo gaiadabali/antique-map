@@ -53,8 +53,10 @@ export async function generateMetadata({ params }: SlugListingProps): Promise<Me
     description: trimDescription(
       own?.seoDescription ?? own?.description ?? text('browse.description'),
     ),
-    // The category's cover, else the picture its card on the collections index shows.
-    image: shareImageOf(own?.image ?? cards.find((each) => each.slug === slug)?.image),
+    // The owner's sharing picture, else the category's cover, else its card's on the index.
+    image: shareImageOf(
+      own?.seoImage ?? own?.image ?? cards.find((each) => each.slug === slug)?.image,
+    ),
     origin: site.origin,
   })
 }

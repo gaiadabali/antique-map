@@ -4,8 +4,9 @@
  * The checkout's map pin (TASKS.md 6.3.a; EXPERIENCE-SHOP.md §6): inside `MapPinShell`, a Google
  * Maps canvas with Places autocomplete and a draggable pin when the browser key is served (read on
  * the server, passed as a prop — never hard-coded, never logged); without it — the local and CI
- * case — the fallback fully works: paste a Maps link or type lat/lng, both parsed and previewed
- * here and **validated again on the server** (the form's server action, and `/api/x/geocode`).
+ * case — the fallback fully works: paste a Maps link, parsed and previewed here and **validated
+ * again on the server** (the form's server action, and `/api/x/geocode`). No typed coordinates
+ * and no "use my location" (the owner, 2026-12-08): a Maps link, or the form's address search.
  * Default centre: Denpasar.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -18,18 +19,10 @@ import { readMapsLink } from './pin-link'
 export type Pin = { readonly lat: number; readonly lng: number }
 
 export type PinPickerLabels = {
-  readonly useLocation: string
   readonly pasteLink: string
-  readonly latLng: string
-  readonly latitude: string
-  readonly longitude: string
   readonly search: string
-  /** Said where the map would be while there is no browser key (the fallback still works). */
-  readonly mapUnavailable?: string
   /** Said when a pasted link gives no pin in Indonesia. */
   readonly linkUnread?: string
-  /** Said when the browser refuses or cannot find the buyer's location. */
-  readonly locationDenied?: string
 }
 
 export type PinPickerProps = {
@@ -40,22 +33,6 @@ export type PinPickerProps = {
   readonly address: string | null
   /** `null` clears the pin — the form's own "no pin" state, not a new one. */
   readonly onPin: (pin: Pin | null, address: string | null) => void
-  /** The server refused `delivery.pin` (6-followup-4 #2): marks the fallback inputs invalid. */
-  readonly invalid?: boolean
-  /** The id of the message `invalid` refers to, for `aria-describedby`. */
-  readonly errorId?: string
-}
-
-/**
- * A typed coordinate counts only when its trimmed text is non-empty and parses to a finite
- * number — `Number('')` is `0`, which would otherwise read as a pin near (0, 0) while a field is
- * still empty.
- */
-export function parseCoordinate(text: string): number | null {
-  const trimmed = text.trim()
-  if (trimmed === '') return null
-  const value = Number(trimmed)
-  return Number.isFinite(value) ? value : null
 }
 
 /** Denpasar, the picker's default centre (EXPERIENCE-SHOP.md §6). */
@@ -107,30 +84,18 @@ export function PinPicker({
   pin,
   address,
   onPin,
-  invalid,
-  errorId,
 }: PinPickerProps): React.ReactElement {
   const mapDiv = useRef<HTMLDivElement | null>(null)
   const searchInput = useRef<HTMLInputElement | null>(null)
   const marker = useRef<GMarker | null>(null)
-  // Uncontrolled (no `value` prop): written to directly, so hydration never snaps a visitor-typed
-  // or externally set (map drag, paste-link, geolocation) value back to blank (6.6.c).
-  const latInput = useRef<HTMLInputElement | null>(null)
-  const lngInput = useRef<HTMLInputElement | null>(null)
   const latestPin = useRef<Pin | null>(null)
   const [message, setMessage] = useState<string | undefined>(undefined)
 
-  const setTypedFields = useCallback((lat: string, lng: string) => {
-    if (latInput.current) latInput.current.value = lat
-    if (lngInput.current) lngInput.current.value = lng
-  }, [])
-
   const pick = useCallback(
     (next: Pin, withAddress: boolean) => {
-      setTypedFields(String(next.lat), String(next.lng))
       pickPin(next, withAddress, { latestRef: latestPin, onPin, resolveAddress: addressFor })
     },
-    [onPin, setTypedFields],
+    [onPin],
   )
 
   // With a key: the map, the draggable pin and Places autocomplete. Without one, no map at all —
@@ -176,27 +141,12 @@ export function PinPicker({
     // The map is built once per key; later pin changes move the marker, not the map.
   }, [browserKey])
 
-  // A pin set from outside (the fallback inputs) moves the map's marker too.
+  // A pin set from outside (a pasted link) moves the map's marker too.
   useEffect(() => {
     const maps = (window as unknown as GWindow).google?.maps
     if (browserKey === null || maps === undefined || marker.current === null || pin === null) return
     marker.current.setPosition(new maps.LatLng(pin.lat, pin.lng))
   }, [browserKey, pin])
-
-  const useMyLocation = useCallback(() => {
-    if (!navigator.geolocation) {
-      setMessage(labels.locationDenied)
-      return
-    }
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        setMessage(undefined)
-        pick({ lat: position.coords.latitude, lng: position.coords.longitude }, true)
-      },
-      // Refused, or no fix: said, so the buyer knows to paste a link or type the numbers.
-      () => setMessage(labels.locationDenied),
-    )
-  }, [pick, labels.locationDenied])
 
   // The link last read, so a paste and the field's blur that follows ask once.
   const lastLink = useRef<string | null>(null)
@@ -215,31 +165,11 @@ export function PinPicker({
           return
         }
         setMessage(undefined)
-        setTypedFields(String(read.pin.lat), String(read.pin.lng))
         latestPin.current = read.pin
         onPin(read.pin, read.address)
       })
     },
-    [onPin, setTypedFields, labels.linkUnread],
-  )
-
-  const typeLatLng = useCallback(
-    (lat: string, lng: string) => {
-      const parsedLat = parseCoordinate(lat)
-      const parsedLng = parseCoordinate(lng)
-      if (parsedLat !== null && parsedLng !== null) {
-        // Not `pick()`: that writes the parsed numbers back into these two fields, and a buyer
-        // typing "115.2126" key by key would have "115." rewritten to "115" under the cursor.
-        pickPin({ lat: parsedLat, lng: parsedLng }, true, {
-          latestRef: latestPin,
-          onPin,
-          resolveAddress: addressFor,
-        })
-      } else {
-        onPin(null, null)
-      }
-    },
-    [onPin],
+    [onPin, labels.linkUnread],
   )
 
   return (
@@ -260,38 +190,10 @@ export function PinPicker({
           )
         }
         address={address ?? undefined}
-        useLocationLabel={labels.useLocation}
         pasteLinkLabel={labels.pasteLink}
-        unavailableLabel={labels.mapUnavailable}
         message={message}
-        onUseLocation={useMyLocation}
         onPasteLink={pasteLink}
       />
-      <div className={styles.latLng}>
-        <span id="checkout-latlng-label">{labels.latLng}</span>
-        <input
-          ref={latInput}
-          type="text"
-          inputMode="decimal"
-          aria-label={labels.latitude}
-          aria-invalid={invalid ? 'true' : undefined}
-          aria-describedby={errorId}
-          placeholder={labels.latitude}
-          defaultValue=""
-          onChange={(event) => typeLatLng(event.target.value, lngInput.current?.value ?? '')}
-        />
-        <input
-          ref={lngInput}
-          type="text"
-          inputMode="decimal"
-          aria-label={labels.longitude}
-          aria-invalid={invalid ? 'true' : undefined}
-          aria-describedby={errorId}
-          placeholder={labels.longitude}
-          defaultValue=""
-          onChange={(event) => typeLatLng(latInput.current?.value ?? '', event.target.value)}
-        />
-      </div>
     </div>
   )
 }

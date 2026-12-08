@@ -275,3 +275,21 @@
 .pe-table .pe-input--num {
   min-inline-size: 9.5rem;
 }
+
+/* the list's photo and name open the product (`./row-link.jsx`) */
+.pe-row-link {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pe-row-link:hover span,
+.pe-row-link:focus-visible span {
+  text-decoration: underline;
+}

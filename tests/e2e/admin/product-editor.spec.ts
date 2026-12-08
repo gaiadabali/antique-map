@@ -210,6 +210,26 @@ test('the list shows the thumbnail and total stock, filters and moves in bulk', 
   expect(sql(`SELECT category_id FROM products WHERE id = ${productId}`)).toBe(target)
 })
 
+test('the list’s photo and name open the product', async ({ page }) => {
+  // The owner's feedback of 2026-12-08: a product clicked in the list did nothing.
+  await signIn(page, ACCOUNTS.owner.email)
+  for (const cell of ['td.cell-name a', 'td.cell-images a']) {
+    await page.goto(`/admin/collections/products?search=${SKU}`)
+    const row = page.locator('tr', { hasText: SKU }).first()
+    await row.locator(cell).click()
+    await page.waitForURL((url) => url.pathname.endsWith(`/collections/products/${productId}`))
+    await expect(page.locator('#field-name')).toBeVisible()
+  }
+  // The owner's feedback of 2026-12-08: no Site field (one choice is no choice), and "Add an
+  // option" adds one.
+  await expect(page.locator('#field-site')).toBeHidden()
+  await expect(page.locator('label', { hasText: /^Site/ })).toHaveCount(0)
+  const options = page.locator('.pe-option')
+  const before = await options.count()
+  await page.getByRole('button', { name: 'Add an option' }).click()
+  await expect(options).toHaveCount(before + 1)
+})
+
 test('Duplicate makes a draft copy with its own SKUs', async ({ page }) => {
   await signIn(page, ACCOUNTS.owner.email)
   await page.goto(`/admin/collections/products/${productId}`)

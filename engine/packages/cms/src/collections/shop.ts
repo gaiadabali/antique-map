@@ -13,7 +13,10 @@ import {
 } from '@engine/cms-shop/collections'
 import type { Field } from 'payload'
 
-/** A shop record's `site`: always `shop`, read-only in the sidebar. */
+/**
+ * A shop record's `site`: always `shop`, set by its default and hidden in the admin — one choice is
+ * no choice (the owner's feedback of 2026-12-08: "remove site").
+ */
 const shopSite = (extra: Partial<Field> = {}): Field =>
   ({
     name: 'site',
@@ -23,7 +26,7 @@ const shopSite = (extra: Partial<Field> = {}): Field =>
     required: true,
     defaultValue: 'shop',
     ...extra,
-    admin: { position: 'sidebar', readOnly: true },
+    admin: { position: 'sidebar', readOnly: true, hidden: true },
   }) as Field
 
 const relatedWork: Field = {

@@ -89,7 +89,7 @@ test.describe.serial('the shop fulfilment gate (7.4.a)', () => {
     await page.setViewportSize(WIDTHS[0])
     await addFromProductPage(page, products[0]!.slug)
     await addFromProductPage(page, products[1]!.slug)
-    await page.goto(`${SHOP_ORIGIN}/bag`)
+    await page.goto(`${SHOP_ORIGIN}/cart`)
     await expect(page.locator('main').getByRole('listitem')).toHaveCount(2)
     await shoot(page, 'buyer-bag-390')
 

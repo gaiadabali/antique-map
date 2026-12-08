@@ -97,12 +97,12 @@ describe('the shop’s emails', () => {
 })
 
 describe('the product page’s words', () => {
-  it('are given in both languages, the delivery line naming the free-delivery amount', () => {
+  it('are given in both languages, with no delivery line by default', () => {
     for (const [name, words] of Object.entries(PRODUCT_PAGE_COPY)) {
       for (const locale of LOCALES) expect(words[locale].trim(), `${name}.${locale}`).not.toBe('')
     }
-    expect(PRODUCT_PAGE_COPY.deliveryLine.en).toContain('{freeOver}')
-    expect(PRODUCT_PAGE_COPY.deliveryLine.id).toContain('{freeOver}')
+    // The owner's feedback of 2026-12-08: the page shows no delivery line until the owner writes one.
+    expect(PRODUCT_PAGE_COPY).not.toHaveProperty('deliveryLine')
   })
 })
 

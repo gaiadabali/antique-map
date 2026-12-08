@@ -1,7 +1,7 @@
 /**
  * The variant picker's stock states (6.1.b): an unavailable product shows "Out of stock" and
  * offers no add button, a sold-out option stays visible marked "Sold out" — never a silent grey
- * — and an available one offers "Add to bag".
+ * — and an available one offers "Add to cart".
  */
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
@@ -37,7 +37,7 @@ const render = (variants: readonly PickerVariant[], productAvailable: boolean) =
       variants={variants}
       productPriceText="Rp 150.000"
       available={productAvailable}
-      bagHref="/en/bag"
+      bagHref="/en/cart"
     />,
   )
 
@@ -45,7 +45,7 @@ describe('the variant picker', () => {
   it('the product page shows Out of stock and no add button for an unavailable product', () => {
     const markup = render([available], false)
     expect(markup).toContain('Out of stock')
-    expect(markup).not.toContain('Add to bag')
+    expect(markup).not.toContain('Add to cart')
     expect(markup).toContain('disabled')
   })
 
@@ -57,9 +57,9 @@ describe('the variant picker', () => {
     expect(markup.match(/type="radio"/g)?.length).toBe(2)
   })
 
-  it('an available product offers Add to bag and its chosen price', () => {
+  it('an available product offers Add to cart and its chosen price', () => {
     const markup = render([available], true)
-    expect(markup).toContain('Add to bag')
+    expect(markup).toContain('Add to cart')
     expect(markup).toContain('Rp 150.000')
     expect(markup).toContain('In stock')
   })

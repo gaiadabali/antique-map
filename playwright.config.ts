@@ -174,6 +174,8 @@ const admin: Project[] = [
   adminProject('admin-owner-flow', '**/owner-flow.spec.ts', ['admin']),
   adminProject('admin-store-panel', '**/store-panel.spec.ts', ['admin-owner-flow']),
   adminProject('admin-product-editor', '**/product-editor.spec.ts', ['admin']),
+  // Search engines and sharing (the owner's requests of 2026-12-08); after roles.spec's logins.
+  adminProject('admin-share-preview', '**/share-preview.spec.ts', ['admin']),
   // The orders door (TASKS.md 27.3): after store-panel, whose fresh orders it does not share.
   adminProject('admin-orders-door', '**/orders-door.spec.ts', ['admin-store-panel']),
   // Stores and stock (TASKS.md 27.4): counts and an import it puts back; after roles.spec's logins.

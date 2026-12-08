@@ -1,5 +1,5 @@
 /* The shop home's hero (the handoff's oei.css §hero): two full-bleed halves under the clear header —
-   the words on the warm left, the framed lead print on the grey right — one full screen tall at
+   the words on the warm left, the lead print full bleed on the grey right — one full screen tall at
    every width (the design pass: 100vh), under the contact bar. Every value is a token. */
 
 /* The small-viewport unit keeps the hero inside a phone's visible area while its browser bars
@@ -70,9 +70,10 @@ p.lede {
   background: var(--shop-well);
 }
 
-/* The tile is the whole right half: the frame centred below the header. */
+/* The tile is the whole right half: the picture full bleed in it, under the clear header (the
+   owner's feedback of 2026-12-08), whole — the well shows only where its shape differs. */
 .wall .tile {
-  --print-stage-inset: calc(var(--shop-header) + 2.5rem) 8% 3.75rem;
+  --print-stage-inset: var(--shop-header) 0 0;
 
   aspect-ratio: auto;
   block-size: 100%;
@@ -109,6 +110,6 @@ p.lede {
   }
 
   .wall .tile {
-    --print-stage-inset: 1.75rem 12% 2.75rem;
+    --print-stage-inset: 0;
   }
 }

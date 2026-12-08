@@ -1,7 +1,7 @@
 /**
  * The shop's pages, menu and footer on the site (TASKS.md 27.5): the header, the dated
  * announcement and the footer come from `shop-header` and `shop-footer`; the legal links open CMS pages; the
- * product page's free-delivery figure comes from the settings; every shop page is the CMS's
+ * product page shows no delivery line by default; every shop page is the CMS's
  * published page, axe clean and without a horizontal scroll at 390 and 1280, in English and
  * Indonesian; a draft is shown to a signed-in owner in preview and never to the public.
  *
@@ -297,10 +297,7 @@ test.describe('the shop’s pages, menu and footer (27.5)', () => {
     }
   })
 
-  test('the product page’s free-delivery figure comes from the settings', async ({
-    page,
-    request,
-  }) => {
+  test('the product page shows no delivery line by default', async ({ page, request }) => {
     const products = await request.get(
       `${API}/api/products?limit=1&depth=0&where[site][equals]=shop`,
       {
@@ -309,19 +306,11 @@ test.describe('the shop’s pages, menu and footer (27.5)', () => {
     )
     const slug = String(((await products.json()) as { docs: Json[] }).docs[0]?.slug ?? '')
     test.skip(slug === '', 'no published product')
-    const settings = await request.get(`${API}/api/globals/site-settings?depth=0`, {
-      headers: auth(token),
-    })
-    const freeOver = (((await settings.json()) as Json).shop as Json | undefined)?.delivery as
-      Json | undefined
     await page.goto(href('product', { slug }, 'en'))
-    const line = page.getByText(/Sent from the nearest store/)
-    await expect(line).toBeVisible()
-    await expect(line).not.toContainText('{freeOver}')
-    if (typeof freeOver?.freeOverIdr === 'number') {
-      const amount = new Intl.NumberFormat('id-ID').format(freeOver.freeOverIdr)
-      await expect(line).toContainText(amount)
-    }
+    await expect(page.locator('main h1').first()).toBeVisible()
+    // The owner's feedback of 2026-12-08: no line under the button until the owner writes one.
+    await expect(page.getByText(/Sent from the nearest store/)).toHaveCount(0)
+    await expect(page.getByText('{freeOver}')).toHaveCount(0)
   })
 
   test('a draft shows to the signed-in owner in preview, never to the public', async ({

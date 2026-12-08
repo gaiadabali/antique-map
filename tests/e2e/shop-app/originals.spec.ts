@@ -105,7 +105,7 @@ test(`the product page with the gallery ${STATE}`, async ({ page }) => {
       const answer = await page.goto(`${SHOP_ORIGIN}/product/${product.slug}`)
       const ms = Date.now() - started
       expect(answer?.status(), `${product.slug}: the page itself`).toBe(200)
-      await expect(page.getByRole('button', { name: 'Add to bag' })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Add to cart' })).toBeVisible()
       // Streamed: React moves the slot's answer in from a hidden copy, so read it once settled.
       await page.waitForLoadState('networkidle').catch(() => undefined)
       const line = page.locator('[data-original-link]')

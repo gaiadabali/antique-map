@@ -86,12 +86,33 @@ function uploadSource(payload: Payload) {
   return { dir }
 }
 
-/** The video or PDF `id` names, when a published shop page places it; else `null`. */
+/**
+ * The record a public file address names: its id (the older `/api/x/media/{id}`), or its own file
+ * name (`/api/x/media/{filename}`, the owner's request of 2026-12-08), which Payload keeps unique.
+ */
+async function idOf(payload: Payload, key: number | string): Promise<number | null> {
+  if (typeof key === 'number') return Number.isSafeInteger(key) && key > 0 ? key : null
+  if (key === '' || key.includes('/') || key.includes('\\')) return null
+  const { docs } = await payload.find({
+    collection: 'media',
+    where: { filename: { equals: key } },
+    depth: 0,
+    limit: 1,
+    pagination: false,
+    overrideAccess: true,
+    select: { filename: true },
+  })
+  const doc = docs[0] as Doc | undefined
+  return doc && str(doc.filename) === key ? Number(doc.id) : null
+}
+
+/** The video or PDF `key` (an id or a file name) names, when a published shop page places it. */
 export async function publicMediaFile(
   payload: Payload,
-  id: number,
+  key: number | string,
 ): Promise<PublicMediaFile | null> {
-  if (!Number.isSafeInteger(id) || id < 1) return null
+  const id = await idOf(payload, key)
+  if (id === null) return null
   const doc = (await payload
     .findByID({
       collection: 'media',

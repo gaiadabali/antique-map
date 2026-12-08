@@ -1,7 +1,7 @@
 /**
  * 10.6.f clause 5 (browser half), at 390 and 1280 px: the shop listing (page 1 and 2) shows 24 real design
- * cards each, every card image carries a srcset, loads (naturalWidth > 0) and its derivative answers 200
- * image/webp; catalogue and Instagram products open with their pictures loaded, the variants Mounted
+ * cards each, every card image is the file the CMS holds, under its own name (`/api/x/image/…`, the
+ * owner's choice, 2026-12-08), loads (naturalWidth > 0) and answers 200 with an image type; catalogue and Instagram products open with their pictures loaded, the variants Mounted
  * print Rp 450.000 and Framed print Rp 950.000. The shop shows no digital mockup at all (the owner,
  * 2026-11-25): no print in a mat or a frame, and no "Digital mockup" label anywhere.
  */
@@ -17,7 +17,7 @@ const CATALOGUE = ['bali-island-road-map-1937']
 const norm = (s: string) => s.replace(/\u00a0/g, ' ')
 
 for (const pageNo of [1, 2]) {
-  test(`/shop page ${pageNo}: 24 real designs, images with srcset load as webp`, async ({
+  test(`/shop page ${pageNo}: 24 real designs, images load as the CMS's own files`, async ({
     page,
   }, testInfo) => {
     const res = await page.goto(`${SHOP}/shop${pageNo === 1 ? '' : `?page=${pageNo}`}`, {
@@ -39,8 +39,8 @@ for (const pageNo of [1, 2]) {
       })),
     )
     expect(
-      info.filter((i) => !i.srcset.includes(' 320w')),
-      'every card has a srcset',
+      info.filter((i) => !i.src.includes('/api/x/image/') || i.srcset !== ''),
+      "every card shows the CMS's own file, no derivative ladder",
     ).toEqual([])
     // Each lazy image, scrolled into view, decodes.
     for (let i = 0; i < count; i++) {
@@ -57,12 +57,12 @@ for (const pageNo of [1, 2]) {
     for (const { src } of info) {
       const r = await page.request.get(src)
       const type = r.headers()['content-type'] ?? ''
-      if (r.status() !== 200 || !type.startsWith('image/webp'))
+      if (r.status() !== 200 || !type.startsWith('image/'))
         statuses.push(`${src} ${r.status()} ${type}`)
     }
-    expect(statuses, 'derivatives 200 image/webp').toEqual([])
+    expect(statuses, 'own files 200 image/*').toEqual([])
     console.log(
-      `[${testInfo.project.name}] /shop page ${pageNo}: 24 cards, ${count} images decoded, derivatives 200 image/webp, all with srcset`,
+      `[${testInfo.project.name}] /shop page ${pageNo}: 24 cards, ${count} images decoded, own files 200 image/*`,
     )
   })
 }
@@ -70,14 +70,14 @@ for (const pageNo of [1, 2]) {
 async function openProduct(page: Page, slug: string) {
   const imgs: { url: string; status: number; type: string }[] = []
   page.on('response', (r) => {
-    if (r.url().includes('/_media/derivatives/'))
+    if (r.url().includes('/api/x/image/'))
       imgs.push({ url: r.url(), status: r.status(), type: r.headers()['content-type'] ?? '' })
   })
   const res = await page.goto(`${SHOP}/product/${slug}`, { waitUntil: 'load' })
   expect(res?.status(), slug).toBe(200)
   const main = page.locator('main')
   await expect(main.locator('h1')).toBeVisible()
-  const first = main.locator('img[srcset]').first()
+  const first = main.locator('img[src*="/api/x/image/"]').first()
   await first.scrollIntoViewIfNeeded()
   await expect
     .poll(() => first.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth), {
@@ -85,10 +85,10 @@ async function openProduct(page: Page, slug: string) {
     })
     .toBeGreaterThan(0)
   await page.waitForLoadState('networkidle')
-  expect(imgs.length, 'derivative requests').toBeGreaterThan(0)
+  expect(imgs.length, 'own file requests').toBeGreaterThan(0)
   expect(
-    imgs.filter((i) => i.status !== 200 || !i.type.startsWith('image/webp')),
-    'derivatives 200 webp',
+    imgs.filter((i) => i.status !== 200 || !i.type.startsWith('image/')),
+    'own files 200 image/*',
   ).toEqual([])
   return main
 }

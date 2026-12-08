@@ -21,6 +21,9 @@ const SLUG = `media-${RUN}`
 test.describe.configure({ mode: 'serial' })
 
 const ids = { video: 0, pdf: 0, image: 0 }
+const NAMED_VIDEO = /^\/api\/x\/media\/workshop-[A-Za-z0-9._-]*\.webm$/
+const NAMED_PDF = /^\/api\/x\/media\/price-list-[A-Za-z0-9._-]*\.pdf$/
+let pdfHref = ''
 const shot = (name: string) =>
   process.env.E2E_MEDIA_SHOTS
     ? join(process.env.E2E_MEDIA_SHOTS, `${name}.png`)
@@ -225,9 +228,11 @@ test('a shop page plays the video and links the PDF, at 390 and 1280', async ({ 
     await expect(video).toHaveAttribute('preload', 'metadata')
     await expect(video).toHaveAttribute('controls', '')
     await expect(video).not.toHaveAttribute('autoplay', /.*/)
-    await expect(video.locator('source')).toHaveAttribute('src', `/api/x/media/${ids.video}`)
+    // Each file is linked by its own name (the owner's request, 2026-12-08), not its id.
+    await expect(video.locator('source')).toHaveAttribute('src', NAMED_VIDEO)
     const link = page.getByRole('link', { name: /Wholesale price list 2027/ })
-    await expect(link).toHaveAttribute('href', `/api/x/media/${ids.pdf}`)
+    await expect(link).toHaveAttribute('href', NAMED_PDF)
+    pdfHref = (await link.getAttribute('href'))!
     await video.evaluate((element: HTMLVideoElement) =>
       element.readyState >= 1
         ? undefined
@@ -238,7 +243,7 @@ test('a shop page plays the video and links the PDF, at 390 and 1280', async ({ 
     await page.screenshot({ path: shot(`shop-page-${width}`), fullPage: true })
   }
 
-  const pdf = await fetched(page, `/api/x/media/${ids.pdf}`)
+  const pdf = await fetched(page, pdfHref)
   expect(pdf.status).toBe(200)
   expect(pdf.headers['content-type']).toBe('application/pdf')
   expect(pdf.headers['x-content-type-options']).toBe('nosniff')
@@ -249,6 +254,8 @@ test('a shop page plays the video and links the PDF, at 390 and 1280', async ({ 
   expect(range.headers['content-type']).toBe('video/webm')
   expect(range.headers['content-range']).toMatch(/^bytes 0-99\/\d+$/)
   expect((await fetched(page, `/api/x/media/${ids.image}`)).status).toBe(404)
+  // The older id address still answers.
+  expect((await fetched(page, `/api/x/media/${ids.pdf}`)).status).toBe(200)
 
   await page.goto('/admin')
   expect((await write(page, 'PATCH', `/api/pages/${pageId}`, { _status: 'draft' })).status).toBe(

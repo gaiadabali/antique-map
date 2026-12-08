@@ -1,5 +1,6 @@
 /**
- * `imageOf` (6-followup-5): the shop's product image is the public derivative, once the media
+ * `imageOf` (6-followup-5; the owner's choice, 2026-12-08): a shop image is its own file under its
+ * name (`/api/x/image/…`); a work's image falls back to the public derivative, once the media
  * pipeline has published it, and nothing when it has not — never the staff-only file route
  * (`/api/media/file/…`, 403 to the public) that `publicImageUrl`'s own fallback would answer
  * with otherwise (`../media/public-image`).
@@ -78,6 +79,30 @@ describe('the shop product image', () => {
   it('is no image — never the staff-only file route — until the pipeline has run', () => {
     expect(imageOf(media({ derivatives: { status: 'pending' } }))).toBeNull()
     expect(imageOf(media({ derivatives: { status: 'failed' } }))).toBeNull()
+  })
+
+  it('shows a shop image as its CMS holds it, under its own name, with no ladder', () => {
+    const shop = { kind: 'image', subject: 'product', mimeType: 'image/webp' }
+    const image = imageOf(media({ ...shop, filename: 'batik-tote.webp' }))
+    expect(image?.url).toBe('/api/x/image/batik-tote.webp')
+    expect(image?.srcSet).toBeUndefined()
+    // Served whole whatever the ladder's state: the file is the CMS's own.
+    const pending = media({
+      ...shop,
+      filename: 'batik-tote.webp',
+      derivatives: { status: 'pending' },
+    })
+    expect(imageOf(pending)?.url).toBe('/api/x/image/batik-tote.webp')
+  })
+
+  it("keeps a gallery work's image on its derivative ladder, never its upload", () => {
+    const work = media({
+      kind: 'image',
+      subject: 'work',
+      mimeType: 'image/jpeg',
+      filename: '2-5.jpg',
+    })
+    expect(imageOf(work)?.url).toBe(`${BASE}/derivatives/v1/${ID}/640.webp`)
   })
 
   it('is null for anything that is not a media record', () => {

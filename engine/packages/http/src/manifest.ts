@@ -121,6 +121,8 @@ export const ENGINE_ROUTES: readonly EngineRoute[] = [
   route('/api/x/track/[token]/driver-image', 'WEB', 'token', GET),
   // a video or a PDF a published shop page places, from the site's own origin (`@engine/cms` `collections/media/public-file`)
   route('/api/x/media/[id]', 'WEB', 'public', GET),
+  // a shop image as its CMS holds it, under its own file name (`@engine/cms` `collections/media/public-image-file`)
+  route('/api/x/image/[filename]', 'WEB', 'public', GET),
   // Root files (`ROOT_REWRITES`), each on its placeholder until its handler is built.
   // staging disallows all; until its handler is built, `UNBUILT_HANDLER.byPath` does everywhere
   route('/api/x/robots', 'SEO', 'public', GET),

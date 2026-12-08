@@ -1,5 +1,5 @@
-/* The shop's contact details (TASKS.md 28.2): a slim warm bar above the header, and a block in the
-   phone's menu. Every value is a token. */
+/* The shop's contact details (TASKS.md 28.2): a block in the phone's menu, and the icons beside the
+   header's bag. Every value is a token. */
 
 .list {
   display: flex;
@@ -26,62 +26,6 @@
   text-underline-offset: 0.2em;
 }
 
-/* The bar: one centred line of 12 px words, each a 32 px target, with the footer's icons at the
-   right (the design pass). It stays at the top of the screen, the header sticking under it. */
-.bar {
-  position: sticky;
-  top: 0;
-  z-index: 101;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  padding-inline: var(--shop-gutter);
-  background: var(--shop-warm);
-  font: var(--shop-text-meta);
-}
-
-.bar .list {
-  grid-column: 2;
-  justify-content: center;
-  gap: 0 var(--space-5);
-}
-
-/* The icons: a 16 px glyph centred in a 32 px target, pulled 8 px into its neighbours, as in the
-   footer, so the last glyph lines up with the gutter. */
-.icons {
-  display: flex;
-  grid-column: 3;
-  justify-self: end;
-  column-gap: 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.iconLink {
-  display: inline-grid;
-  place-items: center;
-  inline-size: var(--shop-strip);
-  block-size: var(--shop-strip);
-  margin-inline: -0.5rem;
-  color: var(--color-text);
-  transition: opacity var(--dur-out) var(--ease);
-}
-
-.iconLink:hover {
-  opacity: 0.6;
-}
-
-.iconLink svg {
-  inline-size: 1rem;
-  block-size: 1rem;
-}
-
-.bar .item a,
-.bar .item span {
-  min-block-size: var(--shop-strip);
-}
-
 /* The menu: the lines stacked under the links, each a 44 px target. */
 .menu {
   padding: var(--space-3) var(--shop-gutter);
@@ -102,17 +46,22 @@
   white-space: pre-line;
 }
 
-/* The menu's icons: the bar's three accounts under the links, at the left, as 44 px targets
+/* The menu's icons: the three accounts under the links, at the left, as 44 px targets
    (the owner's request, 2026-11-24). */
 .menu .icons {
-  justify-self: start;
+  display: flex;
   column-gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .menu .iconLink {
+  display: inline-grid;
+  place-items: center;
   inline-size: 44px;
   block-size: 44px;
-  margin-inline: 0;
+  color: var(--color-text);
 }
 
 .menu .iconLink svg {
@@ -120,23 +69,36 @@
   block-size: 1.25rem;
 }
 
-/* On a phone the bar keeps the phone and WhatsApp, at the left with the icons at the right; the
-   rest is in the menu and the footer. */
+/* The header's icons beside the bag (the owner, 2026-12-08): 16 px glyphs in 44 px targets, as the
+   search and the bag; on a phone they live in the menu instead. */
+.headerIcons {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.headerIconLink {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  color: var(--color-text);
+  transition: opacity var(--dur-out) var(--ease);
+}
+
+.headerIconLink:hover {
+  opacity: 0.6;
+}
+
+.headerIconLink svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
 @media (max-width: 56.25rem) {
-  .bar {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .bar .list {
-    grid-column: 1;
-    justify-content: flex-start;
-  }
-
-  .icons {
-    grid-column: 2;
-  }
-
-  .bar [data-line='email'] {
+  .headerIcons {
     display: none;
   }
 }

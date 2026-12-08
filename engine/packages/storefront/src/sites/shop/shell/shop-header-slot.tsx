@@ -23,6 +23,9 @@ type Props = {
   readonly locale: LocaleCode
   readonly logo: ReactNode
   readonly locales: ReactNode
+  readonly localeMenu: ReactNode
+  /** The owner's accounts and WhatsApp, beside the bag. */
+  readonly icons?: ReactNode
   /** The owner's main menu, resolved; empty draws the shop's own four links. */
   readonly menu: readonly NavLink[]
   /** The contact details, drawn in the phone's menu (TASKS.md 28.2). */
@@ -30,7 +33,16 @@ type Props = {
   readonly t: ShellText
 }
 
-export async function ShopHeaderSlot({ locale, logo, locales, menu, contact, t }: Props) {
+export async function ShopHeaderSlot({
+  locale,
+  logo,
+  locales,
+  localeMenu,
+  menu,
+  icons,
+  contact,
+  t,
+}: Props) {
   const path = (await headers()).get(PROXY_REQUEST_HEADERS.publicPath)
   const href = siteHref('shop')
   const words = shopShellText(locale as SiteLocale)
@@ -53,6 +65,8 @@ export async function ShopHeaderSlot({ locale, logo, locales, menu, contact, t }
       logo={logo}
       links={links}
       locales={locales}
+      localeMenu={localeMenu}
+      icons={icons}
       contact={contact}
       search={
         <SearchBar

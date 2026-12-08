@@ -15,7 +15,7 @@ export const BAG_KEYS = defineMessages({
   'bag.total': 'Total',
   'bag.qtyRange': 'Choose between {min} and {max}.',
   'bag.qtyCapped': 'You can have at most {max} of one item.',
-  'bag.bagProblem': 'Nothing in your bag can be bought right now.',
+  'bag.bagProblem': 'Nothing in your cart can be bought right now.',
   'bag.lineOutOfStock': 'Sold out since you added it — remove it to continue.',
   'bag.lineUnavailable': 'No longer for sale online — remove it to continue.',
   'bag.beyondReach':
@@ -28,9 +28,9 @@ export const BAG_KEYS = defineMessages({
   'bag.more': 'One more',
   'bag.remove': 'Remove',
   'bag.continue': 'Continue shopping',
-  'bag.deliveryFree': 'Delivery is free — your bag is over {amount}.',
+  'bag.deliveryFree': 'Delivery is free — your cart is over {amount}.',
   'bag.deliveryShort':
-    '{short} more for free delivery. Otherwise the Gojek or Grab fee shows at checkout once you drop a pin.',
+    '{short} more for free delivery. Otherwise the Gojek or Grab fee shows at checkout once you give your address.',
 })
 
 export type BagMessageKey = keyof typeof BAG_KEYS

@@ -2,8 +2,9 @@
  * The owner's storefront feedback of 2026-11-19 on the site (TASKS.md 28.2), one suite for both
  * apps — today's (`./feedback.spec.ts`) and the shop app (`../shop-app/feedback.spec.ts`), which
  * draw the same `@engine/storefront`. The owner's data is made through Payload's REST API
- * (`./feedback-data`). Then, in English and Indonesian at 390 and 1280 px, axe clean: the contact
- * at the top, in the menu and in the footer; the home's "Shop", its plain picture and its order; the
+ * (`./feedback-data`). Then, in English and Indonesian at 390 and 1280 px, axe clean: no contact bar
+ * at the top (the owner, 2026-12-08), WhatsApp's icon beside the bag, the contact in the menu and
+ * in the footer; the home's "Shop", its plain picture and its order; the
  * shop page's "Shop by"; the articles opening their PDFs (the media route's sandbox); the two
  * partnership enquiries, no sign-in promoted; the stores by flagship and region; the newsletter
  * pop-up.
@@ -109,11 +110,10 @@ export function feedbackTests(): void {
       test(`the landing page — ${locale} at ${viewport.width} px`, async ({ page }) => {
         await quiet(page)
         await page.setViewportSize(viewport)
-        // The contact at the top; the promise; the hero's "Shop" to the shop page, its picture plain.
-        const bar = page.locator('nav[data-contact="bar"]')
+        // The promise; the hero's "Shop" to the shop page, its picture plain.
         // Fresh once the owner's saves show: the contact, the stores, the wall decor and the articles.
         await openFresh(page, href('home', {}, locale), async () => {
-          await expect(bar.getByRole('link', { name: CONTACT.phone })).toBeVisible({
+          await expect(page.getByRole('contentinfo')).toContainText(CONTACT.email, {
             timeout: 5_000,
           })
           for (const name of [w.stores, w.wall, w.articles]) {
@@ -122,6 +122,13 @@ export function feedbackTests(): void {
             })
           }
         })
+        // No contact bar above the header (the owner, 2026-12-08); WhatsApp's icon sits beside the
+        // bag on a wide screen, and in the menu on a phone.
+        await expect(page.locator('nav[data-contact="bar"]')).toHaveCount(0)
+        await expect(page.locator('header')).not.toContainText(CONTACT.phone)
+        const whatsapp = page.locator('header a[href^="https://wa.me/"]').first()
+        if (viewport.width >= 1280) await expect(whatsapp).toBeVisible()
+        else await expect(whatsapp).toBeHidden()
         await expect(page.getByRole('region', { name: w.promo })).toBeVisible()
         const home = lexicon(locale)
         const hero = page.locator('section[aria-labelledby="home-title"]')
@@ -245,7 +252,7 @@ export function feedbackTests(): void {
     expect(answer.headers()['content-security-policy']).toBe('sandbox')
   })
 
-  test('the partnership page: two enquiries, no sign-in promoted', async ({ page }) => {
+  test('the partnership page: two enquiries, no sign-in', async ({ page }) => {
     await quiet(page)
     for (const locale of LOCALES) {
       await page.goto(at(href('partnership', {}, locale)))
@@ -254,11 +261,12 @@ export function feedbackTests(): void {
       await expect(page.getByRole('radio', { name: WORDS[locale].retailer })).toBeChecked()
       await page.getByRole('radio', { name: WORDS[locale].wholesale }).check()
       await expect(page.locator('main a[href="#signin"]')).toHaveCount(0)
+      await expect(page.locator('main section#signin')).toHaveCount(0)
       await axeClean(page, `partnership ${locale}`)
     }
   })
 
-  test('the newsletter pop-up: labelled, Esc closes it, and every reload opens it again', async ({
+  test('the newsletter pop-up: labelled, Esc closes it, and it opens once per browser', async ({
     page,
   }) => {
     test.setTimeout(60_000)
@@ -269,8 +277,9 @@ export function feedbackTests(): void {
     await axeClean(page, 'newsletter pop-up')
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
-    // The UI/UX revision of 2026-11-25: until the visitor signs up, it asks on every load.
+    // The owner's feedback of 2026-12-08: once only — a reload does not ask again.
     await page.reload()
-    await expect(dialog).toBeVisible({ timeout: 20_000 })
+    await page.waitForTimeout(3_000)
+    await expect(dialog).toHaveCount(0)
   })
 }

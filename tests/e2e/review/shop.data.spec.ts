@@ -43,7 +43,7 @@ test('the retired mock /product/greeting-card-set-frangipani shows no buyable pr
     const res = await api.get(`${SHOP}/product/greeting-card-set-frangipani`)
     const html = await res.text()
     console.log(`greeting-card-set-frangipani: status ${res.status()}`)
-    expect(html, 'no Add to bag').not.toContain('Add to bag')
+    expect(html, 'no Add to cart').not.toContain('Add to cart')
     expect(html, 'no Product JSON-LD').not.toContain('"@type": "Product"')
     expect(html, 'no SEED-SHOP sku').not.toMatch(/SEED-SHOP-/)
     expect(html, 'no Rp price').not.toMatch(/Rp\s?\d/)
