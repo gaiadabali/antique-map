@@ -65,7 +65,7 @@ export function CollectionsView({
                         src={collection.image.url}
                         srcSet={collection.image.srcSet}
                         alt={imageAlt(words, collection.image)}
-                        sizes="(max-width: 56.25rem) 47vw, 24vw"
+                        sizes="(max-width: 47.999rem) 47vw, 24vw"
                         priority={index === 0}
                         unoptimized
                       />

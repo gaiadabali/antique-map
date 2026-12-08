@@ -23,7 +23,7 @@ import styles from './process.module.css'
  */
 const FIRST = 3
 
-const SIZES = '(max-width: 56.25rem) 18rem, 30vw'
+const SIZES = '(max-width: 47.999rem) 18rem, 30vw'
 
 export function Process({
   locale,

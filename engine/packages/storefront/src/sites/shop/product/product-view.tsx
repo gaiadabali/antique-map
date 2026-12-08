@@ -178,7 +178,7 @@ function galleryView(text: ProductText, image: CatalogueImage, index: number): G
   return {
     stage: (
       <PrintTile ratio={ratio}>
-        {picture('(max-width: 56.25rem) 90vw, 45vw', index === 0)}
+        {picture('(max-width: 47.999rem) 90vw, 45vw', index === 0)}
       </PrintTile>
     ),
     thumb: <PrintTile ratio={ratio}>{picture('72px')}</PrintTile>,

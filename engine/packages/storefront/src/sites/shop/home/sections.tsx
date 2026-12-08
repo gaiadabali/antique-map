@@ -39,13 +39,13 @@ export function Story({ locale, block }: Locale & { readonly block: StoryVM }) {
         <FeaturedPrint
           locale={locale}
           index={1}
-          sizes="(max-width: 56.25rem) 80vw, 33vw"
+          sizes="(max-width: 47.999rem) 80vw, 33vw"
           className={styles.photo}
         />
         <FeaturedPrint
           locale={locale}
           index={2}
-          sizes="(max-width: 56.25rem) 80vw, 33vw"
+          sizes="(max-width: 47.999rem) 80vw, 33vw"
           className={styles.photo}
         />
       </div>

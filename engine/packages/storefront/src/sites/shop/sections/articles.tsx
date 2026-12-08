@@ -74,7 +74,7 @@ export function ArticleCards({
                       src={cover.url}
                       srcSet={cover.srcSet}
                       alt={imageAlt(words, cover)}
-                      sizes="(max-width: 56.25rem) 90vw, 45vw"
+                      sizes="(max-width: 47.999rem) 90vw, 45vw"
                       priority={lead && index < 2}
                       unoptimized
                     />

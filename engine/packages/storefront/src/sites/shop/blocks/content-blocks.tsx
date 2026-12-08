@@ -44,7 +44,7 @@ export function ImageTextSection({ block }: { readonly block: ImageTextVM }) {
               aspectRatio={printAspectOf(ratio)}
               src={block.image.url}
               srcSet={block.image.srcSet}
-              sizes="(max-width: 56.25rem) 100vw, 50vw"
+              sizes="(max-width: 47.999rem) 100vw, 50vw"
               alt={block.image.alt}
               unoptimized
             />
