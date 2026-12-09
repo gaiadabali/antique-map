@@ -22,9 +22,9 @@ import { TodayStyles } from './styles-client'
 export const STORE_HOME = '/admin/orders'
 
 /**
- * Whether this admin has the custom view `name`: today's one admin has the wall, the leads inbox
- * and the owner's dashboard; the shop's own admin has not (yet), so its cards open the leads' list
- * and the orders instead, and the wall's link is left out.
+ * Whether this admin has the custom view `name`: today's one admin has the wall and the owner's
+ * dashboard; the shop's own admin has not (yet), so its cards open the orders instead, and the
+ * wall's link is left out.
  */
 const hasView = (payload, name) => Boolean(payload?.config?.admin?.components?.views?.[name])
 
@@ -140,11 +140,7 @@ export async function TodaySections({ payload, user, language }) {
       {owner ? (
         <Section id="today-people" title={tt('peopleTitle', language)}>
           <Card
-            href={
-              hasView(payload, 'leads-inbox')
-                ? '/admin/leads'
-                : '/admin/collections/leads?where[status][equals]=new'
-            }
+            href="/admin/collections/leads?where[status][equals]=new"
             count={today.leads}
             label={tt('newLeads', language)}
             tone="act"

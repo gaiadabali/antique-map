@@ -107,12 +107,11 @@ export function navSections(
 
 /**
  * The screens that belong to a menu entry without sitting under its address (the owner's request,
- * 2026-12-07: the sidebar shows where a person is, whichever door they came in by) — a lead opened
- * from the inbox is the inbox's, a staff member being added is Staff's, a raw order or stock row is
- * the orders inbox's or the stock matrix's.
+ * 2026-12-07: the sidebar shows where a person is, whichever door they came in by) — a staff
+ * member being added is Staff's, a raw order or stock row is the orders inbox's or the stock
+ * matrix's.
  */
 const RELATED: Readonly<Record<string, readonly string[]>> = {
-  '/admin/leads': ['/admin/collections/leads'],
   '/admin/orders': ['/admin/collections/orders'],
   '/admin/stock': ['/admin/collections/stock-levels'],
   '/admin/collections/users': ['/admin/staff'],

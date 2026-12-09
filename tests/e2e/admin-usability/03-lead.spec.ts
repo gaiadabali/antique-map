@@ -17,11 +17,6 @@ test('R3 owner: work a lead through its statuses and add a note', async ({ page 
 
   m.start()
   await page.goto(`${SHOP}/admin`)
-  const inbox = await page.locator('a[href="/admin/leads"]').count()
-  const named = await page.getByRole('link', { name: /^Leads inbox$/ }).count()
-  m.stumble(
-    `the sidebar has ${inbox} link(s) to the leads inbox (/admin/leads), ${named} named "Leads inbox"; the "Leads" entry opens the plain list`,
-  )
   await m.click(await sidebarLink(page, '/admin/collections/leads'))
   await page.waitForLoadState('networkidle')
   await m.shot('r3-1-leads-list')

@@ -137,17 +137,10 @@
   --print-tile-ratio: 320 / 440;
 }
 
-.editBody {
-  max-inline-size: 22.5rem;
-  margin: 1.875rem 0 1.25rem;
-  font: var(--shop-text-body);
-  color: var(--color-text-muted);
-}
-
-/* On a tablet (768 to 900 px; the design pass of 2026-12-08) the second original's frame stands
-   at its own shape, 240 px across, not in the tall 320 x 440 stage, so it sits 30 px from the
-   title and from the words; the words, the frame and the link gather in the half's middle. */
-@media (min-width: 48rem) and (max-width: 56.25rem) {
+/* From a tablet up the second original's frame stands at its own shape, inside 320 x 440, not in
+   the tall stage, so it sits 30 px from the title and from the words (a wide print left a tall
+   gap above and below it; the owner, 2026-12-09); the stack gathers in the half's middle. */
+@media (min-width: 48rem) {
   .editPanel {
     justify-content: center;
   }
@@ -161,6 +154,20 @@
     --print-stage-inset: 0;
 
     aspect-ratio: var(--print-ratio);
+    inline-size: min(20rem, calc(27.5rem * var(--print-ratio)));
+  }
+}
+
+.editBody {
+  max-inline-size: 22.5rem;
+  margin: 1.875rem 0 1.25rem;
+  font: var(--shop-text-body);
+  color: var(--color-text-muted);
+}
+
+/* On a tablet (768 to 900 px; the design pass of 2026-12-08) the frame is smaller: 240 px across. */
+@media (min-width: 48rem) and (max-width: 56.25rem) {
+  .editArt .editTile {
     inline-size: min(15rem, calc(20rem * var(--print-ratio)));
   }
 }

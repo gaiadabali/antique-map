@@ -25,6 +25,7 @@
     "./admin/leads-copy": "./src/admin/leads-copy.ts",
     "./admin/image": "./src/admin/image.ts",
     "./admin/language-link": "./src/admin/language-link.jsx",
+    "./admin/leads-export": "./src/admin/leads-export.jsx",
     "./admin/share-preview": "./src/admin/share-preview.jsx",
     "./admin/nav/plan": "./src/admin/nav/plan.ts",
     "./admin/nav/copy": "./src/admin/nav/copy.ts",

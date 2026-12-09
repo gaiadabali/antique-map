@@ -91,7 +91,7 @@ describe('the sidebar plan', () => {
   it('offers the owner everything, the home first', () => {
     expect(resolveEntry(TODAY, 'owner', visibleTo('owner'))?.href).toBe('/admin/today')
     expect(menuOf('owner')).toEqual({
-      Orders: ['/admin/orders', '/admin/leads', '/admin/collections/partners'],
+      Orders: ['/admin/orders', '/admin/collections/leads', '/admin/collections/partners'],
       Catalogue: [
         '/admin/collections/products',
         '/admin/collections/categories',
@@ -134,11 +134,9 @@ describe('the sidebar plan', () => {
   it('marks the list an editor was opened from, and the screens that belong to an entry', () => {
     expect(isCurrent('/admin/collections/pages/7', '/admin/collections/pages')).toBe(true)
     expect(isCurrent('/admin/collections/pages/create', '/admin/collections/pages')).toBe(true)
-    expect(isCurrent('/admin/collections/leads/5', '/admin/leads')).toBe(true)
     expect(isCurrent('/admin/collections/orders/5', '/admin/orders')).toBe(true)
     expect(isCurrent('/admin/collections/stock-levels/9', '/admin/stock')).toBe(true)
     expect(isCurrent('/admin/staff/new', '/admin/collections/users')).toBe(true)
     expect(isCurrent('/admin/stock-import', '/admin/stock')).toBe(false)
-    expect(isCurrent('/admin/collections/leadsx', '/admin/leads')).toBe(false)
   })
 })

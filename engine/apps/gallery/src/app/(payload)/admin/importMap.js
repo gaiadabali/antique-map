@@ -1,4 +1,5 @@
 import { DraftFromPhotosButton as DraftFromPhotosButton_7976b2dcaed22ce2b4d6916445088e21 } from '@engine/cms-gallery/admin/views'
+import { LeadsExportLink as LeadsExportLink_892f4aa188cc82dbdead703ddbaf243b } from '@engine/cms-core/admin/leads-export'
 import { AdminNav as AdminNav_7976b2dcaed22ce2b4d6916445088e21 } from '@engine/cms-gallery/admin/views'
 import { AdminIcon as AdminIcon_7976b2dcaed22ce2b4d6916445088e21 } from '@engine/cms-gallery/admin/views'
 import { AdminLogo as AdminLogo_7976b2dcaed22ce2b4d6916445088e21 } from '@engine/cms-gallery/admin/views'
@@ -9,6 +10,7 @@ import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc056
 /** @type import('payload').ImportMap */
 export const importMap = {
   "@engine/cms-gallery/admin/views#DraftFromPhotosButton": DraftFromPhotosButton_7976b2dcaed22ce2b4d6916445088e21,
+  "@engine/cms-core/admin/leads-export#LeadsExportLink": LeadsExportLink_892f4aa188cc82dbdead703ddbaf243b,
   "@engine/cms-gallery/admin/views#AdminNav": AdminNav_7976b2dcaed22ce2b4d6916445088e21,
   "@engine/cms-gallery/admin/views#AdminIcon": AdminIcon_7976b2dcaed22ce2b4d6916445088e21,
   "@engine/cms-gallery/admin/views#AdminLogo": AdminLogo_7976b2dcaed22ce2b4d6916445088e21,
