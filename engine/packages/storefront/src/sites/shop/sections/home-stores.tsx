@@ -1,6 +1,7 @@
 /**
  * The home's "Stores" (TASKS.md 28.2; the owner's feedback of 2026-11-19): the flagship stores by
- * area, the regions and Nearby as links into the stores page, and "See all stores". The read is the
+ * area, the regions as links into the stores page (no Nearby since the UI/UX revision of
+ * 2026-12-09), and "See all stores". The read is the
  * stores page's own public projection (`server/shop/stores`), streamed; with no listed store, or a
  * failed read, the section is left out.
  */
@@ -27,12 +28,9 @@ async function Stores({ locale }: { readonly locale: SiteLocale }) {
   const t = sectionsText(locale)
   const words = storesText(locale)
   const storesHref = createHref(SITES.shop)('stores', {}, locale)
-  // The stores page's own anchors, so a region link (and Nearby) lands on its section.
+  // The stores page's own anchors, so a region link lands on its section.
   const anchors = areaAnchors(sectionLabels(data, words)).slice(data.flagships.length > 0 ? 1 : 0)
-  const links = [
-    ...data.regions.map((group) => words(`stores.region.${group.region}`)),
-    ...(data.nearby.length > 0 ? [words('stores.nearby')] : []),
-  ]
+  const links = data.regions.map((group) => words(`stores.region.${group.region}`))
   return (
     <section className={styles.band} aria-labelledby="home-stores">
       <h2 id="home-stores" className={styles.bandTitle}>
