@@ -52,26 +52,29 @@ describe('mapUrl', () => {
 })
 
 describe('groupByRegion (TASKS.md 28.2; the order of 2026-11-25)', () => {
-  it('puts the flagships first, then one store each of Lombok, Ubud, Amed, Canggu, then Nearby', () => {
+  // Two stores each since the UI/UX revision of 2026-12-07 (one before), so Ubud has three here:
+  // two on its card, one left to Nearby.
+  it('puts the flagships first, then two stores each of Lombok, Ubud, Amed, Canggu, then Nearby', () => {
     const data = groupByRegion([
       { name: 'Zed', region: 'other' },
       { name: 'Beach', region: 'canggu' },
       { name: 'Flag B', region: 'ubud', flagship: true },
       { name: 'Hill', region: 'ubud' },
       { name: 'Bridge', region: 'ubud' },
+      { name: 'Garden', region: 'ubud' },
       { name: 'No region' },
       { name: 'Flag A', flagship: true },
       { name: 'Gili', region: 'lombok' },
       { name: '' },
     ])
-    expect(data.total).toBe(8)
+    expect(data.total).toBe(9)
     expect(data.flagships.map((s) => s.name)).toEqual(['Flag A', 'Flag B'])
     expect(data.regions.map((g) => [g.region, g.stores.map((s) => s.name)])).toEqual([
       ['lombok', ['Gili']],
-      ['ubud', ['Bridge']],
+      ['ubud', ['Bridge', 'Garden']],
       ['canggu', ['Beach']],
     ])
-    // A region's stores past its first, and the stores of no region, by name.
+    // A region's stores past its first two, and the stores of no region, by name.
     expect(data.nearby.map((s) => s.name)).toEqual(['Hill', 'No region', 'Zed'])
     // Each region counts the stores it left to Nearby, and they keep their region for its link.
     expect(data.regions.map((g) => [g.region, g.more])).toEqual([
@@ -86,11 +89,13 @@ describe('groupByRegion (TASKS.md 28.2; the order of 2026-11-25)', () => {
     const data = groupByRegion([
       { name: 'Hill', region: 'ubud', lat: -8.506912, lng: 115.262504 },
       { name: 'Lane', region: 'ubud', lat: -8.51, lng: 115.27 },
+      { name: 'Lodge', region: 'ubud', lat: -8.512345, lng: 115.274321 },
       { name: 'Loose' },
     ])
     expect(data.regions[0]?.stores[0]).not.toHaveProperty('position')
+    expect(data.regions[0]?.stores[1]).not.toHaveProperty('position')
     expect(data.nearby.map((s) => [s.name, s.position])).toEqual([
-      ['Lane', { lat: -8.51, lng: 115.27 }],
+      ['Lodge', { lat: -8.51, lng: 115.27 }],
       ['Loose', null],
     ])
   })
@@ -169,6 +174,7 @@ describe("a store's own photograph", () => {
     const data = groupByRegion([
       { name: 'A', region: 'ubud', images: [{ image: media() }] },
       { name: 'B', region: 'ubud', images: [{ image: media() }] },
+      { name: 'C', region: 'ubud', images: [{ image: media() }] },
     ])
     expect(data.regions[0]?.stores[0]?.image?.alt).toBe('The shop front')
     expect(data.nearby[0]?.image?.alt).toBe('The shop front')
