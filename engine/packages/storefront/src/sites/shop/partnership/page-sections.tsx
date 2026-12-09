@@ -120,13 +120,13 @@ export function Offer({
         <FeaturedPrint
           locale={locale}
           index={ordinal * 2}
-          sizes="(max-width: 47.999rem) 80vw, 33vw"
+          sizes="(max-width: 47.999rem) 60vw, 33vw"
           className={styles.photo}
         />
         <FeaturedPrint
           locale={locale}
           index={ordinal * 2 + 1}
-          sizes="(max-width: 47.999rem) 80vw, 33vw"
+          sizes="(max-width: 47.999rem) 60vw, 33vw"
           className={styles.photo}
         />
       </div>
