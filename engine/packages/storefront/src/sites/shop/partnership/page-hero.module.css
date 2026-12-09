@@ -1,0 +1,125 @@
+/* The page hero (the Collaboration page's, and any page's that opens with one; the redesign of
+   2026-10-20): two full-bleed halves, the words on the warm left, a framed print on the page's
+   white at the right. Opening its page it takes the home's concept (the UI/UX revision of
+   2026-12-09, `../home/hero.module.css`): one full screen tall under the clear header, the frame
+   centred below the header; on a phone and a tablet the words over the print, the print with as
+   much air under it as over it. Every value is a token. */
+
+/* 694 px where it does not open the page */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  block-size: 43.375rem;
+}
+
+/* opening the page: one full screen under the contact bar, as the home's; content taller than a
+   short screen grows the hero rather than spilling out of it */
+.hero[data-clear-header] {
+  block-size: auto;
+  min-block-size: calc(100vh - var(--shop-strip));
+  min-block-size: calc(100svh - var(--shop-strip));
+}
+
+.words {
+  display: grid;
+  place-items: center;
+  background: var(--shop-warm);
+}
+
+/* under the clear header */
+.hero[data-clear-header] .words {
+  padding-block-start: var(--shop-header);
+}
+
+.block {
+  inline-size: 26.875rem;
+  max-inline-size: calc(100% - 2 * var(--shop-gutter));
+  padding: 1.5625rem 1.5625rem 2.1875rem;
+  text-align: center;
+}
+
+.title {
+  margin: 0.9375rem 0 0;
+  font: var(--shop-title-hero);
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 0.9375rem 0 0;
+  font: var(--shop-text-body);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-1) var(--space-5);
+  margin-block-start: 1.3125rem;
+}
+
+/* the frame on the page's own white (the UI/UX revision of 2026-12-07: no grey well) */
+.wall {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.wall .tile {
+  --print-stage-inset: 12% 14%;
+
+  aspect-ratio: auto;
+  block-size: 100%;
+}
+
+/* opening the page: the frame centred below the header, as the home's */
+.hero[data-clear-header] .wall .tile {
+  --print-stage-inset: calc(var(--shop-header) + 2.5rem) 8% 3.75rem;
+}
+
+/* a phone and a tablet (to 900 px), stacked as the home's: the words at their own height with air
+   above and below, the print in the rest of the screen with as much air under it as over it */
+@media (max-width: 56.25rem) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(12rem, 1fr);
+    block-size: auto;
+  }
+
+  .block {
+    inline-size: 100%;
+    max-inline-size: none;
+    padding: var(--space-7) var(--shop-gutter);
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .wall {
+    min-block-size: 12rem;
+  }
+
+  /* where it does not open the page: the print's wall as before, 422 px */
+  .hero:not([data-clear-header]) .wall {
+    min-block-size: 26.375rem;
+  }
+
+  .wall .tile,
+  .hero[data-clear-header] .wall .tile {
+    --print-stage-inset: var(--space-6) 18%;
+  }
+}
+
+/* a tablet: the words' column at the desktop's measure, and a step more air than a phone */
+@media (min-width: 48rem) and (max-width: 56.25rem) {
+  .block {
+    max-inline-size: 26.875rem;
+    padding-block: var(--space-9);
+  }
+
+  .wall .tile,
+  .hero[data-clear-header] .wall .tile {
+    --print-stage-inset: var(--space-8) 22%;
+  }
+}
