@@ -20,6 +20,13 @@
     box-shadow var(--dur-in) var(--ease);
 }
 
+/* The drawer lives in the header, so it stacks at the header's level: while it is open the header
+   rises over the chat launcher (900), so the launcher stays behind the open menu (the owner,
+   2026-12-09). */
+.header:has(.drawer) {
+  z-index: 9999;
+}
+
 /* Over the home's hero (the UI/UX revision of 2026-12-08, a trial): clear, with no hairline, while
    the page rests at its top, the hero's warm and white showing through; the page's first header's
    height of scroll brings the white and the hairline back, and they stay. Tied to the scroll in
