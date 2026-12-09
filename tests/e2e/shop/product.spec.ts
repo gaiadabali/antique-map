@@ -1,6 +1,6 @@
 /**
  * The shop product page (6.1.c; ticket 6qa-r3 point 2): at 390 px a seeded product with variants
- * loads, the variant picker changes the variant and its price, Add to bag works against the real
+ * loads, the variant picker changes the variant and its price, Add to cart works against the real
  * bag (`addToBagAction`), and the zero-stock product's add button is disabled and a forced post of
  * the same action is refused. Axe is clean at 390 and 1280 px on both a variant product and the
  * zero-stock product. No `data-testid` is added to product code — every locator is a real role or
@@ -36,7 +36,7 @@ async function shoot(page: Page, name: string) {
 }
 
 /**
- * Clicks the real "Add to bag" button on `slug`'s own page, in a throwaway browser context the
+ * Clicks the real "Add to cart" button on `slug`'s own page, in a throwaway browser context the
  * test closes right after — so the click's real, successful add never touches the calling test's
  * own bag — and returns the exact POST it sent: the request Next's client runtime makes for a
  * `useActionState` form action (a `Next-Action` header naming the function, a multipart body of
@@ -56,7 +56,7 @@ async function captureAddToBagRequest(
     capturePage.waitForRequest(
       (req) => req.method() === 'POST' && req.headers()['next-action'] !== undefined,
     ),
-    capturePage.getByRole('button', { name: 'Add to bag' }).click(),
+    capturePage.getByRole('button', { name: 'Add to cart' }).click(),
   ])
   const url = addRequest.url()
   const headers = addRequest.headers()
@@ -102,11 +102,11 @@ test.describe('Shop product page (6.1.c)', () => {
     const finishes = candidates.withVariants.variantLabels.every((l) => /mounted|framed/i.test(l))
     await expect(page.locator('[id$="-legend"]')).toContainText(finishes ? 'Option:' : 'Size:')
 
-    const priceBefore = await page.locator(PRICE).textContent()
+    const priceBefore = await page.locator(PRICE).first().textContent()
     await second.check()
     await expect(second).toBeChecked()
     await expect(first).not.toBeChecked()
-    const priceAfter = await page.locator(PRICE).textContent()
+    const priceAfter = await page.locator(PRICE).first().textContent()
     expect(priceAfter, 'the price text changes with the chosen variant').not.toBe(priceBefore)
 
     await shoot(page, 'product-variants-390')
@@ -121,7 +121,45 @@ test.describe('Shop product page (6.1.c)', () => {
     await axeClean(page, 'product with variants, 1280px')
   })
 
-  test('Add to bag works: choosing a variant and pressing Add to bag adds it, and pressing again raises its quantity to 2', async ({
+  test('"About this product" sits under the price, folded behind Read more; the rail under the page shows more prints', async ({
+    page,
+  }) => {
+    // The UI/UX revision of 2026-12-07 (About under the price, more prints under the page) and the
+    // owner's feedback of 2026-12-08 (a long text folded behind Read more).
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 844 })
+      const slug = candidates.withVariants.slug
+      await page.goto(`/product/${slug}`)
+      const about = page.locator('#product-about')
+      if ((await about.count()) > 0) {
+        // In the details' column, above Add to cart.
+        const aboutBox = await about.boundingBox()
+        const addBox = await page
+          .getByRole('button', { name: /add to cart/i })
+          .first()
+          .boundingBox()
+        if (width > 900) expect(aboutBox!.y).toBeLessThan(addBox!.y)
+        const more = page.getByRole('button', { name: 'Read more' })
+        if ((await more.count()) > 0) {
+          await more.click()
+          await expect(page.getByRole('button', { name: 'Read less' })).toHaveAttribute(
+            'aria-expanded',
+            'true',
+          )
+        }
+      }
+      // "More Mounted Art Prints", or "More prints" for a product without a collection.
+      const rail = page.getByRole('heading', { name: /^More / })
+      await expect(rail).toBeVisible()
+      const cards = rail.locator('xpath=ancestor::section[1]').locator('a[href*="/product/"]')
+      expect(await cards.count()).toBeGreaterThan(0)
+      await expect(cards.and(page.locator(`[href$="/product/${slug}"]`))).toHaveCount(0)
+      await shoot(page, `product-more-${width}`)
+    }
+    await axeClean(page, 'product with more prints, 1280px')
+  })
+
+  test('Add to cart works: choosing a variant and pressing Add to cart adds it, and pressing again raises its quantity to 2', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
@@ -132,8 +170,8 @@ test.describe('Shop product page (6.1.c)', () => {
     await variant.check()
     await expect(variant).toBeChecked()
 
-    const addButton = page.getByRole('button', { name: 'Add to bag' })
-    const addedStatus = page.getByRole('status').filter({ hasText: 'Added to your bag.' })
+    const addButton = page.getByRole('button', { name: 'Add to cart' })
+    const addedStatus = page.getByRole('status').filter({ hasText: 'Added to your cart.' })
 
     await expect(addButton).toBeEnabled()
     await addButton.click()
@@ -141,7 +179,7 @@ test.describe('Shop product page (6.1.c)', () => {
 
     await shoot(page, 'product-added-bag-390')
 
-    await page.goto('/bag')
+    await page.goto('/cart')
     const line = page.getByRole('listitem').filter({ hasText: variantLabel })
     await expect(line).toBeVisible()
     await expect(line.getByRole('group', { name: 'Quantity' })).toContainText('1')
@@ -154,7 +192,7 @@ test.describe('Shop product page (6.1.c)', () => {
     await addButton.click()
     await expect(addedStatus).toBeVisible()
 
-    await page.goto('/bag')
+    await page.goto('/cart')
     await expect(page.getByRole('listitem').filter({ hasText: variantLabel })).toHaveCount(1)
     await expect(line.getByRole('group', { name: 'Quantity' })).toContainText('2')
   })
@@ -200,8 +238,21 @@ test.describe('Shop product page (6.1.c)', () => {
       'the forced post reaches the action (refused by outcome, not a transport error)',
     ).toBeTruthy()
 
-    await page.goto('/bag')
-    await expect(page.getByText('Your bag is empty')).toBeVisible()
+    await page.goto('/cart')
+    await expect(page.getByText('Your cart is empty')).toBeVisible()
+    // The empty cart's words sit centred in the page (the owner, 2026-12-09).
+    const width = page.viewportSize()!.width
+    const back = (await page
+      .getByRole('main')
+      .getByRole('link', { name: /start browsing/i })
+      .boundingBox())!
+    expect(Math.abs(back.x + back.width / 2 - width / 2), 'the way back centred').toBeLessThan(4)
+    for (const part of [
+      page.getByRole('heading', { level: 1 }),
+      page.getByText('Your cart is empty'),
+    ]) {
+      expect(await part.evaluate((el) => getComputedStyle(el).textAlign)).toBe('center')
+    }
   })
 
   test('axe is clean on the out-of-stock product at 1280 px', async ({ page }) => {

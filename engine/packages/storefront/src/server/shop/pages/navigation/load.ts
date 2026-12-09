@@ -48,6 +48,8 @@ export type ShopNavigationVM = {
   readonly columns: readonly { readonly title: string; readonly links: readonly NavLink[] }[]
   readonly legal: readonly NavLink[]
   readonly copyright: string | null
+  /** The title over the footer's contact details; `null` draws the shell's own word. */
+  readonly contactTitle: string | null
   readonly galleryLinkLabel: string | null
   /** The owner's logo files' public addresses, or `null` for the built-in logo. */
   readonly logo: { readonly light: string | null; readonly dark: string | null }
@@ -59,6 +61,7 @@ export const EMPTY_NAVIGATION: ShopNavigationVM = {
   columns: [],
   legal: [],
   copyright: null,
+  contactTitle: null,
   galleryLinkLabel: null,
   logo: { light: null, dark: null },
 }
@@ -162,7 +165,13 @@ export async function queryShopNavigation(
       overrideAccess: true,
       depth: 0,
       locale,
-      select: { footerColumns: true, legalLinks: true, copyright: true, galleryLinkLabel: true },
+      select: {
+        footerColumns: true,
+        contactTitle: true,
+        legalLinks: true,
+        copyright: true,
+        galleryLinkLabel: true,
+      },
     }),
   ])
   const doc = { ...(footer as unknown as Row), ...(header as unknown as Row) }
@@ -191,6 +200,7 @@ export async function queryShopNavigation(
     }),
     legal: legalLinksOf(doc.legalLinks, targets, href),
     copyright: text(doc.copyright),
+    contactTitle: text(doc.contactTitle),
     galleryLinkLabel: text(doc.galleryLinkLabel),
     logo,
   }

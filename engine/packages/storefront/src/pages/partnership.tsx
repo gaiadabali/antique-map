@@ -6,8 +6,8 @@
  * (`sites/shop/partnership/enquiry-sections`).
  *
  * The partners' sign-in is not promoted (TASKS.md 28.2, the owner's F3: no retailer sign-up on the
- * page): a link to it (`#signin`) is left out of every section, while the sign-in itself stays
- * where the page places it, at its foot, for the existing accounts.
+ * page): a link to it (`#signin`) is left out of every section. Since 2026-12-08 the page carries
+ * no sign-in box either (the owner's feedback); the block stays in the page builder.
  */
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'

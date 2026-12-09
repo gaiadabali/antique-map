@@ -60,6 +60,13 @@ export type RelatedWorkVM = {
 }
 
 /** A product page's data. */
+/** A product's own sharing words and picture, each `null` when left empty (`./share`). */
+export type ProductShareVM = {
+  readonly title: string | null
+  readonly description: string | null
+  readonly image: CatalogueImage | null
+}
+
 export type ProductVM = {
   readonly id: number
   readonly slug: string
@@ -77,6 +84,8 @@ export type ProductVM = {
   readonly originalStockNumber: string | null
   /** Whether the product — or the chosen variant, in the picker — can be bought today. */
   readonly available: boolean
+  /** What a link to the product shares, where the owner set it. */
+  readonly share?: ProductShareVM
 }
 
 /** One page of a listing, its pagination and its sort already canonical. */

@@ -54,6 +54,29 @@ describe('a byte range', () => {
   })
 })
 
+describe('GET /api/x/media/{filename}', () => {
+  it('looks a file up by its own name, or by the older id', async () => {
+    const asked: Array<number | string> = []
+    const route = mediaRoute(async () => ({
+      publicMediaFileFor: async (key) => {
+        asked.push(key)
+        return fileOf('pdf')
+      },
+    }))
+    const at = (segment: string) =>
+      route(new Request(`http://shop.localhost/api/x/media/${segment}`), {
+        params: Promise.resolve({ id: segment }),
+      })
+    expect((await at('mapping-bali-in-the-eighteenth-century.pdf')).status).toBe(200)
+    expect((await at('42')).status).toBe(200)
+    expect(asked).toEqual(['mapping-bali-in-the-eighteenth-century.pdf', 42])
+    for (const bad of ['notes.txt', '..%2Fsecret.pdf', '.hidden.pdf', 'a%2Fb.pdf', '%E0%A4']) {
+      expect((await at(bad)).status).toBe(404)
+    }
+    expect(asked).toHaveLength(2)
+  })
+})
+
 describe('GET /api/x/media/{id}', () => {
   it('serves a PDF inline, sandboxed, with its stored type and nosniff', async () => {
     const response = await get(fileOf('pdf'))

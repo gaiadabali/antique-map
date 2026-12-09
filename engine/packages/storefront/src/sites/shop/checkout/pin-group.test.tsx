@@ -1,6 +1,6 @@
 /**
- * `PinGroup` (6-followup-4 #2): `lat`/`lng` are hidden fields, so `state.fields` naming them alone
- * marks no visible field — the invalid-pin message has to show on the group itself.
+ * `PinGroup` (6-followup-4 #2; since 2026-12-08 the link choice alone): a refused pin marks the
+ * group invalid, with no message (the owner's feedback of 2026-12-09).
  */
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -8,11 +8,7 @@ import { describe, expect, it } from 'vitest'
 import { PinGroup } from './pin-group'
 
 const labels = {
-  useLocation: 'Use my location',
-  pasteLink: 'Or paste a Google Maps link',
-  latLng: 'Or type latitude and longitude',
-  latitude: 'Latitude',
-  longitude: 'Longitude',
+  pasteLink: 'Paste a Google Maps link',
   search: 'Search',
 }
 
@@ -20,7 +16,6 @@ const render = (invalid: boolean) =>
   renderToStaticMarkup(
     <PinGroup
       title="Pin your delivery spot on the map"
-      invalidMessage="That pin does not look right — drop it again inside Indonesia."
       invalid={invalid}
       browserKey={null}
       labels={labels}
@@ -32,18 +27,23 @@ const render = (invalid: boolean) =>
 
 describe('an invalid pin is shown on the pin group', () => {
   it('shows nothing extra when the pin is not refused', () => {
-    const html = render(false)
-    expect(html).not.toContain('That pin does not look right')
-    expect(html).not.toMatch(/aria-invalid="true"/)
+    expect(render(false)).not.toMatch(/aria-invalid="true"/)
   })
 
-  it('marks the group invalid and shows the lexicon message when the pin is refused', () => {
+  it('marks the group invalid, without a message, when the pin is refused', () => {
     const html = render(true)
-    expect(html).toContain('That pin does not look right — drop it again inside Indonesia.')
     expect(html).toMatch(/role="group"[^>]*aria-invalid="true"/)
-    expect(html).toContain('role="alert"')
-    // The fallback lat/lng inputs are marked invalid and described by the message too.
-    expect(html).toMatch(/aria-label="Latitude"[^>]*aria-invalid="true"/)
-    expect(html).toMatch(/aria-label="Longitude"[^>]*aria-invalid="true"/)
+    expect(html).not.toContain('role="alert"')
+    expect(html).not.toContain('We need your delivery spot')
+  })
+})
+
+describe('without a map key', () => {
+  it('offers the pasted link alone: no typed coordinates, no "use my location"', () => {
+    const html = render(false)
+    expect(html).not.toContain('Search')
+    expect(html).toContain('Paste a Google Maps link')
+    expect(html).not.toContain('Use my location')
+    expect(html).not.toMatch(/Latitude|Longitude/)
   })
 })

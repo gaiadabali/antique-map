@@ -8,11 +8,13 @@ export {
   productEditorial,
   search,
   type ListingOptions,
+  type SearchListingVM,
 } from './catalogue'
 export type { ListingSort } from './queries'
 export { getCategories, getCategoryId, getProduct, listProducts, productsByIds } from './queries'
 export { getRelatedWork } from './related-work'
-export { searchProductIds } from './search'
+export { searchMatches, searchProductIds, type SearchMatch } from './search'
+export { markParts, type SearchHitVM } from './search-hits'
 export type {
   CatalogueImage,
   CategoryVM,

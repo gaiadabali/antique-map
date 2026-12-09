@@ -1,8 +1,7 @@
 /**
- * The product page's fixed words in the visitor's language (TASKS.md 27.5.c): the delivery line
- * comes from `site-settings.shop.productPage`, which is localized — the Indonesian page shows the
- * Indonesian words (the setting's, or the lexicon's when it is empty), never the English setting by
- * fallback. The two signal lines ("300gsm cotton · archival inks", "Printed in our own workshop")
+ * The product page's fixed words in the visitor's language (TASKS.md 27.5.c): the page is in the
+ * visitor's language and shows no delivery line until the owner writes one in
+ * `site-settings.shop.productPage` (the owner's feedback of 2026-12-08). The two signal lines ("300gsm cotton · archival inks", "Printed in our own workshop")
  * are gone in both languages (the owner's feedback of 2026-11-19, TASKS.md 28.2). At 390 and
  * 1280 px.
  */
@@ -15,17 +14,14 @@ const API = `http://127.0.0.1:${PORT}`
 const HOST = { Host: `shop.localhost:${PORT}` }
 const href = createHref(SITES.shop)
 
-const WORDS = {
-  en: { delivery: /Sent from the nearest store/ },
-  id: { delivery: /Dikirim dari toko terdekat/ },
-} as const
-
-/** The two signal lines the owner had removed, in both languages. */
+/** The lines the owner had removed, in both languages: the two signals and the delivery line. */
 const GONE = [
   /300gsm cotton · archival inks/i,
   /Printed in our own workshop/i,
   /Katun 300gsm · tinta arsip/i,
   /Dicetak di workshop kami sendiri/i,
+  /Sent from the nearest store/i,
+  /Dikirim dari toko terdekat/i,
 ]
 
 for (const width of [390, 1280] as const) {
@@ -43,10 +39,9 @@ for (const width of [390, 1280] as const) {
 
     for (const locale of ['id', 'en'] as const) {
       await page.goto(href('product', { slug }, locale))
-      const other = WORDS[locale === 'id' ? 'en' : 'id']
-      await expect(page.getByText(WORDS[locale].delivery)).toBeVisible()
-      await expect(page.getByText(other.delivery)).toHaveCount(0)
       const main = page.locator('main')
+      await expect(main.locator('h1').first()).toBeVisible()
+      await expect(page.locator('html')).toHaveAttribute('lang', locale)
       for (const line of GONE) await expect(main.getByText(line)).toHaveCount(0)
     }
   })

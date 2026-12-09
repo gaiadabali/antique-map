@@ -8,8 +8,8 @@
  * A server component: it reads the role and what Payload says the person may see
  * (`visibleEntities`) and each entry's label from the config, and hands plain data to the client
  * list (`./client.jsx`), which marks the current page. Folded or open, a group remembers what the
- * person chose (Payload's own nav preference). The language link and the laptop's open sidebar
- * (`../language-link.jsx`) stay at the foot. `.jsx`: see `../shared.jsx`'s header.
+ * person chose (Payload's own nav preference). The laptop's open sidebar (`../language-link.jsx`)
+ * stays at the foot. `.jsx`: see `../shared.jsx`'s header.
  *
  * Each CMS binds its plan in its own admin barrel — `AdminNav = (props) => PlannedNav({ ...props,
  * plan, today })` — so the import map names that CMS's component; `today` is the link above the

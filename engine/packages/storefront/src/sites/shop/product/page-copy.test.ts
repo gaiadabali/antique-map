@@ -33,11 +33,13 @@ describe('the delivery line', () => {
 })
 
 describe('the product page’s words', () => {
-  it('are the lexicon’s, with the figure from the settings, while the settings are empty', () => {
+  it('are the lexicon’s while the settings are empty — and no delivery line', () => {
     for (const locale of ['en', 'id'] as const) {
       const copy = productPageCopy(productText(locale), null, 750_000)
-      expect(RP(copy.delivery)).toContain('Rp 750.000')
-      expect(copy.delivery).not.toMatch(/500\.000|\{freeOver\}/)
+      // The owner's feedback of 2026-12-08: no delivery line until the owner writes one.
+      expect(copy.delivery).toBe('')
+      const unset = { deliveryLine: null, finishHelpLabel: null, finishHelp: null }
+      expect(productPageCopy(productText(locale), unset, 0).delivery).toBe('')
       expect(copy).not.toHaveProperty('signals')
       expect(copy.finishHelp.label).not.toBe('')
     }

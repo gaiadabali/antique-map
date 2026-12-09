@@ -16,6 +16,17 @@ import * as migration_20261116_061814_media_label from './20261116_061814_media_
 import * as migration_20261119_073601_feedback_data from './20261119_073601_feedback_data'
 import * as migration_20261123_082412_maps_url from './20261123_082412_maps_url'
 import * as migration_20261124_030215_drop_unused_shop_settings from './20261124_030215_drop_unused_shop_settings'
+import * as migration_20261207_024216_activity_log from './20261207_024216_activity_log'
+import * as migration_20261207_034432_shop_link_sections from './20261207_034432_shop_link_sections'
+import * as migration_20261208_015247_tracking_snippets from './20261208_015247_tracking_snippets'
+import * as migration_20261208_022107_story_pictures from './20261208_022107_story_pictures'
+import * as migration_20261208_031500_delivery_line_copy from './20261208_031500_delivery_line_copy'
+import * as migration_20261208_074420_product_share_image from './20261208_074420_product_share_image'
+import * as migration_20261208_074835_pages_site_default from './20261208_074835_pages_site_default'
+import * as migration_20261208_075449_seo_focus_keyword from './20261208_075449_seo_focus_keyword'
+import * as migration_20261208_082124_category_seo from './20261208_082124_category_seo'
+import * as migration_20261208_082450_partnership_without_sign_in from './20261208_082450_partnership_without_sign_in'
+import * as migration_20261209_062831_newsletter_mailchimp from './20261209_062831_newsletter_mailchimp'
 
 export const migrations = [
   {
@@ -107,5 +118,60 @@ export const migrations = [
     up: migration_20261124_030215_drop_unused_shop_settings.up,
     down: migration_20261124_030215_drop_unused_shop_settings.down,
     name: '20261124_030215_drop_unused_shop_settings',
+  },
+  {
+    up: migration_20261207_024216_activity_log.up,
+    down: migration_20261207_024216_activity_log.down,
+    name: '20261207_024216_activity_log',
+  },
+  {
+    up: migration_20261207_034432_shop_link_sections.up,
+    down: migration_20261207_034432_shop_link_sections.down,
+    name: '20261207_034432_shop_link_sections',
+  },
+  {
+    up: migration_20261208_015247_tracking_snippets.up,
+    down: migration_20261208_015247_tracking_snippets.down,
+    name: '20261208_015247_tracking_snippets',
+  },
+  {
+    up: migration_20261208_022107_story_pictures.up,
+    down: migration_20261208_022107_story_pictures.down,
+    name: '20261208_022107_story_pictures',
+  },
+  {
+    up: migration_20261208_031500_delivery_line_copy.up,
+    down: migration_20261208_031500_delivery_line_copy.down,
+    name: '20261208_031500_delivery_line_copy',
+  },
+  {
+    up: migration_20261208_074420_product_share_image.up,
+    down: migration_20261208_074420_product_share_image.down,
+    name: '20261208_074420_product_share_image',
+  },
+  {
+    up: migration_20261208_074835_pages_site_default.up,
+    down: migration_20261208_074835_pages_site_default.down,
+    name: '20261208_074835_pages_site_default',
+  },
+  {
+    up: migration_20261208_075449_seo_focus_keyword.up,
+    down: migration_20261208_075449_seo_focus_keyword.down,
+    name: '20261208_075449_seo_focus_keyword',
+  },
+  {
+    up: migration_20261208_082124_category_seo.up,
+    down: migration_20261208_082124_category_seo.down,
+    name: '20261208_082124_category_seo',
+  },
+  {
+    up: migration_20261208_082450_partnership_without_sign_in.up,
+    down: migration_20261208_082450_partnership_without_sign_in.down,
+    name: '20261208_082450_partnership_without_sign_in',
+  },
+  {
+    up: migration_20261209_062831_newsletter_mailchimp.up,
+    down: migration_20261209_062831_newsletter_mailchimp.down,
+    name: '20261209_062831_newsletter_mailchimp',
   },
 ]

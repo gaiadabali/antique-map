@@ -31,7 +31,7 @@ async function sellableSlug(request: APIRequestContext): Promise<string> {
   const res = await request.get(`${SHOP}/product/${PRODUCT}`)
   expect(res.status(), `the product ${PRODUCT}`).toBe(200)
   const html = await res.text()
-  expect(html.includes('Add to bag') && !/addButton"[^>]*disabled/.test(html), 'sellable').toBe(
+  expect(html.includes('Add to cart') && !/addButton"[^>]*disabled/.test(html), 'sellable').toBe(
     true,
   )
   return PRODUCT
@@ -69,7 +69,7 @@ test.describe.serial('shop: buy → fulfil → track', () => {
   let number = ''
   let email = ''
 
-  test('add to bag, check out with a Bali pin, place the order', async ({
+  test('add to cart, check out with a Bali pin, place the order', async ({
     page,
     request,
   }, info) => {
@@ -77,9 +77,9 @@ test.describe.serial('shop: buy → fulfil → track', () => {
     const slug = await sellableSlug(request)
     const product = await page.goto(`${SHOP}/product/${slug}`)
     expect(product?.status()).toBe(200)
-    await page.getByRole('button', { name: 'Add to bag' }).click()
-    await expect(page.getByText('Added to your bag.')).toBeVisible()
-    await page.goto(`${SHOP}/bag`)
+    await page.getByRole('button', { name: 'Add to cart' }).click()
+    await expect(page.getByText('Added to your cart.')).toBeVisible()
+    await page.goto(`${SHOP}/cart`)
     await expect(page.locator('main').getByRole('listitem')).toHaveCount(1)
     await shoot(page, info, 'shop-1-bag')
 
@@ -89,16 +89,22 @@ test.describe.serial('shop: buy → fulfil → track', () => {
       [/full name/i, REHEARSAL_NAME],
       [/whatsapp/i, '0812 0000 1030'],
       [/email/i, email],
-      [/address/i, 'REHEARSAL 10.3 - Jl. Teuku Umar, Denpasar (launch rehearsal, ignore)'],
+      [
+        /notes for the driver/i,
+        'REHEARSAL 10.3 - Jl. Teuku Umar, Denpasar (launch rehearsal, ignore)',
+      ],
     ]
     await expect(async () => {
       for (const [label, value] of fields) await page.getByLabel(label).fill(value)
       await page.waitForTimeout(750)
       for (const [label, value] of fields) await expect(page.getByLabel(label)).toHaveValue(value)
     }).toPass({ timeout: 20_000 })
-    const pin = page.locator('input[inputmode="decimal"]')
-    await pin.nth(0).fill(String(PIN.lat))
-    await pin.nth(1).fill(String(PIN.lng))
+    // The pin by a pasted Google Maps link (no Maps key needed; no typed coordinates since 2026-12-08).
+    // The choice shows only when the address can be searched (a server Maps key).
+    const linkChoice = page.getByRole('radio', { name: 'Google Maps link' })
+    if ((await linkChoice.count()) > 0) await linkChoice.check()
+    await page.locator('#map-link').fill(`https://www.google.com/maps/@${PIN.lat},${PIN.lng},17z`)
+    await page.locator('#map-link').blur()
     await expect(page.locator('input[type="hidden"][name="lat"]')).toHaveValue(String(PIN.lat))
     await expect(page.locator('input[type="hidden"][name="lng"]')).toHaveValue(String(PIN.lng))
     await shoot(page, info, 'shop-2-checkout')

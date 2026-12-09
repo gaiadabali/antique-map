@@ -20,6 +20,7 @@ import '@engine/ui/admin/panels.css'
 import config from '@engine/cms-shop/payload.config'
 import { handleServerFunctions, RootLayout } from '@payloadcms/next/layouts'
 import type { ServerFunctionClient } from 'payload'
+import { connection } from 'next/server'
 import type { ReactNode } from 'react'
 
 import { fontVariables } from '@engine/ui/fonts'
@@ -31,7 +32,17 @@ const serverFunction: ServerFunctionClient = async function (args) {
   return handleServerFunctions({ ...args, config, importMap })
 }
 
-export default function Layout({ children }: { readonly children: ReactNode }) {
+/**
+ * Payload's root layout checks the session (`initReq` reads the clock to expire it) apart from the
+ * page, so the page's own `connection()` does not cover it: the layout says so first, or Cache
+ * Components flags "new Date() while prerendering" on every admin screen. `instant = false` lets
+ * that `connection()` sit outside `<Suspense>`, as the sites' root layouts do: an admin screen is
+ * the signed-in person's, rendered per request, never a static shell.
+ */
+export const instant = false
+
+export default async function Layout({ children }: { readonly children: ReactNode }) {
+  await connection()
   return (
     <RootLayout
       config={config}

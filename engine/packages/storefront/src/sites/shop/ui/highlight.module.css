@@ -1,0 +1,15 @@
+/* A search's words in a result: on the warm band, in the text's own ink (the owner, 2026-12-09). */
+.mark {
+  padding-inline: 0.125rem;
+  background: var(--shop-warm);
+  color: inherit;
+}
+
+/* A result's excerpt: two lines at most, so the cards keep one height in the grid. */
+.excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}

@@ -1,7 +1,8 @@
 /**
  * The sidebar's plan (TASKS.md 27.6.b): every collection and global is offered exactly once (or
  * kept off the menu for a better door), under the group its own `admin.group` names; the shop's
- * work is five groups, then the folded technical records and the folded gallery; and each role is
+ * work is its groups, then the folded technical records — the gallery's antiques are off this
+ * admin's menu (2026-12-07); and each role is
  * offered what its access allows — a store user exactly Orders and Stock by store.
  */
 import { describe, expect, it } from 'vitest'
@@ -62,7 +63,7 @@ describe('the sidebar plan', () => {
     }
   })
 
-  it('is five shop groups, then the technical records and the gallery, both folded', () => {
+  it('is the shop’s groups, then the technical records, folded — no gallery', () => {
     expect(NAV_PLAN.map((s) => s.group)).toEqual([
       'content',
       'orders',
@@ -70,9 +71,8 @@ describe('the sidebar plan', () => {
       'stores',
       'settings',
       'technical',
-      'gallery',
     ])
-    expect(NAV_PLAN.filter((s) => s.folded).map((s) => s.group)).toEqual(['technical', 'gallery'])
+    expect(NAV_PLAN.filter((s) => s.folded).map((s) => s.group)).toEqual(['technical'])
   })
 
   it('offers a store user exactly their orders and their stock, and no home', () => {
@@ -82,14 +82,7 @@ describe('the sidebar plan', () => {
 
   it('offers an editor no leads, settings or technical records', () => {
     const menu = menuOf('editor')
-    expect(Object.keys(menu)).toEqual([
-      'Content',
-      'Orders',
-      'Catalogue',
-      'Stores',
-      'Settings',
-      'Indies Gallery — antiques',
-    ])
+    expect(Object.keys(menu)).toEqual(['Content', 'Orders', 'Catalogue', 'Stores', 'Settings'])
     expect(menu.Orders).toEqual(['/admin/orders'])
     expect(menu.Settings).toEqual(['/admin/collections/users'])
     expect(menu.Stores).toEqual(['/admin/collections/stores', '/admin/stock'])
@@ -122,16 +115,7 @@ describe('the sidebar plan', () => {
         '/admin/collections/redirects',
         '/admin/collections/order-notifications',
         '/admin/collections/payment-events',
-        '/admin/collections/events',
         '/admin/seeds',
-      ],
-      'Indies Gallery — antiques': [
-        '/admin/wall',
-        '/admin/collections/works',
-        '/admin/collections/makers',
-        '/admin/collections/places',
-        '/admin/collections/terms',
-        '/admin/collections/masters',
       ],
     })
   })
@@ -145,5 +129,16 @@ describe('the sidebar plan', () => {
     expect(isCurrent('/admin/orders', '/admin')).toBe(false)
     expect(isCurrent('/admin/orders/12', '/admin/orders')).toBe(true)
     expect(isCurrent('/admin/ordersx', '/admin/orders')).toBe(false)
+  })
+
+  it('marks the list an editor was opened from, and the screens that belong to an entry', () => {
+    expect(isCurrent('/admin/collections/pages/7', '/admin/collections/pages')).toBe(true)
+    expect(isCurrent('/admin/collections/pages/create', '/admin/collections/pages')).toBe(true)
+    expect(isCurrent('/admin/collections/leads/5', '/admin/leads')).toBe(true)
+    expect(isCurrent('/admin/collections/orders/5', '/admin/orders')).toBe(true)
+    expect(isCurrent('/admin/collections/stock-levels/9', '/admin/stock')).toBe(true)
+    expect(isCurrent('/admin/staff/new', '/admin/collections/users')).toBe(true)
+    expect(isCurrent('/admin/stock-import', '/admin/stock')).toBe(false)
+    expect(isCurrent('/admin/collections/leadsx', '/admin/leads')).toBe(false)
   })
 })

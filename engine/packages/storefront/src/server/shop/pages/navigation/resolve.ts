@@ -1,6 +1,8 @@
 /**
  * The header's and footer's links and announcement (`shop-header`, `shop-footer`) as the site
- * draws them (TASKS.md 27.5.c) — pure, so a test drives it with plain rows. A link names a shop page, a category, a product or a web address
+ * draws them (TASKS.md 27.5.c) — pure, so a test drives it with plain rows. A link names a part of
+ * the shop (all products, the collections, the stores…), a shop page, a category, a product or a
+ * web address
  * (`@engine/cms` `globals/shop-links`); the site makes its address in the visitor's
  * language from what the public reads found. A link whose target is missing — a page unpublished,
  * a product deleted, an address that is not one — is dropped: never a broken `href`.
@@ -30,6 +32,8 @@ export type LinkTargets = {
 
 /** How the shop's addresses are made in the visitor's language. */
 export type ShopHref = {
+  /** One of the shop's own parts (`SHOP_SECTIONS`), or `null` for a name it does not have. */
+  section(name: string): string | null
   page(slug: string): string
   category(slug: string): string
   product(slug: string): string
@@ -58,6 +62,10 @@ export function targetOf(
 ): { href: string; external: boolean; pageTitle?: string } | null {
   const row = (link ?? {}) as Row
   switch (row.target) {
+    case 'section': {
+      const at = typeof row.section === 'string' ? href.section(row.section) : null
+      return at === null ? null : { href: at, external: false }
+    }
     case 'page': {
       const id = idOf(row.page)
       const page = id === null ? undefined : targets.pages.get(id)
@@ -177,7 +185,17 @@ export function shopHrefOf(
   locale: SiteLocale,
 ): ShopHref {
   const NAMED = new Set(['home', 'partnership', 'stores'])
+  // The shop's own parts a link may open (`@engine/cms-shop` `globals/shop-links` SHOP_SECTIONS).
+  const SECTIONS = new Set(['browse', 'collection', 'stores', 'partnership', 'search', 'tracking'])
   return {
+    section: (name) =>
+      name === 'home'
+        ? href('home', {}, locale)
+        : name === 'articles'
+          ? href('page', { slug: 'articles' }, locale)
+          : SECTIONS.has(name)
+            ? href(name, {}, locale)
+            : null,
     page: (slug) => (NAMED.has(slug) ? href(slug, {}, locale) : href('page', { slug }, locale)),
     category: (slug) => href('collection', { slug }, locale),
     product: (slug) => href('product', { slug }, locale),

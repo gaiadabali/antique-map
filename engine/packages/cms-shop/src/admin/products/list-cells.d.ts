@@ -2,6 +2,7 @@
 export type ProductCellProps = {
   readonly cellData?: unknown
   readonly rowData?: { readonly id?: number | string }
+  readonly collectionSlug?: string
   readonly payload?: unknown
   readonly i18n?: { readonly language?: string }
 }

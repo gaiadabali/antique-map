@@ -27,8 +27,12 @@ import {
   type ListingFilter,
   type ListingSort,
 } from './queries'
-import { searchProductIds } from './search'
+import { searchMatches } from './search'
+import { searchHit, type SearchHitVM } from './search-hits'
 import type { CategoryVM, ListingVM, ProductVM, VariantVM } from './view-models'
+
+/** A search's page of cards, with where the words were found in each (by product id). */
+export type SearchListingVM = ListingVM & { readonly hits: Readonly<Record<string, SearchHitVM>> }
 
 /** The shop's listings' tag: a change any listing could show re-renders every one. */
 const CATALOGUE = catalogueTag('shop')
@@ -85,9 +89,20 @@ async function cachedSearch(options: { query: string; locale: 'en' | 'id'; sort?
   cacheLife('hours')
   cacheTags([CATALOGUE])
   const payload = await cms()
-  const ids = await searchProductIds(payload, options.query, options.locale)
-  if (ids.length === 0) return null
-  return productsByIds(payload, ids, options.sort)
+  const matches = await searchMatches(payload, options.query, options.locale)
+  if (matches.length === 0) return null
+  const listed = await productsByIds(
+    payload,
+    matches.map((match) => match.id),
+    options.sort,
+  )
+  // Where the words were found, for the cards on this page alone (keyed by id: cache-safe).
+  const shown = new Set(listed.items.map((item) => item.id))
+  const hits: Record<string, SearchHitVM> = {}
+  for (const match of matches) {
+    if (shown.has(match.id)) hits[String(match.id)] = searchHit(options.query, match)
+  }
+  return { ...listed, hits }
 }
 
 /**
@@ -98,10 +113,10 @@ export async function search(options: {
   query: string
   locale: 'en' | 'id'
   sort?: ListingSort
-}): Promise<ListingVM> {
+}): Promise<SearchListingVM> {
   const result = await cachedSearch(options)
   if (result === null) {
-    return { items: [], page: 1, pages: 1, total: 0, sort: options.sort ?? 'featured' }
+    return { items: [], page: 1, pages: 1, total: 0, sort: options.sort ?? 'featured', hits: {} }
   }
   await connection()
   const availability = await availabilityFor(
@@ -114,6 +129,7 @@ export async function search(options: {
     pages: result.pages,
     total: result.total,
     sort: options.sort ?? 'featured',
+    hits: result.hits,
   }
 }
 

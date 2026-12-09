@@ -33,7 +33,7 @@ test.describe('stock changes show without a product edit', () => {
     const saved = sql(
       `SELECT COALESCE(json_agg(json_build_object('id', id, 'q', quantity)), '[]') FROM stock_levels WHERE product_id = ${id}`,
     )
-    const add = page.getByRole('button', { name: 'Add to bag' })
+    const add = page.getByRole('button', { name: 'Add to cart' })
     const out = page.getByRole('button', { name: 'Out of stock' })
 
     await page.setViewportSize({ width: 390, height: 844 })

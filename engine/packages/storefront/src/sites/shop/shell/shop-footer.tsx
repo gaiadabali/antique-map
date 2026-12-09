@@ -112,7 +112,7 @@ export async function ShopFooter({ locale, logo, settings, nav, t }: Props) {
             </nav>
           )}
           <div className={styles.contact}>
-            <h2 className={styles.title}>{t('shell.contact')}</h2>
+            <h2 className={styles.title}>{nav.contactTitle ?? t('shell.contact')}</h2>
             {icons.length === 0 && lines.length === 0 ? (
               <p className={styles.line}>{t('shell.contactPlaceholder')}</p>
             ) : null}

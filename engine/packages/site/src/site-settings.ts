@@ -4,7 +4,8 @@
  * `site-settings` is owner-only: no public access. The shell's contact, hours and reply promise —
  * and, for the shop, the product page's fixed words and the free-delivery amount — are shown to
  * every visitor, so this loader reads them with `overrideAccess: true` and an explicit `select` of
- * only those public fields. It must never select internal fields such as `leadNotifyEmails` or the
+ * only those public fields (the shop's tracking snippets among them: they are written into every
+ * visitor's page). It must never select internal fields such as `leadNotifyEmails` or the
  * AI group. The result is tagged with `settingsTag(site)` (`@engine/cache`'s builder — a tag is
  * never written by hand) because it changes rarely and is safe to share between visitors; it is
  * read in the visitor's language (the cache key carries it).
@@ -21,6 +22,13 @@ import 'server-only'
 import type { SiteKey, SiteLocale } from '@engine/config/sites'
 import { cms } from '@engine/cms/instance'
 import { settingsTag } from '@engine/cache'
+import {
+  joinSnippets,
+  NO_SNIPPET,
+  trackingSnippet,
+  type SnippetScript,
+  type TrackingSnippet,
+} from '@engine/cms-core/fields'
 import { cacheLife, cacheTag } from 'next/cache'
 
 /** The product page's fixed words as the owner set them; `null` = the lexicon's. */
@@ -45,7 +53,11 @@ export type PublicSiteSettings = {
   /** The shop's alone: the product page's words and the free-delivery amount (whole rupiah). */
   productPage: ProductPageSettings | null
   freeOverIdr: number | null
+  /** The shop's tracking snippets, head's then body's, read again here; the gallery has none. */
+  tracking: TrackingSnippet
 }
+
+export type { SnippetScript, TrackingSnippet }
 
 const EMPTY: PublicSiteSettings = {
   contact: { whatsapp: null, email: null, phone: null },
@@ -55,6 +67,7 @@ const EMPTY: PublicSiteSettings = {
   social: null,
   productPage: null,
   freeOverIdr: null,
+  tracking: NO_SNIPPET,
 }
 
 const str = (value: unknown): string | null =>
@@ -102,7 +115,12 @@ async function readSettings(site: SiteKey, locale: SiteLocale): Promise<PublicSi
           replyPromise: true,
           hours: true,
           social: { platform: true, url: true },
-          ...(group === 'shop' ? { delivery: { freeOverIdr: true } } : { announcement: true }),
+          ...(group === 'shop'
+            ? {
+                delivery: { freeOverIdr: true },
+                tracking: { headSnippet: true, bodySnippet: true },
+              }
+            : { announcement: true }),
         },
       },
     }),
@@ -120,6 +138,7 @@ async function readSettings(site: SiteKey, locale: SiteLocale): Promise<PublicSi
     announcement?: string | null
     social?: { platform: string; url: string }[] | null
     delivery?: { freeOverIdr?: unknown } | null
+    tracking?: Record<string, unknown> | null
   }
   const freeOver = data.delivery?.freeOverIdr
   return {
@@ -137,6 +156,13 @@ async function readSettings(site: SiteKey, locale: SiteLocale): Promise<PublicSi
       typeof freeOver === 'number' && Number.isSafeInteger(freeOver) && freeOver > 0
         ? freeOver
         : null,
+    tracking:
+      group === 'shop'
+        ? joinSnippets(
+            trackingSnippet(data.tracking?.headSnippet),
+            trackingSnippet(data.tracking?.bodySnippet),
+          )
+        : NO_SNIPPET,
   }
 }
 

@@ -4,15 +4,17 @@
  * Partnership pages are the caller's first step (`@engine/storefront`'s page seed, which only the
  * app reaches); this runs everything after, in order:
  *
- * 1. the storefront vocabulary of 28.1 (`../vocabulary/storefront`: the four themes, published,
+ * 1. the header's menu, while it is empty (`./chrome`) — first, so it lands even where a later
+ *    step needs records this database lacks;
+ * 2. the storefront vocabulary of 28.1 (`../vocabulary/storefront`: the four themes, published,
  *    and the promotions' words), and the newsletter pop-up on with the preview's WhatsApp;
- * 2. product types and themes, then exactly seven best sellers (`./catalogue`);
- * 3. store regions and the two flagships (`./stores`);
- * 4. the Map of Bali Island 1724's four sizes and their stock (`./sizes`);
- * 5. two articles with their PDFs (`./articles`).
+ * 3. product types and themes, then exactly seven best sellers (`./catalogue`);
+ * 4. store regions and the two flagships (`./stores`);
+ * 5. the Map of Bali Island 1724's four sizes and their stock (`./sizes`);
+ * 6. two articles with their PDFs (`./articles`).
  *
- * It overwrites these sample fields wherever they differ and touches nothing else; a second run
- * finds everything in place and writes nothing. Only the shop's records: the gallery's are never
+ * It overwrites these sample fields wherever they differ — except the header menu, written only
+ * while empty — and touches nothing else; a second run finds everything in place and writes nothing. Only the shop's records: the gallery's are never
  * read. Never on the live site — the caller (the admin's seed runner) refuses production.
  */
 import type { Payload, RequestContext } from 'payload'
@@ -20,12 +22,14 @@ import type { Payload, RequestContext } from 'payload'
 import { reqOf } from '../req'
 import { renderStorefront, seedStorefront } from '../vocabulary/storefront'
 import { seedArticles } from './articles'
+import { seedShopChrome } from './chrome'
 import { seedBestSellers, seedProductTypes } from './catalogue'
 import { seedSizes } from './sizes'
 import { seedPreviewSettings, seedStoreRegions } from './stores'
 import type { Step } from './shared'
 
 export { PREVIEW_ARTICLES } from './articles'
+export { SHOP_MENU } from './chrome'
 export { BEST_SELLER_COUNT, BEST_SELLER_FIRST, PRINTS, SUBJECT_CATEGORIES } from './catalogue'
 export { SIZES, SIZED_PRODUCT } from './sizes'
 export { PREVIEW_WHATSAPP, regionOf } from './stores'
@@ -37,6 +41,8 @@ export async function seedClientPreview(
 ): Promise<string[]> {
   const step: Step = { payload, context: options.context }
   const lines: string[] = []
+  const chrome = await seedShopChrome(step)
+  lines.push(`header menu (also the footer's links) ${chrome.header ? 'written' : 'kept'}`)
   const storefront = await seedStorefront(payload, reqOf(payload, 'en', options.context), {
     publish: true,
   })

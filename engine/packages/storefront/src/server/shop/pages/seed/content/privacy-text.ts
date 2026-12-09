@@ -47,7 +47,7 @@ const EN: PrivacyText = {
     {
       title: 'Cookies',
       paragraphs: [
-        'We use only the cookies the site needs: to remember your bag, to keep partners signed in, and to protect forms from abuse. We do not use advertising cookies. A small note in your browser also remembers that you have already seen the newsletter pop-up.',
+        'We use only the cookies the site needs: to remember your cart, to keep partners signed in, and to protect forms from abuse. We do not use advertising cookies. A small note in your browser also remembers that you have already seen the newsletter pop-up.',
       ],
     },
     {

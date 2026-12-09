@@ -34,6 +34,7 @@
     "./fulfilment": "./src/shop/fulfilment/index.ts",
     "./fulfilment/staff-routes": "./src/shop/fulfilment/staff-routes.ts",
     "./notify": "./src/shop/notify/index.ts",
+    "./newsletter": "./src/shop/newsletter/index.ts",
     "./payments/http/ports": "./src/shop/payments/http/ports.ts",
     "./collections/pages": "./src/collections/pages/index.ts",
     "./collections/partners/partner-password": "./src/collections/partners/partner-password.ts",

@@ -109,24 +109,31 @@ export async function placePaidOrder(page: Page, info: TestInfo, tag: string): P
   const slug = dps004Slug()
   await page.context().clearCookies()
   await page.goto(`${SHOP}/product/${slug}`)
-  await page.getByRole('button', { name: 'Add to bag' }).click()
-  await expect(page.getByText('Added to your bag.')).toBeVisible()
+  await page.getByRole('button', { name: 'Add to cart' }).click()
+  await expect(page.getByText('Added to your cart.')).toBeVisible()
   await page.goto(`${SHOP}/checkout`)
   await page.waitForLoadState('networkidle')
   const fields: [RegExp, string][] = [
     [/full name/i, `${MARK} ${tag}`],
     [/whatsapp/i, '0812 0000 1040'],
     [/email/i, `rehearsal-10-4.${tag}.${widthOf(info)}.${RUN}@example.test`],
-    [/address/i, 'REHEARSAL 10.4 - Jl. Teuku Umar, Denpasar (human-pace test, ignore)'],
+    [
+      /notes for the driver/i,
+      'REHEARSAL 10.4 - Jl. Teuku Umar, Denpasar (human-pace test, ignore)',
+    ],
   ]
   await expect(async () => {
     for (const [label, value] of fields) await page.getByLabel(label).fill(value)
     await page.waitForTimeout(750)
     for (const [label, value] of fields) await expect(page.getByLabel(label)).toHaveValue(value)
   }).toPass({ timeout: 20_000 })
-  const pin = page.locator('input[inputmode="decimal"]')
-  await pin.nth(0).fill(String(PIN.lat))
-  await pin.nth(1).fill(String(PIN.lng))
+  // The pin by a pasted Google Maps link (no Maps key needed; no typed coordinates since 2026-12-08).
+  // The choice shows only when the address can be searched (a server Maps key).
+  const linkChoice = page.getByRole('radio', { name: 'Google Maps link' })
+  if ((await linkChoice.count()) > 0) await linkChoice.check()
+  await page.locator('#map-link').fill(`https://www.google.com/maps/@${PIN.lat},${PIN.lng},17z`)
+  await page.locator('#map-link').blur()
+  await expect(page.locator('input[type="hidden"][name="lat"]')).toHaveValue(String(PIN.lat))
   await page.getByRole('button', { name: 'Continue to payment' }).click()
   await expect(page).toHaveURL(/\/order\//)
   const token = decodeURIComponent(new URL(page.url()).pathname.split('/').pop() ?? '')

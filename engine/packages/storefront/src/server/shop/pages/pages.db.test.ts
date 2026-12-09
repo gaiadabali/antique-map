@@ -162,6 +162,7 @@ describe.skipIf(!server)(
         [
           'announcement',
           'columns',
+          'contactTitle',
           'copyright',
           'galleryLinkLabel',
           'legal',

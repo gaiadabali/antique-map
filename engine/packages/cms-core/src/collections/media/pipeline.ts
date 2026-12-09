@@ -92,7 +92,7 @@ export function isUpToDate(doc: Doc): boolean {
 }
 
 /** The cache tags of every work and product placing the image. */
-async function placingTags(payload: Payload, id: number | string): Promise<CacheTag[]> {
+export async function placingTags(payload: Payload, id: number | string): Promise<CacheTag[]> {
   const where = (path: string): Where => ({ [path]: { equals: id } })
   // A CMS without one of the two collections (the shop has no works) has nothing of it to expire.
   const holds = (slug: string) => !payload.collections || slug in payload.collections

@@ -32,6 +32,37 @@ const TARGETS: LinkTargets = {
   products: new Map([[20, 'orchid-tree-1863']]),
 }
 
+describe('a link to a part of the shop', () => {
+  it('opens that part in the visitor’s language, and nothing for a name the shop does not have', () => {
+    const rows = [
+      { label: 'Shop', target: 'section', section: 'browse' },
+      { label: 'Collections', target: 'section', section: 'collection' },
+      { label: 'Stores', target: 'section', section: 'stores' },
+      { label: 'Articles', target: 'section', section: 'articles' },
+      { label: 'Collaboration', target: 'section', section: 'partnership' },
+      { label: 'Track', target: 'section', section: 'tracking' },
+      { label: 'Home', target: 'section', section: 'home' },
+      { label: 'Odd', target: 'section', section: 'admin' },
+      { label: 'Empty', target: 'section' },
+    ]
+    for (const [locale, at] of [
+      ['en', en],
+      ['id', id],
+    ] as const) {
+      expect(linksOf(rows, TARGETS, at).map((link) => link.href)).toEqual([
+        href('browse', {}, locale),
+        href('collection', {}, locale),
+        href('stores', {}, locale),
+        href('page', { slug: 'articles' }, locale),
+        href('partnership', {}, locale),
+        href('tracking', {}, locale),
+        href('home', {}, locale),
+      ])
+    }
+    expect(linksOf(rows, TARGETS, id)[0]?.href.startsWith('/id')).toBe(true)
+  })
+})
+
 describe('a menu link', () => {
   it('resolves each kind of target to the shop’s address, in each language', () => {
     const rows = [

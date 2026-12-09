@@ -1,0 +1,78 @@
+/* A record's tabs (`./theme-record.css`): small labels on a hairline, the open one underlined in the
+   accent. Tabs inside a group or another tab stay inside its panel — Payload pulls every tabs field
+   out by the page's gutter, which only the record's own top tabs want — and never show the
+   browser's scrollbar: on a wide screen the tabs that do not fit wrap to a second line, on a phone
+   they slide sideways, the right edge fading while more lie beyond (the owner's note, 2026-12-08:
+   the shop's settings tabs ran past their panel under a thick scrollbar). Tokens only. */
+
+.tabs-field__tabs {
+  border-bottom: 1px solid var(--admin-hairline);
+  gap: calc(var(--base) * 1.2);
+}
+
+.tabs-field__tab-button {
+  opacity: 1;
+  font: var(--admin-text-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--admin-muted);
+  padding-block: calc(var(--base) * 0.5);
+  border-bottom: 2px solid transparent;
+  margin-block-end: -1px;
+}
+
+.tabs-field__tab-button:hover {
+  color: var(--admin-ink-strong);
+}
+
+.tabs-field__tab-button--active {
+  color: var(--admin-ink-strong);
+  border-bottom-color: var(--admin-accent);
+}
+
+.tabs-field__tab-button--active::after {
+  display: none;
+}
+
+.group-field .tabs-field,
+.tabs-field .tabs-field,
+.collapsible-field .tabs-field {
+  margin-inline: 0;
+}
+
+/* …and the gutter Payload gives back inside: the tab row's spacers and the fields' padding. */
+.group-field .tabs-field__content-wrap,
+.tabs-field .tabs-field .tabs-field__content-wrap,
+.collapsible-field .tabs-field__content-wrap {
+  padding-inline: 0;
+}
+
+.group-field .tabs-field__tabs::before,
+.group-field .tabs-field__tabs::after,
+.tabs-field .tabs-field .tabs-field__tabs::before,
+.tabs-field .tabs-field .tabs-field__tabs::after,
+.collapsible-field .tabs-field__tabs::before,
+.collapsible-field .tabs-field__tabs::after {
+  display: none;
+}
+
+.tabs-field__tabs-wrap {
+  scrollbar-width: none;
+}
+
+.tabs-field__tabs-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .tabs-field__tabs {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .tabs-field__tabs-wrap {
+    mask-image: linear-gradient(to right, var(--admin-ink) 85%, transparent);
+  }
+}

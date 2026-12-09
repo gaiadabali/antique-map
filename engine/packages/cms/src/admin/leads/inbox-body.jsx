@@ -16,14 +16,20 @@ import {
 import { firstLine, loadInboxLeads, loadStatusCounts, timeAgo } from './data'
 import { L, Notice, QuietLink, str } from '@engine/cms-core/admin/shared'
 
+/** The export of what the filter shows: the shop's leads, its kind, its status ("New" by default). */
+function exportHref(filter) {
+  const query = new globalThis.URLSearchParams({ site: 'shop', status: filter.status || 'new' })
+  if (filter.kind) query.set('kind', filter.kind)
+  return `/api/leads/export?${query}`
+}
+
 function FilterBar({ filter, counts, language }) {
   return (
     <form method="get" action="/admin/leads" className="ix-filter">
       <label className="ix-label">
         {L('filterSite', language)}
-        <select name="site" defaultValue={filter.site} className="ix-input">
-          <option value="">{L('filterAll', language)}</option>
-          <option value="gallery">Gallery</option>
+        {/* The Old East Indies admin's inbox is the shop's (the owner's call, 2026-12-07). */}
+        <select name="site" defaultValue="shop" className="ix-input">
           <option value="shop">Shop</option>
         </select>
       </label>
@@ -51,6 +57,15 @@ function FilterBar({ filter, counts, language }) {
       <button type="submit" className="ix-btn ix-btn--quiet">
         {L('filterApply', language)}
       </button>
+      {/* The leads this filter shows, as a spreadsheet (`@engine/cms-core/collections/leads/export`). */}
+      <a
+        className="ix-btn ix-btn--quiet"
+        href={exportHref(filter)}
+        download
+        title={L('exportCsvHint', language)}
+      >
+        {L('exportCsv', language)}
+      </a>
     </form>
   )
 }
@@ -90,7 +105,7 @@ function Pager({ page, totalPages, searchParams, language }) {
   if (totalPages <= 1) return null
   const query = (p) => {
     const pairs = [
-      ['site', str(searchParams.site)],
+      ['site', 'shop'],
       ['kind', str(searchParams.kind)],
       ['status', str(searchParams.status)],
       ['page', String(p)],
@@ -126,7 +141,7 @@ export async function LeadsInboxViewBody(props) {
   const payload = props.payload
   const searchParams = props.searchParams ?? {}
   const filter = {
-    site: str(searchParams.site),
+    site: 'shop',
     kind: str(searchParams.kind),
     status: str(searchParams.status),
     page: Number(str(searchParams.page)) || 1,

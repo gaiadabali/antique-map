@@ -32,6 +32,7 @@ import { contactIconLinks } from '../sites/shop/shell/contact-icons'
 import { ContactStrip, contactLinesOf } from '../sites/shop/shell/contact-strip'
 import { LocaleLinks, LocaleMenu } from '../sites/shop/shell/locale-menu'
 import { PreviewBar } from '../sites/shop/shell/preview-bar'
+import { TrackingTags } from '../sites/shop/shell/tracking-tags'
 import { ShopFooter } from '../sites/shop/shell/shop-footer'
 import { ShopHeaderSlot } from '../sites/shop/shell/shop-header-slot'
 import { shopOrigin, type ShellText } from './site'
@@ -81,7 +82,7 @@ export async function ShopShell({ shell, t, children }: Props) {
         icons={icons}
         newTab={newTab}
         menu={nav.menu}
-        contact={<ContactStrip contact={settings.contact} locale={locale} variant="menu" />}
+        contact={<ContactStrip contact={settings.contact} locale={locale} />}
         t={t}
       />
       <main id="main" className="site-main">
@@ -110,6 +111,8 @@ export async function ShopShell({ shell, t, children }: Props) {
         suggestions={suggestedStarts(chatText, 'shop')}
         contact={chatContact(settings.contact)}
       />
+      {/* The owner's tracking tags, when set (Site settings → Tracking). */}
+      <TrackingTags snippet={settings.tracking} />
     </ChatPageProvider>
   )
 }

@@ -1,6 +1,9 @@
 /* The admin's lists (TASKS.md 16): a title in Cormorant, the search and filters as one paper
    bar, the table a paper panel with hairline rows and small-caps headers, the first column the
-   record's link. On a phone the panel scrolls sideways inside itself, never the page. */
+   record's link. On a phone the panel scrolls sideways inside itself, never the page. The bar
+   ticked rows show is `./theme-selection.css`. */
+
+@import './theme-selection.css';
 
 .list-header {
   margin-block-end: calc(var(--base) * 0.8);
@@ -231,7 +234,7 @@
   font: var(--admin-text-small);
 }
 
-/* ---- empty, selection ------------------------------------------------------------------------- */
+/* ---- empty ------------------------------------------------------------------------- */
 
 .no-results {
   background: var(--admin-paper);
@@ -242,22 +245,10 @@
   color: var(--admin-muted);
 }
 
-.list-selection {
-  background: var(--admin-ink-strong);
-  color: var(--admin-paper);
-  border-radius: var(--admin-radius-control);
-}
-
 @media (max-width: 768px) {
   .table th,
   .table td {
     padding: calc(var(--base) * 0.6);
-  }
-
-  /* Payload sizes the fixed selection bar from its container; pin it to the screen's edges. */
-  .collection-list__list-selection {
-    inset-inline: 0;
-    inline-size: auto;
   }
 
   /* On a phone the title narrows so the next column shows: the panel scrolls for the rest. */

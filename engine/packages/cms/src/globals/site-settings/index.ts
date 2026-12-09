@@ -17,5 +17,15 @@ export { SITE_SETTINGS_ACCESS } from '@engine/cms-core/globals/site-settings'
 export const SiteSettings = siteSettingsGlobal({
   group: ADMIN_GROUPS.settings,
   invalidates: invalidateSettingsOnChange,
-  fields: [{ type: 'tabs', tabs: [galleryTab, shopTab] }],
+  // The shop's tab alone is shown (the owner's call, 2026-12-07: the Old East Indies admin shows the
+  // shop alone). The gallery's group keeps its data and its columns — its path is `gallery` in or
+  // out of a tab — hidden, for the gallery's staging site until the apps split (phase 26).
+  fields: [
+    // The shop's settings straight away, with no "Old East Indies" tab around them (2026-12-08).
+    ...shopTab.fields,
+    ...(galleryTab.fields.map((field) => ({
+      ...field,
+      admin: { ...field.admin, hidden: true },
+    })) as typeof galleryTab.fields),
+  ],
 })

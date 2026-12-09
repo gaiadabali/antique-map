@@ -77,12 +77,6 @@ a.category:hover {
   color: var(--color-text-muted);
 }
 
-.aboutText {
-  margin: var(--space-2) 0 0;
-  font: var(--shop-text-body);
-  white-space: pre-line;
-}
-
 /* More prints, where the story band was: the rail on the page's own 36 px margins, ruled at its
    head like the band before it. The rail's placeholder is ruled the same, so nothing moves. */
 .more {

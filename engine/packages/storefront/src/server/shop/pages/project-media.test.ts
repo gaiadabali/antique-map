@@ -51,6 +51,28 @@ describe('a page’s Video and PDF link blocks, projected', () => {
     })
   })
 
+  it('links a file by its own name when it has one the route serves', () => {
+    const [, link] = projectBlocks(
+      [
+        { id: 'v', blockType: 'video', video: { ...video, filename: 'the-press.mp4' } },
+        {
+          id: 'd',
+          blockType: 'documentLink',
+          document: { ...pdf, filename: 'the-golden-age-of-travel-posters-to-java.pdf' },
+        },
+      ],
+      href,
+    )
+    expect(link).toMatchObject({
+      document: { url: '/api/x/media/the-golden-age-of-travel-posters-to-java.pdf' },
+    })
+    const [odd] = projectBlocks(
+      [{ id: 'd', blockType: 'documentLink', document: { ...pdf, filename: 'price list.pdf' } }],
+      href,
+    )
+    expect(odd).toMatchObject({ document: { url: '/api/x/media/42' } })
+  })
+
   it('leaves out a block whose file is missing, of the wrong kind or untitled', () => {
     const blocks = projectBlocks(
       [

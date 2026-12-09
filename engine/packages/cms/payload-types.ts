@@ -90,6 +90,7 @@ export interface Config {
     users: User
     events: Event
     'payment-events': PaymentEvent
+    'activity-log': ActivityLog
     'payload-kv': PayloadKv
     'payload-locked-documents': PayloadLockedDocument
     'payload-preferences': PayloadPreference
@@ -124,6 +125,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>
     events: EventsSelect<false> | EventsSelect<true>
     'payment-events': PaymentEventsSelect<false> | PaymentEventsSelect<true>
+    'activity-log': ActivityLogSelect<false> | ActivityLogSelect<true>
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>
     'payload-locked-documents':
       PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>
@@ -911,11 +913,19 @@ export interface Product {
       }[]
     | null
   /**
-   * Optional. Left empty, the product’s name and description are used.
+   * Optional. Left empty, the product’s name, description and first photo are used.
    */
   seo?: {
+    /**
+     * The words people search to find this, e.g. “Bali map print”. The preview below checks it appears in the title, the description and the address. Not shown on the site.
+     */
+    focusKeyword?: string | null
     title?: string | null
     description?: string | null
+    /**
+     * Shown when the product is shared on WhatsApp, Facebook or X; best 1200 × 630. Left empty, the first photo is used.
+     */
+    image?: (number | null) | Media
   }
   /**
    * The address of its page. Made once from the name; renaming the record never changes it, so links keep working.
@@ -961,11 +971,19 @@ export interface Category {
    */
   image?: (number | null) | Media
   /**
-   * Optional. Left empty, the name and description are used.
+   * Optional. Left empty, the name, the short description and the cover picture are used.
    */
   seo?: {
+    /**
+     * The words people search to find this, e.g. “Bali map print”. The preview below checks it appears in the title, the description and the address. Not shown on the site.
+     */
+    focusKeyword?: string | null
     title?: string | null
     description?: string | null
+    /**
+     * Shown when the category is shared on WhatsApp, Facebook or X; best 1200 × 630. Left empty, the cover picture is used.
+     */
+    image?: (number | null) | Media
   }
   /**
    * The address of its page. Made once from the name; renaming the record never changes it, so links keep working.
@@ -1732,6 +1750,14 @@ export interface Page {
               anchor?: string | null
               url?: string | null
             }
+            /**
+             * Optional. Empty: one of the newest products’ prints.
+             */
+            firstImage?: (number | null) | Media
+            /**
+             * Optional. Empty: one of the newest products’ prints.
+             */
+            secondImage?: (number | null) | Media
             id?: string | null
             blockName?: string | null
             blockType: 'story'
@@ -2026,10 +2052,14 @@ export interface Page {
    * Optional. Left empty, the page’s title and first words are used.
    */
   seo?: {
+    /**
+     * The words people search to find this, e.g. “Bali map print”. The preview below checks it appears in the title, the description and the address. Not shown on the site.
+     */
+    focusKeyword?: string | null
     title?: string | null
     description?: string | null
     /**
-     * Shown when the page is shared on WhatsApp, Facebook or X; best 1200 × 630. Left empty, the site’s own card is used.
+     * Shown when the page is shared on WhatsApp, Facebook or X; best 1200 × 630. Left empty, the page’s first picture or the site’s own card is used.
      */
     image?: (number | null) | Media
   }
@@ -2190,6 +2220,30 @@ export interface PaymentEvent {
   createdAt: string
 }
 /**
+ * Who did what in the admin, newest first: each change, publish and delete by a staff member, and each sign-in. Field names only — never the values. Read-only.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "activity-log".
+ */
+export interface ActivityLog {
+  id: number
+  summary?: string | null
+  action:
+    'create' | 'update' | 'draft' | 'publish' | 'unpublish' | 'delete' | 'login' | 'login-failed'
+  user?: (number | null) | User
+  /**
+   * As it was at the time, so the row stays readable if the account is removed.
+   */
+  userEmail?: string | null
+  target?: string | null
+  docId?: string | null
+  docTitle?: string | null
+  fields?: string | null
+  locale?: string | null
+  updatedAt: string
+  createdAt: string
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -2304,6 +2358,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'payment-events'
         value: number | PaymentEvent
+      } | null)
+    | ({
+        relationTo: 'activity-log'
+        value: number | ActivityLog
       } | null)
   globalSlug?: string | null
   user: {
@@ -2720,8 +2778,10 @@ export interface ProductsSelect<T extends boolean = true> {
   seo?:
     | T
     | {
+        focusKeyword?: T
         title?: T
         description?: T
+        image?: T
       }
   slug?: T
   category?: T
@@ -2745,8 +2805,10 @@ export interface CategoriesSelect<T extends boolean = true> {
   seo?:
     | T
     | {
+        focusKeyword?: T
         title?: T
         description?: T
+        image?: T
       }
   slug?: T
   position?: T
@@ -3265,6 +3327,8 @@ export interface PagesSelect<T extends boolean = true> {
                     anchor?: T
                     url?: T
                   }
+              firstImage?: T
+              secondImage?: T
               id?: T
               blockName?: T
             }
@@ -3459,6 +3523,7 @@ export interface PagesSelect<T extends boolean = true> {
   seo?:
     | T
     | {
+        focusKeyword?: T
         title?: T
         description?: T
         image?: T
@@ -3587,6 +3652,23 @@ export interface PaymentEventsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "activity-log_select".
+ */
+export interface ActivityLogSelect<T extends boolean = true> {
+  summary?: T
+  action?: T
+  user?: T
+  userEmail?: T
+  target?: T
+  docId?: T
+  docTitle?: T
+  fields?: T
+  locale?: T
+  updatedAt?: T
+  createdAt?: T
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -3631,63 +3713,9 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface SiteSetting {
   id: number
-  gallery?: {
-    contact?: {
-      whatsapp?: string | null
-      email?: string | null
-      phone?: string | null
-    }
-    /**
-     * One line telling visitors how fast you answer, such as "We reply within a day".
-     */
-    replyPromise?: string | null
-    hours?: string | null
-    /**
-     * A notice shown to visitors of this site, such as a holiday closure. Leave empty for none.
-     */
-    announcement?: string | null
-    social?:
-      | {
-          network?:
-            | (
-                | 'instagram'
-                | 'facebook'
-                | 'tiktok'
-                | 'youtube'
-                | 'pinterest'
-                | 'x'
-                | 'linkedin'
-                | 'threads'
-              )
-            | null
-          url: string
-          platform: string
-          id?: string | null
-        }[]
-      | null
-    /**
-     * These addresses get an email when a new enquiry arrives.
-     */
-    leadNotifyEmails?: string[] | null
-    ai?: {
-      /**
-       * Turns the chat helper on for this site. Off means visitors do not see it.
-       */
-      chatEnabled?: boolean | null
-      /**
-       * Lets staff use Draft from photos to get a suggested title and description. Off hides that button.
-       */
-      draftingEnabled?: boolean | null
-      /**
-       * The most the chat may cost in one day, in US dollars. Once it is used up, the chat pauses until tomorrow.
-       */
-      dailyBudgetUsd?: number | null
-      /**
-       * How long one visitor can chat before the chat stops for them. Raise it for longer conversations; lower it to save cost.
-       */
-      sessionTokenCap?: number | null
-    }
-  }
+  /**
+   * Settings for the online shop: contact, checkout and delivery, emails, promotions, the chat helper, the product page’s words, stock and the tracking snippets. The menu and footer are under Content → Header and Footer.
+   */
   shop?: {
     contact?: {
       whatsapp?: string | null
@@ -3877,6 +3905,23 @@ export interface SiteSetting {
       title?: string | null
       text?: string | null
     }
+    /**
+     * Newsletter sign-ups are kept as leads and also added to this Mailchimp audience. Mailchimp → Profile → Extras → API keys gives the key; Audience → Settings → Audience name and defaults gives the audience ID.
+     */
+    mailchimp?: {
+      /**
+       * Paste the key to save it. It is stored encrypted and never shown again; leave this blank to keep the saved key.
+       */
+      apiKey?: string | null
+      /**
+       * Its last four characters.
+       */
+      apiKeyHint?: string | null
+      removeApiKey?: boolean | null
+      apiKeySealed?: string | null
+      audienceId?: string | null
+      doubleOptIn?: boolean | null
+    }
     ai?: {
       /**
        * Turns the chat helper on for this site. Off means visitors do not see it.
@@ -3900,7 +3945,7 @@ export interface SiteSetting {
      */
     productPage?: {
       /**
-       * Under the button. {freeOver} becomes the free-delivery amount set under Checkout and delivery.
+       * Under the button. Empty by default: the page shows no line. {freeOver} becomes the free-delivery amount set under Checkout and delivery — the delivery banner above already names it.
        */
       deliveryLine?: string | null
       /**
@@ -3913,6 +3958,76 @@ export interface SiteSetting {
      * A store’s count at or below this number is shown as low stock.
      */
     lowStockThreshold?: number | null
+    /**
+     * Paste each tool’s snippet as its maker gives it (Google Tag Manager, Google tag, Meta Pixel…). Only <script> and <noscript> tags are taken. A tool that sends data to a new address also needs that address allowed by the site’s developer. Tell visitors on the privacy page which tools are used.
+     */
+    tracking?: {
+      /**
+       * What the tool says to paste into <head>. For Tag Manager: its first part, the <script>.
+       */
+      headSnippet?: string | null
+      /**
+       * What the tool says to paste right after <body>, if anything. For Tag Manager: its second part, the <noscript>.
+       */
+      bodySnippet?: string | null
+    }
+  }
+  gallery?: {
+    contact?: {
+      whatsapp?: string | null
+      email?: string | null
+      phone?: string | null
+    }
+    /**
+     * One line telling visitors how fast you answer, such as "We reply within a day".
+     */
+    replyPromise?: string | null
+    hours?: string | null
+    /**
+     * A notice shown to visitors of this site, such as a holiday closure. Leave empty for none.
+     */
+    announcement?: string | null
+    social?:
+      | {
+          network?:
+            | (
+                | 'instagram'
+                | 'facebook'
+                | 'tiktok'
+                | 'youtube'
+                | 'pinterest'
+                | 'x'
+                | 'linkedin'
+                | 'threads'
+              )
+            | null
+          url: string
+          platform: string
+          id?: string | null
+        }[]
+      | null
+    /**
+     * These addresses get an email when a new enquiry arrives.
+     */
+    leadNotifyEmails?: string[] | null
+    ai?: {
+      /**
+       * Turns the chat helper on for this site. Off means visitors do not see it.
+       */
+      chatEnabled?: boolean | null
+      /**
+       * Lets staff use Draft from photos to get a suggested title and description. Off hides that button.
+       */
+      draftingEnabled?: boolean | null
+      /**
+       * The most the chat may cost in one day, in US dollars. Once it is used up, the chat pauses until tomorrow.
+       */
+      dailyBudgetUsd?: number | null
+      /**
+       * How long one visitor can chat before the chat stops for them. Raise it for longer conversations; lower it to save cost.
+       */
+      sessionTokenCap?: number | null
+    }
   }
   updatedAt?: string | null
   createdAt?: string | null
@@ -3932,7 +4047,19 @@ export interface ShopHeader {
     enabled?: boolean | null
     text?: string | null
     link?: {
-      target?: ('page' | 'category' | 'product' | 'url') | null
+      target?: ('section' | 'page' | 'category' | 'product' | 'url') | null
+      section?:
+        | (
+            | 'browse'
+            | 'collection'
+            | 'stores'
+            | 'articles'
+            | 'partnership'
+            | 'search'
+            | 'tracking'
+            | 'home'
+          )
+        | null
       page?: (number | null) | Page
       category?: (number | null) | Category
       product?: (number | null) | Product
@@ -3956,7 +4083,19 @@ export interface ShopHeader {
          * Required in English, the default language; another language left blank shows the English.
          */
         label?: string | null
-        target: 'page' | 'category' | 'product' | 'url'
+        target: 'section' | 'page' | 'category' | 'product' | 'url'
+        section?:
+          | (
+              | 'browse'
+              | 'collection'
+              | 'stores'
+              | 'articles'
+              | 'partnership'
+              | 'search'
+              | 'tracking'
+              | 'home'
+            )
+          | null
         page?: (number | null) | Page
         category?: (number | null) | Category
         product?: (number | null) | Product
@@ -3997,7 +4136,19 @@ export interface ShopFooter {
                * Required in English, the default language; another language left blank shows the English.
                */
               label?: string | null
-              target: 'page' | 'category' | 'product' | 'url'
+              target: 'section' | 'page' | 'category' | 'product' | 'url'
+              section?:
+                | (
+                    | 'browse'
+                    | 'collection'
+                    | 'stores'
+                    | 'articles'
+                    | 'partnership'
+                    | 'search'
+                    | 'tracking'
+                    | 'home'
+                  )
+                | null
               page?: (number | null) | Page
               category?: (number | null) | Category
               product?: (number | null) | Product
@@ -4008,6 +4159,10 @@ export interface ShopFooter {
         id?: string | null
       }[]
     | null
+  /**
+   * The title over the contact details at the right of the footer. Empty: “Contact”.
+   */
+  contactTitle?: string | null
   /**
    * Privacy, terms, delivery and returns: shop pages, shown at the foot of every page.
    */
@@ -4037,37 +4192,6 @@ export interface ShopFooter {
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
-  gallery?:
-    | T
-    | {
-        contact?:
-          | T
-          | {
-              whatsapp?: T
-              email?: T
-              phone?: T
-            }
-        replyPromise?: T
-        hours?: T
-        announcement?: T
-        social?:
-          | T
-          | {
-              network?: T
-              url?: T
-              platform?: T
-              id?: T
-            }
-        leadNotifyEmails?: T
-        ai?:
-          | T
-          | {
-              chatEnabled?: T
-              draftingEnabled?: T
-              dailyBudgetUsd?: T
-              sessionTokenCap?: T
-            }
-      }
   shop?:
     | T
     | {
@@ -4206,6 +4330,16 @@ export interface SiteSettingsSelect<T extends boolean = true> {
               title?: T
               text?: T
             }
+        mailchimp?:
+          | T
+          | {
+              apiKey?: T
+              apiKeyHint?: T
+              removeApiKey?: T
+              apiKeySealed?: T
+              audienceId?: T
+              doubleOptIn?: T
+            }
         ai?:
           | T
           | {
@@ -4222,6 +4356,43 @@ export interface SiteSettingsSelect<T extends boolean = true> {
               finishHelp?: T
             }
         lowStockThreshold?: T
+        tracking?:
+          | T
+          | {
+              headSnippet?: T
+              bodySnippet?: T
+            }
+      }
+  gallery?:
+    | T
+    | {
+        contact?:
+          | T
+          | {
+              whatsapp?: T
+              email?: T
+              phone?: T
+            }
+        replyPromise?: T
+        hours?: T
+        announcement?: T
+        social?:
+          | T
+          | {
+              network?: T
+              url?: T
+              platform?: T
+              id?: T
+            }
+        leadNotifyEmails?: T
+        ai?:
+          | T
+          | {
+              chatEnabled?: T
+              draftingEnabled?: T
+              dailyBudgetUsd?: T
+              sessionTokenCap?: T
+            }
       }
   updatedAt?: T
   createdAt?: T
@@ -4241,6 +4412,7 @@ export interface ShopHeaderSelect<T extends boolean = true> {
           | T
           | {
               target?: T
+              section?: T
               page?: T
               category?: T
               product?: T
@@ -4254,6 +4426,7 @@ export interface ShopHeaderSelect<T extends boolean = true> {
     | {
         label?: T
         target?: T
+        section?: T
         page?: T
         category?: T
         product?: T
@@ -4284,6 +4457,7 @@ export interface ShopFooterSelect<T extends boolean = true> {
           | {
               label?: T
               target?: T
+              section?: T
               page?: T
               category?: T
               product?: T
@@ -4292,6 +4466,7 @@ export interface ShopFooterSelect<T extends boolean = true> {
             }
         id?: T
       }
+  contactTitle?: T
   legalLinks?:
     | T
     | {

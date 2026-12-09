@@ -17,6 +17,7 @@ function settings(social: PublicSiteSettings['social']): PublicSiteSettings {
     social,
     productPage: null,
     freeOverIdr: null,
+    tracking: { scripts: [], noscripts: [] },
   }
 }
 

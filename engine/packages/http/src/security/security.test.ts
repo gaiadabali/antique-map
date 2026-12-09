@@ -41,6 +41,40 @@ describe('appContentSecurityPolicy()', () => {
   })
 })
 
+describe('the tracking tags’ hosts (Site settings → Tracking, 2026-12-08)', () => {
+  const HOSTS = ['https://www.googletagmanager.com', 'https://www.facebook.com']
+  /** One directive's sources, as the policy lists them. */
+  const sources = (csp: string, name: string) =>
+    (
+      csp
+        .split(';')
+        .map((part) => part.trim())
+        .find((part) => part.startsWith(`${name} `)) ?? ''
+    ).split(' ')
+
+  it('are allowed on the shop’s pages and its checkout, for images, requests and Tag Manager’s frame', () => {
+    const shop = appContentSecurityPolicy('shop', LOCAL)
+    for (const pathname of ['/', '/checkout']) {
+      const csp = shop({ pathname })
+      for (const host of HOSTS) {
+        expect(sources(csp, 'img-src'), pathname).toContain(host)
+        expect(sources(csp, 'connect-src'), pathname).toContain(host)
+      }
+      expect(sources(csp, 'frame-src')).toContain('https://www.googletagmanager.com')
+    }
+  })
+
+  it('are never allowed on the admin, nor anywhere on the gallery', () => {
+    const admin = appContentSecurityPolicy('shop', LOCAL)({ pathname: '/admin' })
+    const gallery = appContentSecurityPolicy('gallery', { SITE_HOSTS: 'gallery.localhost' })({
+      pathname: '/',
+    })
+    for (const csp of [admin, gallery]) {
+      for (const host of HOSTS) expect(csp).not.toContain(host)
+    }
+  })
+})
+
 describe('securityHeaders()', () => {
   it('sets B3’s headers, HSTS only when asked', () => {
     expect(securityHeaders()).toMatchObject({

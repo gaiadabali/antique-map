@@ -69,8 +69,9 @@ describe.skipIf(!server)('the shop seed: the vocabulary, on the shop database', 
     const id = (await payload.findGlobal({ slug: 'site-settings', locale: 'id' })) as Settings
     expect(en.shop?.contact).toMatchObject(SHOP_SETTINGS_DEFAULTS.contact)
     expect(id.shop?.contact).toMatchObject(SHOP_SETTINGS_DEFAULTS.contact)
-    expect(en.shop?.productPage?.deliveryLine).toBe(PRODUCT_PAGE_COPY.deliveryLine.en)
-    expect(id.shop?.productPage?.deliveryLine).toBe(PRODUCT_PAGE_COPY.deliveryLine.id)
+    expect(en.shop?.productPage?.deliveryLine ?? null).toBeNull()
+    expect(id.shop?.productPage?.deliveryLine ?? null).toBeNull()
+    expect(en.shop?.productPage?.finishHelp).toBe(PRODUCT_PAGE_COPY.finishHelp.en)
   }, 120_000)
 
   it('seeds the four themes published and the promotions’ words in both languages, once', async () => {

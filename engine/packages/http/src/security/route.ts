@@ -60,6 +60,7 @@ export function appContentSecurityPolicy(site: SiteKey, env: Env = process.env) 
       // The gallery is never framed: only the shop's pages have a preview.
       previewOrigin: site === 'shop' ? appPreviewOrigin(site, env) : null,
       plainHttp: appOrigin(site, env)?.startsWith('http://') === true,
+      tracking: site === 'shop',
     })
   }
 }

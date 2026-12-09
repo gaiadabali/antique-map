@@ -30,36 +30,36 @@ import { useActionState, useCallback, useEffect, useRef, useState } from 'react'
 
 import { Button } from '@engine/ui/button'
 import { FormMessage } from '@engine/ui/form-message'
-import { Input } from '@engine/ui/input'
 import { Textarea } from '@engine/ui/textarea'
 import { submitOrderAction, type SubmitState } from '../../../server/shop/checkout/actions'
 import styles from './checkout.module.css'
+import { ContactFields, type ContactLabels } from './contact-fields'
 import { DeliveryPreview, type DeliveryPreviewLabels } from './delivery-preview'
-import { PinGroup } from './pin-group'
+import { LocateDelivery } from './locate-delivery'
 import type { Pin } from './pin-picker'
 
-export type CheckoutFormLabels = {
-  readonly contactTitle: string
-  readonly fullName: string
-  readonly fullNameHint: string
-  readonly whatsapp: string
-  readonly whatsappHint: string
-  readonly email: string
+export type CheckoutFormLabels = ContactLabels & {
   readonly deliveryTitle: string
   readonly address: string
+  readonly addressPlaceholder: string
   readonly notes: string
+  readonly notesPlaceholder: string
   readonly giftNote: string
+  readonly giftNotePlaceholder: string
   readonly mapPinRequired: string
-  readonly pinUseLocation: string
   readonly pinPasteLink: string
-  readonly pinLatLng: string
-  readonly pinLatitude: string
-  readonly pinLongitude: string
   readonly pinSearch: string
+  readonly pinLinkUnread: string
+  readonly locateBy: string
+  readonly locateAddress: string
+  readonly locateLink: string
+  readonly addressFinding: string
+  readonly addressFound: string
+  readonly addressNotFound: string
+  readonly osmCredit: string
   readonly continueToPayment: string
   readonly placing: string
   readonly invalidDetails: string
-  readonly invalidPin: string
   readonly preview: DeliveryPreviewLabels
 }
 
@@ -94,12 +94,18 @@ export function CheckoutForm({
   const latRef = useRef<HTMLInputElement | null>(null)
   const lngRef = useRef<HTMLInputElement | null>(null)
   const totalRef = useRef<HTMLInputElement | null>(null)
+  const locateRef = useRef<(() => Promise<boolean>) | null>(null)
+  // Pay waiting on the delivery quote of a pin it has just found (below): sent once it lands.
+  const afterQuote = useRef<(() => void) | null>(null)
   // The total shown last, kept apart from the DOM: a refusal remounts the hidden field (below), and
   // it must come back with this, not the items-only total the review rendered.
   const shownTotal = useRef(initialState?.expectedTotalIdr ?? expectedTotalIdr)
   const onTotal = useCallback((totalIdr: number) => {
     shownTotal.current = totalIdr
     if (totalRef.current) totalRef.current.value = String(totalIdr)
+    const send = afterQuote.current
+    afterQuote.current = null
+    send?.()
   }, [])
 
   // The pin's hidden fields are never React-`value`-controlled: hydration would otherwise snap a
@@ -131,62 +137,39 @@ export function CheckoutForm({
   const bad = (field: FieldName): string | undefined =>
     state !== null && state.fields.includes(field) ? labels.invalidDetails : undefined
   const pinInvalid = state !== null && state.fields.includes('delivery.pin')
+  // A refused pin alone is shown by the delivery line, not a message (owner, 2026-12-09).
+  const pinOnly = pinInvalid && state.fields.length === 1
   const values = state?.values
 
   return (
-    <form action={submit} className={styles.form} aria-label={labels.deliveryTitle}>
-      {state !== null && <FormMessage tone="error">{state.message}</FormMessage>}
+    <form
+      action={submit}
+      onSubmit={(event) => {
+        // No pin yet: the typed address is searched first, and Pay goes on once it is found —
+        // no message either way (the owner, 2026-12-09).
+        if (latRef.current?.value) return
+        event.preventDefault()
+        const form = event.currentTarget
+        void locateRef.current?.().then((ok) => {
+          if (!ok) return
+          // Sent with the total the quote shows, so the order never meets a stale one.
+          const send = () => {
+            if (afterQuote.current === send) afterQuote.current = null
+            form.requestSubmit()
+          }
+          afterQuote.current = send
+          setTimeout(() => afterQuote.current === send && send(), 10000)
+        })
+      }}
+      className={styles.form}
+      aria-label={labels.deliveryTitle}
+    >
+      {state !== null && !pinOnly && <FormMessage tone="error">{state.message}</FormMessage>}
 
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>{labels.contactTitle}</h2>
-        <Input
-          key={`name-${submissionId}`}
-          id="checkout-name"
-          name="name"
-          label={labels.fullName}
-          hint={labels.fullNameHint}
-          error={bad('contact.name')}
-          autoComplete="name"
-          defaultValue={values?.name}
-          required
-        />
-        <Input
-          key={`whatsapp-${submissionId}`}
-          id="checkout-whatsapp"
-          name="whatsapp"
-          type="tel"
-          label={labels.whatsapp}
-          hint={labels.whatsappHint}
-          error={bad('contact.whatsapp')}
-          autoComplete="tel"
-          defaultValue={values?.whatsapp}
-          required
-        />
-        <Input
-          key={`email-${submissionId}`}
-          id="checkout-email"
-          name="email"
-          type="email"
-          label={labels.email}
-          error={bad('contact.email')}
-          autoComplete="email"
-          defaultValue={values?.email}
-          required
-        />
-      </section>
+      <ContactFields labels={labels} values={values} bad={bad} submissionId={submissionId} />
 
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>{labels.deliveryTitle}</h2>
-        <Input
-          key={`address-${submissionId}`}
-          id="checkout-address"
-          name="address"
-          label={labels.address}
-          error={bad('delivery.address')}
-          autoComplete="street-address"
-          defaultValue={values?.address}
-          required
-        />
         <input type="hidden" name="locale" defaultValue={locale} />
         <input
           key={`lat-${submissionId}`}
@@ -209,28 +192,41 @@ export function CheckoutForm({
           name="expectedTotalIdr"
           defaultValue={shownTotal.current}
         />
-        <PinGroup
-          title={labels.mapPinRequired}
-          invalidMessage={labels.invalidPin}
-          invalid={pinInvalid}
-          browserKey={browserKey}
+        <LocateDelivery
           labels={{
-            useLocation: labels.pinUseLocation,
-            pasteLink: labels.pinPasteLink,
-            latLng: labels.pinLatLng,
-            latitude: labels.pinLatitude,
-            longitude: labels.pinLongitude,
-            search: labels.pinSearch,
+            locateBy: labels.locateBy,
+            locateAddress: labels.locateAddress,
+            locateLink: labels.locateLink,
+            address: labels.address,
+            addressPlaceholder: labels.addressPlaceholder,
+            addressFinding: labels.addressFinding,
+            addressFound: labels.addressFound,
+            addressNotFound: labels.addressNotFound,
+            osmCredit: labels.osmCredit,
+            mapPinRequired: labels.mapPinRequired,
+            invalidDetails: labels.invalidDetails,
+            pin: {
+              pasteLink: labels.pinPasteLink,
+              search: labels.pinSearch,
+              linkUnread: labels.pinLinkUnread,
+            },
           }}
+          browserKey={browserKey}
+          locateRef={locateRef}
           pin={pin}
-          address={address}
+          place={address}
           onPin={onPin}
+          addressInvalid={bad('delivery.address') !== undefined}
+          pinInvalid={pinInvalid}
+          addressValue={values?.address}
+          submissionId={submissionId}
         />
         <Textarea
           key={`notes-${submissionId}`}
           id="checkout-notes"
           name="notes"
           label={labels.notes}
+          placeholder={labels.notesPlaceholder}
           rows={2}
           defaultValue={values?.notes}
         />
@@ -239,6 +235,7 @@ export function CheckoutForm({
           id="checkout-gift"
           name="giftNote"
           label={labels.giftNote}
+          placeholder={labels.giftNotePlaceholder}
           rows={2}
           defaultValue={values?.giftNote}
         />

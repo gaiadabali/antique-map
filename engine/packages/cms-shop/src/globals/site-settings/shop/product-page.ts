@@ -5,17 +5,14 @@
  * empty (a database from before these fields) means the lexicon's words.
  *
  * `{freeOver}` in the delivery line stands for the free-delivery amount of the delivery settings,
- * so the figure is set once.
+ * so the figure is set once. The delivery line has no default (the owner's feedback of 2026-12-08):
+ * the page shows none until the owner writes one.
  */
 import type { Field } from 'payload'
 
 type Bilingual = { en: string; id: string }
 
 export const PRODUCT_PAGE_COPY = {
-  deliveryLine: {
-    en: 'Sent from the nearest store by Gojek or Grab. The fee shows at checkout once you drop a pin — free over {freeOver}.',
-    id: 'Dikirim dari toko terdekat lewat Gojek atau Grab. Biayanya muncul saat checkout setelah Anda pasang pin — gratis di atas {freeOver}.',
-  },
   finishHelpLabel: {
     en: 'What do mounted and framed mean?',
     id: 'Apa arti mounted dan framed?',
@@ -33,7 +30,7 @@ const inLocale =
 
 /** A line, or a paragraph past 100 characters, translated, defaulting to today's words. */
 const words = (
-  name: keyof typeof PRODUCT_PAGE_COPY,
+  name: keyof typeof PRODUCT_PAGE_COPY | 'deliveryLine',
   label: Bilingual,
   maxLength: number,
   note?: Bilingual,
@@ -44,7 +41,7 @@ const words = (
     localized: true,
     maxLength,
     label,
-    defaultValue: inLocale(PRODUCT_PAGE_COPY[name]),
+    ...(name === 'deliveryLine' ? {} : { defaultValue: inLocale(PRODUCT_PAGE_COPY[name]) }),
     ...(note ? { admin: { description: note } } : {}),
   }) as Field
 
@@ -61,8 +58,8 @@ export const productPageFields: Field[] = [
     },
     fields: [
       words('deliveryLine', { en: 'Delivery line', id: 'Baris pengiriman' }, 300, {
-        en: 'Under the button. {freeOver} becomes the free-delivery amount set under Checkout and delivery.',
-        id: 'Di bawah tombol. {freeOver} menjadi batas gratis ongkir yang diatur di Checkout dan pengiriman.',
+        en: 'Under the button. Empty by default: the page shows no line. {freeOver} becomes the free-delivery amount set under Checkout and delivery — the delivery banner above already names it.',
+        id: 'Di bawah tombol. Kosong secara bawaan: halaman tidak menampilkan baris ini. {freeOver} menjadi batas gratis ongkir yang diatur di Checkout dan pengiriman — banner pengiriman di atas sudah menyebutnya.',
       }),
       words(
         'finishHelpLabel',

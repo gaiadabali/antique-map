@@ -55,7 +55,7 @@ export function BagView({ bag, locale }: BagViewProps): React.ReactElement {
     ]),
   )
   return (
-    <div className={styles.bag}>
+    <div className={bag.lines.length === 0 ? `${styles.bag} ${styles.bagEmpty}` : styles.bag}>
       <h1 id="bag-title" className={styles.title}>
         {text.shared('cart.title')}
       </h1>

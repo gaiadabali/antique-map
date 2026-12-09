@@ -37,18 +37,19 @@ describe.skipIf(!server)('the dashboard view, on a real database', () => {
     )
   }
 
-  it('shows the owner the gallery panels with their numbers', async () => {
+  it('shows the owner the shop’s dashboard alone, even when the address asks for the gallery', async () => {
+    // The Old East Indies admin's dashboard is the shop's (the owner's call, 2026-12-07).
     const html = await render('owner', { site: 'gallery', period: '7' })
-    for (const title of ['Visitors', 'Search', 'Antiques', 'Asks and sells', 'Chat']) {
+    for (const title of ['Visitors', 'Taps', 'Chat', 'Funnel', 'Sales']) {
       expect(html).toContain(`>${title}<`)
     }
-    expect(html).toContain('peta lombok')
-    expect(html).toContain('Indies Gallery')
     expect(html).toContain('Old East Indies')
+    expect(html).not.toContain('Indies Gallery')
+    expect(html).not.toContain('>Antiques<')
+    expect(html).not.toContain('peta lombok')
     // Nothing was asked or chatted yet: those panels say so instead of showing zeros.
     expect(html).toContain('No events yet in this period.')
     expect(html).toContain('No chat sessions yet in this period.')
-    expect(html).not.toContain('Funnel')
   }, 60_000)
 
   it('writes the same page in Indonesian for an Indonesian admin', async () => {

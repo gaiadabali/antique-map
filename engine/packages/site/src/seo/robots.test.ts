@@ -20,7 +20,7 @@ describe('buildRobots', () => {
     expect(txt).not.toContain('Disallow: /\n')
     expect(txt).toContain('Disallow: /admin')
     expect(txt).toContain('Disallow: /api')
-    expect(txt).toContain('Disallow: /bag')
+    expect(txt).toContain('Disallow: /cart')
     expect(txt).toContain('Sitemap: https://oldeastindies.com/sitemap.xml')
   })
 })

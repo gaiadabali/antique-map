@@ -44,7 +44,7 @@ export async function productSlugs(owner: APIRequestContext): Promise<string[]> 
 
 /** Adds the first product (and option) whose add button is enabled; its slug, or null. */
 export async function addOneInStock(page: Page, slugs: readonly string[]): Promise<string | null> {
-  const add = page.getByRole('button', { name: 'Add to bag' })
+  const add = page.getByRole('button', { name: 'Add to cart' })
   for (const slug of slugs) {
     const answer = await page.goto(`${SHOP_ORIGIN}/product/${slug}`)
     if (answer?.status() !== 200) continue
@@ -54,7 +54,7 @@ export async function addOneInStock(page: Page, slugs: readonly string[]): Promi
       if (options > 0) await radios.nth(i).check({ force: true })
       if (await add.isEnabled()) {
         await add.click()
-        await expect(page.getByText('Added to your bag.')).toBeVisible()
+        await expect(page.getByText('Added to your cart.')).toBeVisible()
         return slug
       }
     }
@@ -73,12 +73,15 @@ export async function fillCheckout(
   await page.getByLabel('WhatsApp number').fill('0812 3456 7890')
   // Exact: the contact bar's "Email …" link is labelled too (TASKS.md 28.2).
   await page.getByLabel('Email', { exact: true }).fill(buyer.email)
-  await page.getByLabel('Address', { exact: true }).fill('Jl. Teuku Umar 1')
-  const inputs = page.locator('input[inputmode="decimal"]')
-  await inputs.nth(0).fill(String(pin.lat))
-  await inputs.nth(1).fill(String(pin.lng))
+  // The pin by a pasted Google Maps link (no Maps key needed; no typed coordinates since 2026-12-08).
+  // The choice shows only when the address can be searched (a server Maps key).
+  const linkChoice = page.getByRole('radio', { name: 'Google Maps link' })
+  if ((await linkChoice.count()) > 0) await linkChoice.check()
+  await page.locator('#map-link').fill(`https://www.google.com/maps/@${pin.lat},${pin.lng},17z`)
+  await page.locator('#map-link').blur()
+  await expect(page.locator('input[type="hidden"][name="lat"]')).toHaveValue(String(pin.lat))
   const preview = page.getByTestId('delivery-preview')
-  await expect(preview).not.toContainText(/Checking…|Pin your spot/)
+  await expect(preview).not.toContainText(/Checking…|Enter your address/)
   const delivery = (await preview.locator('dd').first().innerText()).trim()
   const total = rupiah(await page.getByTestId('total-to-pay').innerText())
   return { delivery, total }

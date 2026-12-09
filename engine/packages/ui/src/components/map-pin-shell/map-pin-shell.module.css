@@ -14,6 +14,22 @@
   border: var(--rule-hair) solid var(--color-border);
 }
 
+.unavailable {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.message {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--color-danger);
+}
+
+.message:empty {
+  display: none;
+}
+
 .address {
   display: flex;
   align-items: center;

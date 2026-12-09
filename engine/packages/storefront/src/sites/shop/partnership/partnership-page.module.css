@@ -130,16 +130,18 @@
 }
 
 /* apply: a warm band, the words at the left, the form on white at the right */
+/* The words and the form share a centred measure of at most 100 rem (2 : 3), so a wide screen
+   widens both instead of opening a gap between them (the owner, 2026-12-08). */
 .apply {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: var(--space-7);
-  padding: var(--shop-section) var(--shop-gutter);
+  padding: var(--shop-section) max(var(--shop-gutter), calc((100% - 100rem) / 2));
   background: var(--shop-warm);
 }
 
 .applyText {
-  max-inline-size: 23.75rem;
+  max-inline-size: 36rem;
 }
 
 .applyTitle {
@@ -176,9 +178,7 @@
 }
 
 .panel {
-  justify-self: end;
   inline-size: 100%;
-  max-inline-size: 35rem;
   padding: var(--shop-gutter);
   background: var(--color-surface);
 }
@@ -241,10 +241,5 @@
     grid-template-columns: 1fr;
     gap: var(--space-5);
     padding-block: 3.125rem;
-  }
-
-  .panel {
-    justify-self: stretch;
-    max-inline-size: none;
   }
 }

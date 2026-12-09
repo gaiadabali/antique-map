@@ -79,11 +79,12 @@ describe.skipIf(!server)('the leads inbox, on a real database', () => {
     const owner = { collection: 'users', role: 'owner' }
     const element = await view(stack.payload, owner)
     const ids = rowIds(element)
-    expect(ids.length).toBe(3) // the 3 "new" leads, not the closed one
+    // The shop's "new" lead alone: the Old East Indies inbox lists no gallery lead (2026-12-07).
+    expect(ids.length).toBe(1)
     expect(ids).toEqual([...ids].sort((a, b) => b - a)) // newest (highest id) first
   })
 
-  it('filters by site, kind and status combine', async () => {
+  it('lists the shop’s leads alone, whatever site the address asks for', async () => {
     const owner = { collection: 'users', role: 'owner' }
     const element = await view(stack.payload, owner, {
       site: 'gallery',

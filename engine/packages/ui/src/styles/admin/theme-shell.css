@@ -13,6 +13,13 @@
   gap: 0;
 }
 
+/* The band that holds the close button sits over the list as it scrolls (the owner's note,
+   2026-12-08: the links ran under the button): solid, the sidebar's own shade, above the links. */
+.nav__header {
+  z-index: 1;
+  background: var(--admin-sidebar);
+}
+
 .nav-group {
   margin-block-end: calc(var(--base) * 0.6);
 }
@@ -94,7 +101,6 @@
   }
 
   .nav__header {
-    background: var(--admin-sidebar);
     border-bottom: 1px solid var(--admin-hairline);
   }
 

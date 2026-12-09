@@ -4,7 +4,8 @@
  * when pressed, arrows at its sides and the other views centred under it. Columns 8–12 hold the
  * details: the name large, its collection as a link (no "Reproduction · SKU" line: a tag the
  * visitor does not need, the GM's review of 2026-11-24), the price, "About this product" under it
- * (the UI/UX revision of 2026-12-07), the sizes (each its own price, which changes with the
+ * (the UI/UX revision of 2026-12-07; a long one folded behind "Read more", the owner's feedback
+ * of 2026-12-08), the sizes (each its own price, which changes with the
  * choice), Add to bag, the stock and the original it was made from — the two proof points are gone
  * (the owner's feedback of 2026-11-19, TASKS.md 28.2), and the delivery note (the UI/UX revision of
  * 2026-12-08: the fee is told at checkout). Under it all, more
@@ -26,11 +27,19 @@ import { productText, variantPickerText, type ProductText } from './copy'
 import { productPageCopy, type ProductPageCopy } from './page-copy'
 import { ProductGallery, type GalleryView } from './product-gallery'
 import styles from './product.module.css'
+import { ReadMore } from './read-more'
 import { imageAlt, syntheticLabelText } from './synthetic'
 import { VariantPicker, type PickerVariant } from './variant-picker'
 
 /** Options that are the shop's finishes get the "?" that explains them. */
 const FINISH = /\b(mounted|framed)\b/i
+
+/** A description longer than this, or of more than three paragraphs, folds behind "Read more". */
+const FOLD_AT = 320
+
+function isLong(description: string): boolean {
+  return description.length > FOLD_AT || description.split(/\n\s*\n/).length > 3
+}
 
 export function ProductView({
   product,
@@ -83,14 +92,20 @@ export function ProductView({
         ? formatRupiah(product.price)
         : null
   const finishes = variants.length > 0 && variants.every((variant) => FINISH.test(variant.label))
-  // "About this product", under the price: a small caps label and the product's own words.
+  // "About this product", under the price: a small caps label and the product's own words, a long
+  // text folded to its first lines with "Read more" (the owner's feedback of 2026-12-08).
   const about =
     product.description !== '' ? (
       <section className={styles.about} aria-labelledby="product-about">
         <h2 id="product-about" className={styles.aboutTitle}>
           {text('product.description')}
         </h2>
-        <p className={styles.aboutText}>{product.description}</p>
+        <ReadMore
+          text={product.description}
+          long={isLong(product.description)}
+          moreLabel={text('product.readMore')}
+          lessLabel={text('product.readLess')}
+        />
       </section>
     ) : null
   return (

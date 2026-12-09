@@ -1,5 +1,5 @@
 /**
- * `GET /api/x/media/{id}` — `@engine/http/media` (CONTENT-MODEL.md §6, SECURITY.md §uploads): a
+ * `GET /api/x/media/{filename}` (or the older `/api/x/media/{id}`) — `@engine/http/media` (CONTENT-MODEL.md §6, SECURITY.md §uploads): a
  * video or a PDF that a published shop page places, served from the site's own origin, as it was
  * uploaded. The rule of which file is public is `@engine/cms`'s (`collections/media/public-file`),
  * loaded with `import()` after the path is read (`./payload-media`), so `next build`, route parity
@@ -23,7 +23,7 @@ import { rangeOf } from './range'
 
 /** Loads the Payload-backed port: `./payload-media` in the process, a fake in a test. */
 export type MediaFileLoader = () => Promise<{
-  publicMediaFileFor: (id: number) => Promise<PublicMediaFile | null>
+  publicMediaFileFor: (key: number | string) => Promise<PublicMediaFile | null>
 }>
 
 const loadSource: MediaFileLoader = () => import('./payload-media')
@@ -31,6 +31,8 @@ const loadSource: MediaFileLoader = () => import('./payload-media')
 type Context = { readonly params: Promise<{ readonly id: string }> }
 
 const ID = /^[1-9]\d{0,9}$/
+/** A video's or a PDF's own name, as Payload stores it: `the-golden-age-of-travel-posters-to-java.pdf`. */
+const FILENAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,250}\.(?:pdf|mp4|webm)$/i
 const UNAVAILABLE = 'The file is unavailable.'
 export const MEDIA_CACHE_CONTROL = 'public, max-age=300'
 
@@ -38,6 +40,14 @@ export const MEDIA_CACHE_CONTROL = 'public, max-age=300'
 function safeName(filename: string): string {
   const name = filename.replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^\.+/, '')
   return name === '' ? 'document.pdf' : name.slice(0, 120)
+}
+
+function safeDecode(segment: string): string | null {
+  try {
+    return decodeURIComponent(segment)
+  } catch {
+    return null
+  }
 }
 
 function errorName(error: unknown): string {
@@ -66,13 +76,20 @@ export function mediaRoute(
 ): (request: Request, context: Context) => Promise<Response> {
   return async function GET(request: Request, { params }: Context): Promise<Response> {
     atRequestTime(request)
-    const { id } = await params
-    if (!ID.test(id)) return notFound()
+    const { id: segment } = await params
+    // The file's own name, or an id (the older address); anything else is no file.
+    const name = safeDecode(segment)
+    const key = ID.test(segment)
+      ? Number(segment)
+      : name !== null && FILENAME.test(name)
+        ? name
+        : null
+    if (key === null) return notFound()
 
     let file: PublicMediaFile | null
     try {
       const { publicMediaFileFor } = await load()
-      file = await publicMediaFileFor(Number(id))
+      file = await publicMediaFileFor(key)
     } catch (error) {
       console.error(`[media] the record lookup failed: ${errorName(error)}`)
       return plain(500, UNAVAILABLE)

@@ -3,8 +3,12 @@ import type { ReactNode } from 'react'
 import styles from './map-pin-shell.module.css'
 
 export type MapPinShellProps = {
-  /** The map itself (Google Maps will be wired here in 6.3). */
+  /** The map itself (the checkout's Google Maps canvas); none while the map is unavailable. */
   readonly map?: ReactNode
+  /** Said in the map's place when there is no map, instead of an empty frame. */
+  readonly unavailableLabel?: string
+  /** A word on the last try — a link that could not be read, a location refused — read aloud. */
+  readonly message?: string
   readonly address?: string
   readonly useLocationLabel?: string
   readonly pasteLinkLabel?: string
@@ -22,18 +26,27 @@ export function MapPinShell({
   placeholder = 'https://maps.app.goo.gl/...',
   onUseLocation,
   onPasteLink,
+  unavailableLabel,
+  message,
 }: MapPinShellProps): React.ReactElement {
   return (
     <div className={styles.shell}>
-      <div className={styles.map}>{map}</div>
+      {map ? (
+        <div className={styles.map}>{map}</div>
+      ) : unavailableLabel ? (
+        <p className={styles.unavailable}>{unavailableLabel}</p>
+      ) : null}
 
       {address && <div className={styles.address}>{address}</div>}
 
-      <div className={styles.actions}>
-        <button type="button" className={styles.button} onClick={onUseLocation}>
-          {useLocationLabel}
-        </button>
-      </div>
+      {/* The locate button only where the caller offers it (the shop's checkout no longer does). */}
+      {onUseLocation ? (
+        <div className={styles.actions}>
+          <button type="button" className={styles.button} onClick={onUseLocation}>
+            {useLocationLabel}
+          </button>
+        </div>
+      ) : null}
 
       {/* A div, not a form: the shell sits inside the checkout's own form, and a form in a form is
           invalid HTML (the server's parser drops the inner one, so hydration disagrees). Enter in
@@ -54,8 +67,21 @@ export function MapPinShell({
             event.preventDefault()
             onPasteLink?.(event.currentTarget.value)
           }}
+          // A pasted link is read at once, and a typed one when the field is left: a buyer who
+          // pastes and goes straight on to pay has their pin (Enter was the only way before).
+          onPaste={(event) => {
+            const pasted = event.clipboardData.getData('text')
+            if (pasted.trim() !== '') onPasteLink?.(pasted)
+          }}
+          onBlur={(event) => {
+            if (event.currentTarget.value.trim() !== '') onPasteLink?.(event.currentTarget.value)
+          }}
         />
       </div>
+
+      <p className={styles.message} role="status" aria-live="polite">
+        {message ?? ''}
+      </p>
     </div>
   )
 }

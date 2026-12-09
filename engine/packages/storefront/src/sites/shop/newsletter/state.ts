@@ -23,10 +23,9 @@ export const NEWSLETTER_CONSENT_VERSION = 'newsletter-2026-11-19'
 export const NEWSLETTER_JOINED_KEY = 'oei:newsletter-joined'
 
 /**
- * Where the pop-up remembers, for this visit only (`sessionStorage`), that it has opened once: no
- * second time on a reload or the next page (the UI/UX revision of 2026-12-07, "too often" — it had
- * opened on every reload since 2026-11-25). A new visit, in a new tab or a reopened browser, asks
- * again until the visitor signs up.
+ * Where the pop-up remembers, per browser, that it has opened once (the owner's feedback of
+ * 2026-12-08: "newsletter popup off after 1x"): set as it opens, so a visitor who closes it is not
+ * asked again. A new key: none of the earlier ones meant "has been shown".
  */
 export const NEWSLETTER_SHOWN_KEY = 'oei:newsletter-shown'
 

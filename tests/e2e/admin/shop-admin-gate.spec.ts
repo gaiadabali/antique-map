@@ -80,7 +80,7 @@ async function sidebarShots(page: Page, who: string): Promise<string[]> {
     await shoot(page, `sidebar-${who}-${width}`)
     links = (await nav.getByRole('link').allTextContents())
       .map((each) => each.trim())
-      .filter((each) => each !== '' && each !== 'Bahasa Indonesia / English')
+      .filter((each) => each !== '')
   }
   return links
 }

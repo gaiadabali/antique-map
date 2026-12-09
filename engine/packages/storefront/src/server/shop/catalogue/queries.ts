@@ -15,6 +15,7 @@ import { shopOnly } from '@engine/cms-shop/site'
 import { PUBLIC_IMAGE_SELECT } from '@engine/site/media/public-image'
 import { imagesOf } from './images'
 import { getRelatedWork } from './related-work'
+import { shareOf } from './share'
 import type { CategoryVM, ListingVM, ProductCardVM, ProductVM, VariantVM } from './view-models'
 
 const LIST_PAGE_SIZE = 24
@@ -39,6 +40,7 @@ type ProductDoc = {
     | readonly { sku: string; label?: string | null; price?: number | null; active?: boolean }[]
     | null
   images?: readonly { image?: unknown }[] | null
+  seo?: unknown
 }
 
 /** What a listing may be ordered by; `featured` falls back to newest until the CMS ranks. */
@@ -76,6 +78,7 @@ export function productSelect(payload: Pick<Payload, 'collections'>): SelectType
     description: true,
     ...(has('relatedWork') ? { relatedWork: true } : {}),
     ...(has('originalStockNumber') ? { originalStockNumber: true } : {}),
+    ...(has('seo') ? { seo: { title: true, description: true, image: true } } : {}),
   } as SelectType
 }
 
@@ -278,5 +281,6 @@ export async function getProduct(
     relatedWork: doc.relatedWork ? await getRelatedWork(payload, doc.relatedWork) : null,
     originalStockNumber: doc.originalStockNumber?.trim() || null,
     available: false, // merged with the live answer by the caller
+    share: shareOf(doc.seo),
   }
 }

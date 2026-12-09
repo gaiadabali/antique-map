@@ -223,11 +223,6 @@
   margin-block-end: calc(var(--base) * 0.75);
 }
 
-.ix-lang {
-  font: var(--admin-text-small);
-  color: var(--admin-muted);
-}
-
 /* ---- phone ---------------------------------------------------------------------------------- */
 
 @media (max-width: 768px) {

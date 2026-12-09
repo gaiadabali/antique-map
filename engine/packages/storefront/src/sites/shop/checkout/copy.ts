@@ -17,35 +17,48 @@ export const CHECKOUT_KEYS = defineMessages({
   'checkout.deliveryTitle': 'Delivery',
   'checkout.itemsTotal': 'Items total',
   'checkout.deliveryConfirmedNote':
-    'Delivery is priced from the distance to your pin. You see the total before you pay.',
+    'Delivery is priced from the distance to your address. You see the total before you pay.',
   'checkout.delivery': 'Delivery',
   'checkout.deliveryFree': 'Free',
-  'checkout.deliveryPinFirst': 'Pin your spot to see the delivery price',
+  'checkout.deliveryPinFirst': 'Enter your address or a Google Maps link to see the delivery price',
   'checkout.deliveryChecking': 'Checking…',
   'checkout.deliveryStaffQuote':
     'Our team confirms it, usually within 2 hours. You pay nothing until you have seen the final total.',
   'checkout.totalToPay': 'Total to pay',
-  'checkout.mapPinRequired': 'Pin your delivery spot on the map',
-  'checkout.pinLatLng': 'Or type latitude and longitude',
-  'checkout.pinUseLocation': 'Use my location',
-  'checkout.pinPasteLink': 'Or paste a Google Maps link',
-  'checkout.pinLatitude': 'Latitude',
-  'checkout.pinLongitude': 'Longitude',
+  'checkout.mapPinRequired': 'Your delivery spot',
+  'checkout.pinPasteLink': 'Paste a Google Maps link',
   'checkout.pinSearch': 'Search for an address',
+  'checkout.pinLinkUnread':
+    'We could not read a place in Indonesia from that link — copy the link again from Google Maps.',
+  'checkout.placeholder.name': 'e.g. Ayu Lestari',
+  'checkout.placeholder.whatsapp': '+62 812 3456 7890',
+  'checkout.placeholder.email': 'you@example.com',
+  'checkout.placeholder.address': 'e.g. Jl. Raya Ubud No. 12, Ubud, Gianyar, Bali',
+  'checkout.placeholder.notes': 'e.g. White gate next to the warung, Villa Kembang',
+  'checkout.placeholder.giftNote': 'e.g. Happy birthday, Wayan!',
+  'checkout.osmCredit': 'map data © OpenStreetMap contributors',
+  'checkout.locateBy': 'How should we find you?',
+  'checkout.locateAddress': 'Address',
+  'checkout.locateLink': 'Google Maps link',
+  'checkout.addressFinding': 'Finding your address on the map…',
+  'checkout.addressFound': 'Found on the map: {place}',
+  'checkout.addressNotFound':
+    'We could not place that address on the map. Add the area or town, or use a Google Maps link instead.',
   'checkout.notes': 'Notes for the driver (landmark, villa name) — optional',
   'checkout.giftNote': 'Gift note for the parcel (optional)',
-  'checkout.backToBag': 'Back to the bag',
+  'checkout.backToBag': 'Back to the cart',
   'checkout.placing': 'Placing your order…',
   'checkout.problem.price-changed':
     'The total changed since you last saw it: it is now {total}. Check it before you pay.',
   'checkout.problem.invalid-details': 'Please check the highlighted fields.',
-  'checkout.problem.invalid-pin': 'That pin does not look right — drop it again inside Indonesia.',
+  'checkout.problem.invalid-pin':
+    'We need your delivery spot in Indonesia — check the address, or paste a Google Maps link.',
   'checkout.problem.checkout-disabled':
     'Online checkout is switched off for now. Message us on WhatsApp and we will take your order.',
   'checkout.problem.preview-limited':
-    'You moved the pin many times in a minute, so the delivery price is paused. Wait a minute, then drop the pin again.',
+    'You changed your address many times in a minute, so the delivery price is paused. Wait a minute, then try again.',
   'checkout.problem.no-single-store':
-    'No single store can send this whole bag. Remove {items} and try again, or ask us on WhatsApp and we will find a way.',
+    'No single store can send this whole cart. Remove {items} and try again, or ask us on WhatsApp and we will find a way.',
   'checkout.problem.out-of-stock':
     'Just sold out: {items}. Remove them to continue, or ask us on WhatsApp.',
   'checkout.problem.busy':

@@ -16,6 +16,7 @@ import { isOwner } from '../../access/user-roles'
 import { insertedAt, withSiteColumn, type SharedCollectionOptions } from '../options'
 import { CONTACT_GROUP, FOLLOW_UP_FIELDS } from './fields'
 import { LEAD_KIND_LABELS, LEAD_KINDS, SOURCE_LABELS, SOURCES, type LeadKind } from './kinds'
+import { leadsExportEndpoint } from './export'
 import { appendStatusHistory } from './status-history'
 
 export { CONTACT_GROUP, FOLLOW_UP_FIELDS } from './fields'
@@ -33,6 +34,7 @@ export {
   type StatusHistoryRow,
 } from './kinds'
 export { appendStatusHistory } from './status-history'
+export { leadsExportEndpoint } from './export'
 
 export const LEADS_ACCESS = {
   read: isOwner,
@@ -75,7 +77,8 @@ export function leadsCollection(options: LeadsOptions): CollectionConfig & { slu
       },
     },
     access: LEADS_ACCESS,
-    ...(options.endpoints ? { endpoints: options.endpoints } : {}),
+    // Every CMS's leads export as a spreadsheet (`./export`), with the CMS's own endpoints after.
+    endpoints: [leadsExportEndpoint, ...(options.endpoints ?? [])],
     hooks: {
       beforeChange: [appendStatusHistory],
     },

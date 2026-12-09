@@ -79,7 +79,7 @@ export function railQuery(selection: RailSelection): {
     case 'category':
       return {
         where: [{ category: { equals: selection.categoryId } }],
-        sort: '-updatedAt',
+        sort: '-createdAt',
         limit: LIMIT,
       }
     case 'picked':
@@ -89,6 +89,6 @@ export function railQuery(selection: RailSelection): {
         limit: Math.min(selection.productIds.length, PICKED_LIMIT),
       }
     default:
-      return { where: [], sort: '-updatedAt', limit: LIMIT }
+      return { where: [], sort: '-createdAt', limit: LIMIT }
   }
 }

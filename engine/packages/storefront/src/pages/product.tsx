@@ -3,7 +3,13 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 
 import { product as productOf, productEditorial } from '../server/shop/catalogue'
-import { jsonLdScript, pageMetadata, productJsonLd, trimDescription } from '@engine/site/seo'
+import {
+  jsonLdScript,
+  pageMetadata,
+  productJsonLd,
+  shareImageOf,
+  trimDescription,
+} from '@engine/site/seo'
 import { loadSiteSettings } from '@engine/site/site-settings'
 import { productText } from '../sites/shop/product/copy'
 import { productPageCopy } from '../sites/shop/product/page-copy'
@@ -23,6 +29,13 @@ import type { ReactNode } from 'react'
  */
 export type OriginalSlot = (product: ProductVM, locale: SiteLocale) => ReactNode
 
+/** JSON-LD names its picture absolutely; the shop's own image route is a path on its origin. */
+function absoluteImage(url: string | undefined, origin: string | null): string | null {
+  if (url === undefined) return null
+  if (!url.startsWith('/')) return url
+  return origin === null ? null : `${origin}${url}`
+}
+
 export async function generateMetadata({ params }: SlugProps): Promise<Metadata> {
   const locale = siteLocale('shop', (await params).locale)
   const site = await currentSite('shop')
@@ -39,10 +52,13 @@ export async function generateMetadata({ params }: SlugProps): Promise<Metadata>
       en: href('product', { slug: found.slug }, 'en'),
       id: href('product', { slug: found.slug }, 'id'),
     },
-    title: found.name,
-    description:
-      found.description.trim() !== '' ? trimDescription(found.description) : text('product.meta'),
-    ...(found.images[0] ? { image: { url: found.images[0].url, alt: found.images[0].alt } } : {}),
+    // The owner's sharing words and picture where set (`seo`), else the product's own.
+    title: found.share?.title ?? found.name,
+    description: trimDescription(
+      found.share?.description ??
+        (found.description.trim() !== '' ? found.description : text('product.meta')),
+    ),
+    image: shareImageOf(found.share?.image ?? found.images[0]),
     origin: site.origin,
   })
 }
@@ -56,9 +72,10 @@ export default async function ShopProduct({
   if (locale === null) notFound()
 
   // The product (live availability, never cached) and the owner's fixed words (cached settings).
-  const [found, settings] = await Promise.all([
+  const [found, settings, site] = await Promise.all([
     productOf(slug, locale),
     loadSiteSettings('shop', locale),
+    currentSite('shop'),
   ])
   if (found === null) notFound()
 
@@ -73,7 +90,7 @@ export default async function ShopProduct({
           productJsonLd({
             sku: found.sku,
             name: found.name,
-            image: found.images[0]?.url ?? null,
+            image: absoluteImage(found.images[0]?.url, site.origin),
             priceRupiah: price,
             inStock: found.available,
             url: href('product', { slug: found.slug }, locale),

@@ -16,6 +16,7 @@
  * the configurator (TASKS.md 2.4.b).
  */
 export * from './contract/masters'
+export * from './contract/original-image'
 export * from './contract/roles'
 
 /** A content address: the first 32 hex characters of the source file's SHA-256. */

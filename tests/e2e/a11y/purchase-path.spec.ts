@@ -2,7 +2,7 @@
  * The purchase path's accessibility pass (TASKS.md 10.2.b), on the shop host: product → bag →
  * checkout → order → tracking. Every page gets axe at 390 and 1280 px, a screenshot at both, its
  * accessibility tree, and a Tab walk; and the path is then walked WITH THE KEYBOARD ONLY — Tab to
- * "Add to bag" and Enter, Tab to "Checkout", fill the checkout by Tab and typing, Enter on "Continue
+ * "Add to cart" and Enter, Tab to "Checkout", fill the checkout by Tab and typing, Enter on "Continue
  * to payment" — so "operable by keyboard" (Requirement 12.3) is shown by doing it.
  *
  * It places a real order on the server it runs against (a local production build, simulate mode),
@@ -75,7 +75,7 @@ test('purchase path: axe, keyboard-only run and accessibility tree', async ({
   let product: string | null = null
   for (const href of await sellableItems(page, origin)) {
     await page.goto(`${origin}${href}`)
-    const add = page.getByRole('button', { name: 'Add to bag' })
+    const add = page.getByRole('button', { name: 'Add to cart' })
     if ((await add.count()) === 1 && (await add.isEnabled())) {
       product = href
       break
@@ -84,24 +84,24 @@ test('purchase path: axe, keyboard-only run and accessibility tree', async ({
   expect(product, 'a sellable product in the live listing').not.toBeNull()
   await audit(page, 'product', axe, keyboard)
 
-  // 2. Keyboard only: Tab to "Add to bag", Enter. The actions' names are matched without case:
+  // 2. Keyboard only: Tab to "Add to cart", Enter. The actions' names are matched without case:
   // Chrome's accessibility tree names a `text-transform: uppercase` link in capitals ("CHECKOUT"
   // since the 2026-10-20 redesign), which a case-sensitive pattern never meets.
   await page.goto(`${origin}${product}`)
-  await tabTo(page, /^Add to bag$/i)
+  await tabTo(page, /^Add to cart$/i)
   await page.keyboard.press('Enter')
-  await expect(page.getByText('Added to your bag.')).toBeVisible()
+  await expect(page.getByText('Added to your cart.')).toBeVisible()
 
   // 3. The bag, then keyboard-only to checkout.
-  await page.goto(`${origin}/bag`)
-  await expect(page.getByRole('heading', { level: 1, name: /bag/i })).toBeVisible()
+  await page.goto(`${origin}/cart`)
+  await expect(page.getByRole('heading', { level: 1, name: /cart/i })).toBeVisible()
   await audit(page, 'bag', axe, keyboard)
   const cookies = await page.context().cookies()
   await tabTo(page, /^Checkout$/i)
   await page.keyboard.press('Enter')
   await page.waitForURL(/\/checkout/)
 
-  // 4. Checkout, filled by keyboard alone; the pin by its coordinate fallback.
+  // 4. Checkout, filled by keyboard alone; the pin by a pasted Google Maps link.
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await audit(page, 'checkout', axe, keyboard)
   await page.goto(`${origin}/checkout`)
@@ -109,17 +109,20 @@ test('purchase path: axe, keyboard-only run and accessibility tree', async ({
     [/full name/i, 'A11y Walkthrough'],
     [/whatsapp/i, '0812 0000 0001'],
     [/email/i, 'a11y-walkthrough@example.test'],
-    [/address/i, 'Jl. Teuku Umar, Denpasar'],
   ]
   for (const [label, value] of fields) {
     await tabTo(page, label)
     await page.keyboard.type(value)
   }
-  const pin = page.locator('input[inputmode="decimal"]')
-  await pin.nth(0).focus()
-  await page.keyboard.type(DENPASAR.lat)
+  // Where the parcel goes: the "Address" choice is checked; the arrow key moves to "Google Maps
+  // link" (no Maps key here to search an address), then the pasted link gives the pin.
+  await tabTo(page, /^Address$/)
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('radio', { name: 'Google Maps link' })).toBeChecked()
+  await tabTo(page, /^Paste a Google Maps link$/i)
+  await page.keyboard.type(`https://www.google.com/maps/@${DENPASAR.lat},${DENPASAR.lng},17z`)
   await page.keyboard.press('Tab')
-  await page.keyboard.type(DENPASAR.lng)
+  await expect(page.locator('input[type="hidden"][name="lat"]')).toHaveValue(DENPASAR.lat)
   await tabTo(page, /^Continue to payment$/i)
   await page.keyboard.press('Enter')
   await page.waitForURL(/\/order\//, { timeout: 30000 })

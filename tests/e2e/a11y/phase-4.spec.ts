@@ -213,12 +213,14 @@ test.describe('4.2.d the keyboard', () => {
     await page.goto('/style-guide')
     const tabbable = await page.evaluate(() => {
       const all = document.querySelectorAll<HTMLElement>(
-        'a[href], button, input, select, textarea, [tabindex]',
+        'a[href], button, input, select, textarea, summary, [tabindex]',
       )
       let n = 0
       for (const el of all) {
         const style = getComputedStyle(el)
-        const hidden = el.getClientRects().length === 0 || style.visibility === 'hidden'
+        // A closed <details> (the shop header's language dropdown) hides all but its summary.
+        const folded = el.tagName !== 'SUMMARY' && el.closest('details:not([open])') !== null
+        const hidden = folded || el.getClientRects().length === 0 || style.visibility === 'hidden'
         if (el.tabIndex < 0 || hidden || (el as HTMLButtonElement).disabled) continue
         el.dataset.qaTab = String(n++)
       }
@@ -286,6 +288,62 @@ test.describe('4.3.a the header on a phone', () => {
   })
 })
 
+// The owner's feedback of 2026-12-08: the shop header's languages are a dropdown — the current
+// code on a button, English and Bahasa Indonesia under it, Escape closing it, the page kept.
+test.describe('the shop header’s language dropdown', () => {
+  test('opens, closes on Escape, and switches the page’s language', async ({ page }, testInfo) => {
+    test.skip(meta(testInfo).site !== 'shop', 'the shop’s header alone has the dropdown')
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/collaboration')
+    const menu = page.locator('header nav[aria-label="Language"]').first()
+    const button = menu.locator('summary')
+    await expect(button).toHaveText(/^EN/)
+    await expect(menu.locator('a[hreflang]')).toHaveCount(2)
+    await expect(menu.locator('a[hreflang]').first()).toBeHidden()
+
+    await button.click()
+    await expect(menu.getByRole('link', { name: 'English' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    )
+    await expect(menu.getByRole('link', { name: 'Bahasa Indonesia' })).toBeVisible()
+    await axeClean(page, 'the language dropdown, open')
+    await page.keyboard.press('Escape')
+    await expect(menu.getByRole('link', { name: 'Bahasa Indonesia' })).toBeHidden()
+    await expect(button).toBeFocused()
+
+    await button.click()
+    await menu.getByRole('link', { name: 'Bahasa Indonesia' }).click()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'id')
+    expect(new URL(page.url()).pathname).toBe(`/id/${partnershipSlug('id')}`)
+    await expect(page.locator('header details summary').first()).toHaveText(/^ID/)
+  })
+})
+
+// The owner's feedback of 2026-12-08: no contact bar above the shop's header; the owner's accounts
+// and WhatsApp sit as icons beside the bag on a wide screen, and in the menu on a phone.
+test.describe('the shop header’s contact icons', () => {
+  test('sit beside the bag, with no contact bar above the header', async ({ page }, testInfo) => {
+    test.skip(meta(testInfo).site !== 'shop', 'the shop’s header alone has them')
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/')
+    await expect(page.locator('[data-contact="bar"]')).toHaveCount(0)
+    const header = page.locator('header').first()
+    const icons = header.locator('a[target="_blank"]')
+    expect(await icons.count(), 'at least WhatsApp’s icon').toBeGreaterThan(0)
+    const bag = (await header.locator('a[href$="/cart"]').first().boundingBox())!
+    for (const box of await Promise.all((await icons.all()).map((each) => each.boundingBox()))) {
+      // On the bag's line, at its right.
+      expect(Math.abs(box!.y + box!.height / 2 - (bag.y + bag.height / 2))).toBeLessThan(4)
+      expect(box!.x).toBeGreaterThan(bag.x)
+    }
+    await axeClean(page, 'the header with its icons')
+
+    await page.setViewportSize({ width: 390, height: 844 })
+    await expect(icons.first()).toBeHidden()
+  })
+})
+
 test.describe('4.3.e the homes and the partnership page', () => {
   for (const viewport of WIDTHS) {
     test(`are axe clean and fit the width in every locale at ${viewport.width} px`, async ({
@@ -313,11 +371,10 @@ test.describe('4.3.e the homes and the partnership page', () => {
     })
   }
 
-  // The 2026-10-20 redesign (`46b01853`, `6dfd57c2`) put a partner sign-in box at the foot of the
-  // page: the page leads to the apply form (`#apply`, the enquiry block's anchor), then ends in the
-  // partner's sign-in (`#signin`). The enquiry itself stays free of any sign-in, and the only
-  // password field on the page is the partner box's.
-  test('the partnership page leads to an apply form, with the partner sign-in in its own box', async ({
+  // The 2026-10-20 redesign (`46b01853`, `6dfd57c2`) led the page to the apply form (`#apply`, the
+  // enquiry block's anchor). Since the owner's feedback of 2026-12-08 the page ends there: no partner
+  // sign-in box (`#signin`) and no password field anywhere on the page.
+  test('the partnership page ends at its apply form, with no partner sign-in', async ({
     page,
   }, testInfo) => {
     test.skip(meta(testInfo).site !== 'shop', 'the shop alone has a partnership page')
@@ -325,24 +382,39 @@ test.describe('4.3.e the homes and the partnership page', () => {
       await page.goto(url)
       const main = page.locator('main')
       const ids = await main.locator('section').evaluateAll((all) => all.map((each) => each.id))
-      // The apply form comes before the sign-in, which closes the page.
-      expect(ids.indexOf('apply'), `${url} sections: ${ids.join()}`).toBeGreaterThanOrEqual(0)
-      expect(ids.at(-1), url).toBe('signin')
-      expect(ids.indexOf('apply'), url).toBeLessThan(ids.indexOf('signin'))
+      expect(ids.at(-1), `${url} sections: ${ids.join()}`).toBe('apply')
+      expect(ids, url).not.toContain('signin')
       // The apply form: visible, with the visitor's name, email and message, and no password.
       const apply = main.locator('section#apply')
       await expect(apply.locator('form')).toBeVisible()
       await expect(apply.locator('form input[name="name"]')).toBeVisible()
       await expect(apply.locator('form input[type="email"]')).toBeVisible()
       await expect(apply.locator('form input[name="message"]')).toBeVisible()
-      await expect(apply.locator('input[type="password"]')).toHaveCount(0)
       await expect(apply).not.toContainText(/sign in|log in|masuk akun/i)
-      // The sign-in is the partner box alone: every password field on the page is inside #signin.
-      expect(await main.locator('input[type="password"]').count()).toBe(
-        await main.locator('section#signin input[type="password"]').count(),
-      )
-      await expect(main.locator('section#signin input[type="password"]')).toBeVisible()
-      await expect(main.locator('section#signin input[type="email"]')).toBeVisible()
+      await expect(main.locator('input[type="password"]')).toHaveCount(0)
+    }
+  })
+
+  // The owner's feedback of 2026-12-08: on a wide screen the apply band's words and form widen
+  // together, with no wide empty middle between them.
+  test('the apply band keeps its words and form close on a wide screen', async ({
+    page,
+  }, testInfo) => {
+    test.skip(meta(testInfo).site !== 'shop', 'the shop alone has a partnership page')
+    for (const width of [1280, 1920, 2560]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/collaboration')
+      const apply = page.locator('main section#apply')
+      const words = await apply.locator('h2').evaluate((h2) => {
+        const box = h2.parentElement!.getBoundingClientRect()
+        return box.right
+      })
+      const form = (await apply.locator('form').boundingBox())!
+      const panel = await apply
+        .locator('form')
+        .evaluate((each) => each.closest('section > div:last-child')!.getBoundingClientRect().left)
+      expect(panel - words, `the middle gap at ${width} px`).toBeLessThan(128)
+      expect(form.width, `the form at ${width} px`).toBeGreaterThan(width >= 1920 ? 700 : 500)
     }
   })
 })

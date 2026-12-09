@@ -34,6 +34,11 @@ export const LEADS_COPY = t({
   filterStatus: { en: 'Status', id: 'Status' },
   filterAll: { en: 'All', id: 'Semua' },
   filterApply: { en: 'Filter', id: 'Saring' },
+  exportCsv: { en: 'Export CSV', id: 'Ekspor CSV' },
+  exportCsvHint: {
+    en: 'Download the leads this filter shows as a spreadsheet (CSV).',
+    id: 'Unduh calon pembeli yang tampil di saringan ini sebagai spreadsheet (CSV).',
+  },
   emptyList: { en: 'No leads here right now.', id: 'Belum ada calon pembeli di sini.' },
   noMessage: { en: 'No message.', id: 'Tidak ada pesan.' },
   pagePrev: { en: '← Newer', id: '← Lebih baru' },

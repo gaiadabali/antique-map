@@ -39,7 +39,8 @@ function assertBilingual(
   | { en: string; id: string }
   | { singular: { en: string; id: string }; plural: { en: string; id: string } }
   | undefined {
-  if (value === undefined || value === null) return undefined
+  // `false` is "no label at all" (a frameless group) — nothing to translate.
+  if (value === undefined || value === null || (value as unknown) === false) return undefined
   if (typeof value === 'string') {
     errors.push(`${path} is a plain string: ${JSON.stringify(value)}`)
     return undefined

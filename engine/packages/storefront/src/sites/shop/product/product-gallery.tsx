@@ -8,14 +8,17 @@
  * visitor who asks for less motion. The view in the track is itself the button that opens it large
  * in a dialog — a small enlarge icon in its corner says so, with no word — and the views out of
  * sight are inert. Escape, the close button or the backdrop close the dialog, and focus goes back
- * to the stage. The pictures are rendered on the server and handed in; this part only moves the
- * track and reads where it stands. Every word is a prop.
+ * to the stage. Enlarged, the views slide the same way in the dialog — a swipe or the arrows — and
+ * the stage is left on the view the dialog was left on (the owner, 2026-12-09). The pictures are
+ * rendered on the server and handed in; this part only moves the tracks and reads where they stand.
+ * Every word is a prop.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { Dialog } from '@engine/ui/dialog'
 import { Nodes } from '../ui/nodes'
 import styles from './product-gallery.module.css'
+import lightbox from './product-lightbox.module.css'
 
 export type GalleryView = {
   /** The view on the stage (a framed `PrintTile`). */
@@ -78,6 +81,7 @@ export function ProductGallery({
   nextLabel,
 }: Props) {
   const track = useRef<HTMLDivElement>(null)
+  const dialogTrack = useRef<HTMLDivElement>(null)
   const [at, setAt] = useState(0)
   const [open, setOpen] = useState(false)
   const view = views[at]
@@ -85,7 +89,7 @@ export function ProductGallery({
 
   // Where the track stands, read as it moves: one view is one track's width.
   useEffect(() => {
-    const element = track.current
+    const element = open ? dialogTrack.current : track.current
     if (!element || !many) return
     let frame = 0
     const read = () => {
@@ -101,16 +105,52 @@ export function ProductGallery({
       element.removeEventListener('scroll', later)
       if (frame !== 0) cancelAnimationFrame(frame)
     }
-  }, [many, views.length])
+  }, [many, views.length, open])
+
+  // Opening the dialog shows the stage's view; closing it leaves the stage on the dialog's. The
+  // dialog's track has its width only once it is open, so the move waits a frame.
+  const atRef = useRef(at)
+  useEffect(() => {
+    atRef.current = at
+  }, [at])
+  useEffect(() => {
+    if (!many) return
+    const frame = requestAnimationFrame(() => {
+      const element = open ? dialogTrack.current : track.current
+      if (element) element.scrollTo({ left: atRef.current * element.clientWidth, behavior: 'auto' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [open, many])
 
   const show = (index: number) => {
-    const element = track.current
+    const element = open ? dialogTrack.current : track.current
     if (!element) return
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     element.scrollTo({ left: index * element.clientWidth, behavior: still ? 'auto' : 'smooth' })
   }
   // The arrows go round: past the last view, the track slides back to the first.
   const step = (by: 1 | -1) => show((at + by + views.length) % views.length)
+
+  const arrows = (
+    <>
+      <button
+        type="button"
+        className={`${styles.arrow} ${styles.previous}`}
+        aria-label={previousLabel}
+        onClick={() => step(-1)}
+      >
+        {arrow('M7 1 1 7l6 6')}
+      </button>
+      <button
+        type="button"
+        className={`${styles.arrow} ${styles.next}`}
+        aria-label={nextLabel}
+        onClick={() => step(1)}
+      >
+        {arrow('m1 1 6 6-6 6')}
+      </button>
+    </>
+  )
 
   return (
     <div className={styles.gallery}>
@@ -135,26 +175,7 @@ export function ProductGallery({
         ) : (
           <div className={styles.stage}>{empty}</div>
         )}
-        {many && (
-          <>
-            <button
-              type="button"
-              className={`${styles.arrow} ${styles.previous}`}
-              aria-label={previousLabel}
-              onClick={() => step(-1)}
-            >
-              {arrow('M7 1 1 7l6 6')}
-            </button>
-            <button
-              type="button"
-              className={`${styles.arrow} ${styles.next}`}
-              aria-label={nextLabel}
-              onClick={() => step(1)}
-            >
-              {arrow('m1 1 6 6-6 6')}
-            </button>
-          </>
-        )}
+        {many && arrows}
       </div>
       {many && (
         <div className={styles.nodes}>
@@ -189,7 +210,27 @@ export function ProductGallery({
           variant="lightbox"
         >
           <div className={styles.frame}>
-            <div className={styles.large}>{view.large}</div>
+            {many ? (
+              <div className={lightbox.dialogRow}>
+                <div
+                  ref={dialogTrack}
+                  className={styles.track}
+                  // Focusable, so the keyboard's arrows scroll it too (axe: scrollable-region-focusable).
+                  tabIndex={0}
+                  role="group"
+                  aria-label={viewsLabel}
+                >
+                  {views.map((each, index) => (
+                    <div key={index} className={lightbox.dialogSlide} inert={index !== at}>
+                      <div className={styles.large}>{each.large}</div>
+                    </div>
+                  ))}
+                </div>
+                {arrows}
+              </div>
+            ) : (
+              <div className={styles.large}>{view.large}</div>
+            )}
           </div>
           <p className={styles.caption}>{caption}</p>
           {view.note ? <p className={styles.captionNote}>{view.note}</p> : null}

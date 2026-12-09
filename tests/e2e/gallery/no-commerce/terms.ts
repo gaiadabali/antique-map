@@ -77,8 +77,8 @@ export const BANNED_WORDS: readonly BannedTerm[] = [
 /** Link targets a gallery page must never carry (the ticket). */
 export const BANNED_HREFS: readonly BannedTerm[] = [
   {
-    pattern: '/(^|\\/)(bag|checkout|account|admin)(\\/|$|[?#])',
-    label: 'href → /bag|/checkout|/account|/admin',
+    pattern: '/(^|\\/)(bag|cart|checkout|account|admin)(\\/|$|[?#])',
+    label: 'href → /bag|/cart|/checkout|/account|/admin',
     reason: `${ABSENT}: no link to the shop's commerce or the admin`,
   },
 ]
