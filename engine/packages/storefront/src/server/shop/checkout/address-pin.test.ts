@@ -8,9 +8,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { limiters } from '@engine/site/limits'
 
 import { addressPin } from './address-pin'
+import { resetOsm } from './osm-pin'
 
 afterEach(() => {
   limiters.geocode.reset()
+  resetOsm()
 })
 
 const place = (label: string, lat: number, lng: number) => ({
@@ -25,14 +27,25 @@ const deps = (fetchJson?: (url: string) => Promise<{ status: number; body: unkno
 })
 
 describe('addressPin', () => {
-  it('without a key says so, and calls nothing', async () => {
+  it('without a key asks OpenStreetMap instead, and says so', async () => {
     const fetchJson = vi.fn()
+    const osm = vi.fn(async () => ({
+      status: 200,
+      body: [{ lat: '-8.6346', lon: '115.2005', display_name: 'Jalan Gambuh, Denpasar, Bali' }],
+    }))
     const answer = await addressPin('Jl. Gambuh 17, Denpasar', {
       address: null,
       serverKey: null,
       fetchJson,
+      osm: { fetchJson: osm, sleep: async () => undefined },
     })
-    expect(answer).toEqual({ ok: false, status: 400, reason: 'keyless' })
+    expect(answer).toEqual({
+      ok: true,
+      lat: -8.6346,
+      lng: 115.2005,
+      address: 'Jalan Gambuh, Denpasar, Bali',
+      source: 'osm',
+    })
     expect(fetchJson).not.toHaveBeenCalled()
   })
 
@@ -60,6 +73,7 @@ describe('addressPin', () => {
       lat: -8.6346,
       lng: 115.2005,
       address: 'Jl. Gambuh No.17, Denpasar, Bali',
+      source: 'google',
     })
     const url = String((fetchJson.mock.calls as unknown as string[][])[0]?.[0])
     expect(url).toContain('components=country:ID')

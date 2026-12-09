@@ -238,6 +238,19 @@ test.describe('Shop product page (6.1.c)', () => {
 
     await page.goto('/cart')
     await expect(page.getByText('Your cart is empty')).toBeVisible()
+    // The empty cart's words sit centred in the page (the owner, 2026-12-09).
+    const width = page.viewportSize()!.width
+    const back = (await page
+      .getByRole('main')
+      .getByRole('link', { name: /start browsing/i })
+      .boundingBox())!
+    expect(Math.abs(back.x + back.width / 2 - width / 2), 'the way back centred').toBeLessThan(4)
+    for (const part of [
+      page.getByRole('heading', { level: 1 }),
+      page.getByText('Your cart is empty'),
+    ]) {
+      expect(await part.evaluate((el) => getComputedStyle(el).textAlign)).toBe('center')
+    }
   })
 
   test('axe is clean on the out-of-stock product at 1280 px', async ({ page }) => {

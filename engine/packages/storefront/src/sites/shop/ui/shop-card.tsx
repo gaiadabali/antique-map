@@ -17,6 +17,8 @@ type Props = {
   /** The print's own width over height (`printRatioOf()`). */
   readonly ratio?: number
   readonly title: string
+  /** The name as shown, when it carries marks (a search's words); `title` otherwise. */
+  readonly heading?: ReactNode
   /** The right of the first row: a price, a count. */
   readonly aside?: ReactNode
   /** The second row, muted. */
@@ -27,7 +29,17 @@ type Props = {
   readonly as?: 'h2' | 'h3' | 'span'
 }
 
-export function ShopCard({ href, picture, ratio, title, aside, meta, badge, as = 'span' }: Props) {
+export function ShopCard({
+  href,
+  picture,
+  ratio,
+  title,
+  heading,
+  aside,
+  meta,
+  badge,
+  as = 'span',
+}: Props) {
   const Title = as
   return (
     <a href={href} className={styles.card}>
@@ -37,7 +49,7 @@ export function ShopCard({ href, picture, ratio, title, aside, meta, badge, as =
       </span>
       <span className={styles.info}>
         <span className={styles.row}>
-          <Title className={styles.title}>{title}</Title>
+          <Title className={styles.title}>{heading ?? title}</Title>
           {aside !== undefined && <span className={styles.aside}>{aside}</span>}
         </span>
         {meta !== undefined && <span className={`${styles.row} ${styles.meta}`}>{meta}</span>}

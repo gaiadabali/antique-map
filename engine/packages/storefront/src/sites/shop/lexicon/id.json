@@ -885,7 +885,14 @@
   "checkout.addressFinding": "Mencari alamat Anda di peta…",
   "checkout.addressFound": "Ditemukan di peta: {place}",
   "checkout.addressNotFound": "Kami tidak dapat menemukan alamat itu di peta. Tambahkan daerah atau kotanya, atau pakai tautan Google Maps.",
-  "checkout.addressNoSearch": "Pencarian alamat sedang tidak tersedia — pakai tautan Google Maps.",
   "product.previousView": "Tampilan sebelumnya",
-  "product.nextView": "Tampilan berikutnya"
+  "product.nextView": "Tampilan berikutnya",
+  "search.sku": "SKU",
+  "checkout.placeholder.name": "mis. Ayu Lestari",
+  "checkout.placeholder.whatsapp": "+62 812 3456 7890",
+  "checkout.placeholder.email": "nama@contoh.com",
+  "checkout.placeholder.address": "mis. Jl. Raya Ubud No. 12, Ubud, Gianyar, Bali",
+  "checkout.placeholder.notes": "mis. Pagar putih di sebelah warung, Villa Kembang",
+  "checkout.placeholder.giftNote": "mis. Selamat ulang tahun, Wayan!",
+  "checkout.osmCredit": "data peta © kontributor OpenStreetMap"
 }

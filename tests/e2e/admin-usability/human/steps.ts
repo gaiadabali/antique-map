@@ -128,7 +128,9 @@ export async function placePaidOrder(page: Page, info: TestInfo, tag: string): P
     for (const [label, value] of fields) await expect(page.getByLabel(label)).toHaveValue(value)
   }).toPass({ timeout: 20_000 })
   // The pin by a pasted Google Maps link (no Maps key needed; no typed coordinates since 2026-12-08).
-  await page.getByRole('radio', { name: 'Google Maps link' }).check()
+  // The choice shows only when the address can be searched (a server Maps key).
+  const linkChoice = page.getByRole('radio', { name: 'Google Maps link' })
+  if ((await linkChoice.count()) > 0) await linkChoice.check()
   await page.locator('#map-link').fill(`https://www.google.com/maps/@${PIN.lat},${PIN.lng},17z`)
   await page.locator('#map-link').blur()
   await expect(page.locator('input[type="hidden"][name="lat"]')).toHaveValue(String(PIN.lat))

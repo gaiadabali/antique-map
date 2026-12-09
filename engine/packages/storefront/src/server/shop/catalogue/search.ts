@@ -7,8 +7,9 @@
  * Postgres refuses the function — searching "Kerajinan" still finds "kerajinan", but a word's
  * accents must be typed as written; the FTS wave replaces this module whole).
  *
- * The SQL answers product ids only; the projection and the access rules stay in `./queries`, so
- * a search result is exactly a listing card.
+ * The SQL answers product ids — with the matched texts (name, description, SKU), so the results can
+ * say where the words were found (`./search-hits`); the projection and the access rules stay in
+ * `./queries`, so a search result is exactly a listing card.
  */
 import type { Payload } from 'payload'
 
@@ -19,7 +20,7 @@ import { recordsCarrySite } from '@engine/cms-shop/site'
  * one database holds both sites' rows (`site`); the shop's own holds the shop's alone.
  */
 const SEARCH_SQL = (unaccent: boolean, site: boolean) => `
-  SELECT p.id
+  SELECT p.id, pl.name, pl.description, p.sku
   FROM products AS p
   JOIN products_locales AS pl ON pl._parent_id = p.id AND pl._locale = $1
   WHERE p._status = 'published' ${site ? "AND p.site = 'shop' " : ''}AND (
@@ -47,12 +48,36 @@ function poolOf(payload: Payload): QueryPool {
   return pool as QueryPool
 }
 
+/** A matched product: its id and the texts the words were looked for in. */
+export type SearchMatch = {
+  readonly id: number
+  readonly name: string
+  readonly description: string
+  readonly sku: string
+}
+
+const matchOfRow = (row: Record<string, unknown>): SearchMatch => ({
+  id: Number(row.id),
+  name: typeof row.name === 'string' ? row.name : '',
+  description: typeof row.description === 'string' ? row.description : '',
+  sku: typeof row.sku === 'string' ? row.sku : '',
+})
+
 /** The ids of the published shop products the words match, ordered by creation. */
 export async function searchProductIds(
   payload: Payload,
   query: string,
   locale: 'en' | 'id',
 ): Promise<readonly number[]> {
+  return (await searchMatches(payload, query, locale)).map((match) => match.id)
+}
+
+/** The published shop products the words match, with the texts they matched in. */
+export async function searchMatches(
+  payload: Payload,
+  query: string,
+  locale: 'en' | 'id',
+): Promise<readonly SearchMatch[]> {
   const words = query.trim()
   if (words === '') return []
   const pattern = `%${words.toLowerCase()}%`
@@ -60,11 +85,11 @@ export async function searchProductIds(
   const site = recordsCarrySite(payload, 'products')
   try {
     const { rows } = await pool.query(SEARCH_SQL(true, site), [locale, pattern])
-    return rows.map((row) => Number(row.id))
+    return rows.map(matchOfRow)
   } catch (error) {
     // 42883 — undefined function: unaccent() is not installed on this database.
     if ((error as { code?: string }).code !== '42883') throw error
     const { rows } = await pool.query(SEARCH_SQL(false, site), [locale, pattern])
-    return rows.map((row) => Number(row.id))
+    return rows.map(matchOfRow)
   }
 }

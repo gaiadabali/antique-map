@@ -214,6 +214,7 @@ the page at request time, in server-rendered props or from a runtime-config endp
 | `ANTHROPIC_BASE_URL` | staging only: an Anthropic-compatible endpoint (https, no credentials in the URL) — staging runs the chat on OpenRouter GLM while the owner's key is pending (OA8); unset in production |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET` | bot protection on lead forms and the chat |
 | `GOOGLE_MAPS_BROWSER_KEY`, `GOOGLE_MAPS_SERVER_KEY` | the checkout's map and place search (the browser key, restricted by referrer to the shop's hosts, handed to the checkout page as a server-rendered prop) · `GET /api/x/geocode` (the server key, Geocoding only, never sent to a browser); a pair per environment, host-only (SECURITY.md S4) |
+| `OSM_USER_AGENT` | optional: the User-Agent the checkout sends to OpenStreetMap's public Nominatim, which it asks for a typed address when `GOOGLE_MAPS_SERVER_KEY` is blank (one request a second, answers cached, the credit shown with the result); unset, a neutral default |
 | `CRON_SECRET`, `REVALIDATE_SECRET`, `REVALIDATE_ORIGIN` | §5; the invalidation secret; `http://127.0.0.1:4030` on a host, where jobs and imports post invalidations |
 | `LEGACY_DATA_DIR` | workstations only: the crawl and the owner's export, outside git (DATA.md §8) |
 

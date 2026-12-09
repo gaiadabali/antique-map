@@ -7,7 +7,8 @@
 import type { SiteLocale } from '@engine/config/sites'
 import { createHref, SITES } from '@engine/config/sites'
 
-import type { ListingVM, ProductCardVM } from '../../../server/shop/catalogue/view-models'
+import type { SearchListingVM } from '../../../server/shop/catalogue/catalogue'
+import type { ProductCardVM } from '../../../server/shop/catalogue/view-models'
 import { shopShellText } from '../shell/shell-messages'
 import { Crumb } from '../ui/crumb'
 import { browseText } from './copy'
@@ -24,7 +25,8 @@ export function SearchView({
   productHref,
 }: {
   readonly query: string
-  readonly listing: ListingVM
+  /** The results, with where the words were found in each. */
+  readonly listing: SearchListingVM
   readonly locale: SiteLocale
   /** A result's product page, built by the page (the route helper stays on the server). */
   readonly productHref: (product: ProductCardVM) => string
@@ -46,7 +48,7 @@ export function SearchView({
         </h1>
       </div>
       {listing.items.length === 0 ? (
-        <p className={styles.empty}>{text('search.empty', { query })}</p>
+        <p className={`${styles.empty} ${styles.searchEmpty}`}>{text('search.empty', { query })}</p>
       ) : (
         <ul className={styles.grid}>
           {listing.items.map((product, index) => (
@@ -56,6 +58,8 @@ export function SearchView({
                 locale={locale}
                 href={productHref(product)}
                 lead={index < LEAD_CARDS}
+                query={query}
+                hit={listing.hits[String(product.id)]}
               />
             </li>
           ))}
