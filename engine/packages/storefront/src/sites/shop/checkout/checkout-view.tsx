@@ -15,6 +15,7 @@ import { formatRupiah } from '@engine/ui/format-rupiah'
 import { checkoutText } from './copy'
 import styles from './checkout.module.css'
 import { CheckoutForm, type CheckoutFormLabels } from './checkout-form'
+import hover from '../ui/hover-line.module.css'
 
 export type CheckoutViewProps = {
   readonly read: CheckoutRead
@@ -121,7 +122,11 @@ export function CheckoutView({ read, locale, browserKey }: CheckoutViewProps): R
           <p className={styles.deliveryNote}>{text('checkout.deliveryConfirmedNote')}</p>
 
           <div className={styles.back}>
-            <Button variant="quiet" href={href('cart', {}, locale)}>
+            <Button
+              variant="quiet"
+              href={href('cart', {}, locale)}
+              className={`${styles.backLink} ${hover.line}`}
+            >
               {text('checkout.backToBag')}
             </Button>
           </div>

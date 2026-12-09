@@ -1,14 +1,15 @@
-/* The shop's header (the handoff's oei.css §header): 3 equal columns, sticky, a hairline under it;
-   white on every page, the home's hero included (the design pass). The current link and language
-   in bold and still under the pointer; the others take a line under the pointer. Every value is a
-   token. */
+/* The shop's header (the handoff's oei.css §header, the UI/UX revision of 2026-12-07): the logo at
+   the left, the links beside it, the icons at the right; sticky, a hairline under it; white on
+   every page, and clear over the home's hero until the page moves (below). The current link and
+   language in bold and still under the pointer; the others take a line under the pointer. Every
+   value is a token. */
 
 .header {
   position: sticky;
   top: var(--shop-strip);
   z-index: 100;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   block-size: var(--shop-header);
   padding-inline: var(--shop-gutter);
@@ -19,11 +20,41 @@
     box-shadow var(--dur-in) var(--ease);
 }
 
-.left {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-width: 0;
+/* Over the home's hero (the UI/UX revision of 2026-12-08, a trial): clear, with no hairline, while
+   the page rests at its top, the hero's warm and white showing through; the page's first header's
+   height of scroll brings the white and the hairline back, and they stay. Tied to the scroll in
+   the browser itself, not a script; where that is not known (Firefox) the header stays white. With
+   reduced motion the white comes at once, not as a fade. */
+@keyframes clear {
+  from {
+    background-color: transparent;
+    box-shadow: inset 0 calc(-1 * var(--rule-hair)) 0 transparent;
+  }
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  :global(:root:has([data-clear-header])) .header {
+    animation: clear auto linear both;
+    animation-timeline: scroll(block root);
+    animation-range: 0 var(--shop-header);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(:root:has([data-clear-header])) .header {
+      animation-range: 0 1px;
+    }
+  }
+
+  /* search, the languages or the menu open: white at once, at one with the white panel below */
+  :global(:root:has([data-clear-header])) .header:has([aria-expanded='true']) {
+    animation: none;
+  }
+}
+
+/* The links: 64 px after the logo (the UI/UX revision of 2026-12-07), at least 48 before the icons. */
+.nav {
+  min-inline-size: 0;
+  margin-inline: var(--space-8) var(--space-7);
 }
 
 .navList {
@@ -47,29 +78,14 @@
   color: var(--color-text);
 }
 
-.navLink::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0.6875rem;
-  block-size: var(--rule-hair);
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--dur-in) var(--ease);
-}
-
-.navLink:not([aria-current='page']):hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
+/* its line under the pointer: `../ui/hover-line`, which every quiet call to action shares */
 
 .navLink[aria-current='page'] {
   font-weight: 700;
 }
 
 .logo {
-  justify-self: center;
+  justify-self: start;
   line-height: 0;
 }
 
@@ -84,41 +100,7 @@
   min-block-size: 0;
 }
 
-.right {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.locales {
-  margin-inline-end: var(--space-3);
-}
-
-.locales :global(.site-locales) ul,
-.drawerLocales :global(.site-locales) ul {
-  gap: var(--space-3);
-}
-
-.locales :global(.site-locales) a,
-.drawerLocales :global(.site-locales) a {
-  padding-inline: 0;
-  font: var(--shop-text-caps);
-  letter-spacing: var(--shop-tracking-caps);
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-.locales :global(.site-locales) a[aria-current='true'],
-.drawerLocales :global(.site-locales) a[aria-current='true'] {
-  font-weight: 700;
-}
-
-.locales :global(.site-locales) a:not([aria-current='true']):hover,
-.drawerLocales :global(.site-locales) a:not([aria-current='true']):hover {
-  text-decoration: underline;
-  text-underline-offset: 0.45em;
-}
+/* The right, its groups and their rules: `./header-right.module.css`. */
 
 .burger,
 .cross {
@@ -126,7 +108,6 @@
   place-items: center;
   inline-size: 44px;
   block-size: 44px;
-  margin-inline-start: calc(-1 * var(--space-3));
   padding: 0;
   border: 0;
   background: none;
@@ -142,9 +123,13 @@
   background: currentColor;
 }
 
-@media (max-width: 56.25rem) {
-  .nav,
-  .locales {
+/* On a phone (the UI/UX revisions of 2026-12-07): the logo at the left; search, the bag and the
+   owner's accounts at the right, then the menu button at the far right, 12 px apart from the
+   icons so it reads as its own control, its lines on the gutter where the drawer's close button
+   stands; the links and the languages are in the drawer. The header's own three columns hold the
+   logo, the icons and the button, the links being hidden. */
+@media (max-width: 47.999rem) {
+  .nav {
     display: none;
   }
 
@@ -152,11 +137,20 @@
     display: inline-flex;
     flex-direction: column;
     justify-content: center;
+    margin-inline: var(--space-3) calc(-1 * var(--space-3));
+  }
+}
+
+/* On the narrowest phones (320 px) the button touches the icons, so the logo keeps its air. */
+@media (max-width: 21.25rem) {
+  .burger {
+    margin-inline-start: 0;
   }
 }
 
 /* The phone's drawer: a full white sheet, the links as serif rows on hairlines. It slides in from
-   the left and back out the same way; with reduced motion it simply appears and goes. */
+   the right, the menu button's side (the UI/UX revision of 2026-12-07), and back out the same
+   way; with reduced motion it simply appears and goes. */
 .drawer {
   position: fixed;
   inset: 0;
@@ -181,7 +175,7 @@
 
 @keyframes drawer-in {
   from {
-    transform: translateX(-100%);
+    transform: translateX(100%);
   }
 
   to {
@@ -195,7 +189,7 @@
   }
 
   to {
-    transform: translateX(-100%);
+    transform: translateX(100%);
   }
 }
 
@@ -273,14 +267,13 @@
 
 .drawerNav a:not([aria-current='page']):hover > span {
   text-decoration: underline;
-  text-underline-offset: 0.2em;
   text-decoration-thickness: var(--rule-hair);
 }
 
+/* The languages straight under the links, where the accounts' icons stood before they moved into
+   the header (the UI/UX revision of 2026-12-07); the last link's hairline is the rule above them. */
 .drawerLocales {
-  margin-block-start: auto;
-  padding: var(--space-4) var(--shop-gutter) calc(var(--space-4) + env(safe-area-inset-bottom));
-  box-shadow: inset 0 var(--rule-hair) 0 var(--color-border);
+  padding: var(--space-3) var(--shop-gutter);
 }
 
 @media (prefers-reduced-motion: reduce) {

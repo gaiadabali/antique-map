@@ -1,5 +1,5 @@
 /**
- * One product as a rail shows it (the home's "Begin with these", a product page's recommendations):
+ * One product as a rail shows it (the home's "Begin with these"):
  * the shop's framed card leading to the product, its name, and its price from. One place, so the
  * rails draw the same card.
  */
@@ -44,7 +44,7 @@ export function FeaturedCard({
             src={product.image.url}
             srcSet={product.image.srcSet}
             alt={imageAlt(words, product.image)}
-            sizes="(max-width: 56.25rem) 45vw, 24vw"
+            sizes="(max-width: 47.999rem) 45vw, 24vw"
             unoptimized
           />
         ) : null

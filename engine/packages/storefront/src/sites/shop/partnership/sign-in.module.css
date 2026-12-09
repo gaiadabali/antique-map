@@ -89,7 +89,6 @@
   font: var(--shop-text-meta);
   color: var(--color-text-muted);
   text-decoration: underline;
-  text-underline-offset: 0.25em;
 }
 
 .forgot:hover {
@@ -116,7 +115,7 @@
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   /* the handoff keeps its 50 px band on a phone, and the words take the story's 24 px lead */
   .section {
     grid-template-columns: 1fr;

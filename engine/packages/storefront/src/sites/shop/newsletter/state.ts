@@ -16,9 +16,8 @@ export const INITIAL_NEWSLETTER_STATE: NewsletterState = { status: 'idle', error
 export const NEWSLETTER_CONSENT_VERSION = 'newsletter-2026-11-19'
 
 /**
- * Where the pop-up remembers, per browser, that this visitor has signed up: the one thing that
- * stops it (the UI/UX revision of 2026-11-25 — it opens on every visit and every reload until
- * then). A new key: the old `oei:newsletter-seen` only meant "has seen it", and must not keep it
+ * Where the pop-up remembers, per browser, that this visitor has signed up: then it never opens
+ * again. A new key: the old `oei:newsletter-seen` only meant "has seen it", and must not keep it
  * closed now.
  */
 export const NEWSLETTER_JOINED_KEY = 'oei:newsletter-joined'

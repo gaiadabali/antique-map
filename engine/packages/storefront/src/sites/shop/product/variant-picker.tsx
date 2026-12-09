@@ -2,7 +2,8 @@
 
 /**
  * The variant picker (6.1.b, 6.1.c; the redesign of 2026-10-20, the handoff's King & McGaw option
- * rows): the price, then the options as one ruled row — "Option: chosen" with a "?" when the
+ * rows): the price, what the page says under it ("About this product", the UI/UX revision of
+ * 2026-12-07), then the options as one ruled row — "Option: chosen" with a "?" when the
  * options are the shop's finishes — whose choices are a real radio group drawn as chips (the chosen
  * one ringed); an option whose every variant is sold out stays visible marked "Sold out", never a
  * silent grey. Then the 60 px Add to bag, which on a phone sits in a white bar fixed to the foot of
@@ -10,10 +11,11 @@
  * server (the server formats, the client never computes); the button posts to the real bag's
  * `addToBagAction`, which refuses an out-of-stock product or variant on the server.
  */
-import { useActionState, useState } from 'react'
+import { useActionState, useState, type ReactNode } from 'react'
 
 import { TextLink } from '@engine/ui/text-link'
 import { addToBagAction } from '../../../server/shop/bag/actions'
+import hover from '../ui/hover-line.module.css'
 import type { VariantPickerText } from './copy'
 import styles from './picker.module.css'
 
@@ -35,6 +37,8 @@ export type VariantPickerProps = {
   readonly productPriceText: string | null
   readonly available: boolean
   readonly bagHref: string
+  /** Drawn under the price, before the options: the product's own words, rendered by the page. */
+  readonly underPrice?: ReactNode
 }
 
 export function VariantPicker({
@@ -45,6 +49,7 @@ export function VariantPicker({
   productPriceText,
   available,
   bagHref,
+  underPrice = null,
 }: VariantPickerProps): React.ReactElement {
   const [chosen, setChosen] = useState<string | null>(variants[0]?.sku ?? null)
   const [state, add, pending] = useActionState(addToBagAction, null)
@@ -68,6 +73,7 @@ export function VariantPicker({
       <input type="hidden" name="productId" value={productId} />
       <input type="hidden" name="qty" value={1} />
       {priceText !== null && <p className={styles.price}>{priceText}</p>}
+      {underPrice}
 
       {variants.length > 0 && (
         <div className={styles.options}>
@@ -113,7 +119,8 @@ export function VariantPicker({
         </div>
       )}
 
-      {/* `data-chat-clear`: the floating chat button rises above this bar on a phone. */}
+      {/* `data-chat-clear`: the buy row, in the page on every screen (the UI/UX revision of
+          2026-12-08), so the floating chat button need not rise above it. */}
       <div className={styles.buyBar} data-chat-clear>
         <button
           type="submit"
@@ -144,7 +151,7 @@ export function VariantPicker({
           <>
             {' · '}
             {text.added}{' '}
-            <TextLink href={bagHref} className={styles.stockLink}>
+            <TextLink href={bagHref} className={`${styles.stockLink} ${hover.line}`}>
               {text.viewBag}
             </TextLink>
           </>

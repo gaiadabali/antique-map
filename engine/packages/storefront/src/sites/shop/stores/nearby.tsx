@@ -14,6 +14,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import type { Position } from '../../../server/shop/stores/group'
 import { CapsLink } from '../ui/caps-link'
+import hover from '../ui/hover-line.module.css'
 import { nearestFirst } from './distance'
 import { StoreCard, type StoreCardData, type StoreCardWords } from './store-card'
 import styles from './stores.module.css'
@@ -167,7 +168,7 @@ export function NearbyStores({
           {rest.length > 0 ? (
             <details className={styles.more}>
               {/* the words say which way it goes, and a chevron turns with it */}
-              <summary className={styles.seeAll}>
+              <summary className={`${styles.seeAll} ${hover.line}`}>
                 <span className={styles.whenClosed}>{words.seeAll}</span>
                 <span className={styles.whenOpen}>{words.fewer}</span>
               </summary>

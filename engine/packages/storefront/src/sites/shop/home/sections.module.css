@@ -144,34 +144,49 @@
   color: var(--color-text-muted);
 }
 
-@media (max-width: 56.25rem) {
+/* On a tablet (768 to 900 px; the design pass of 2026-12-08) the second original's frame stands
+   at its own shape, 240 px across, not in the tall 320 x 440 stage, so it sits 30 px from the
+   title and from the words; the words, the frame and the link gather in the half's middle. */
+@media (min-width: 48rem) and (max-width: 56.25rem) {
+  .editPanel {
+    justify-content: center;
+  }
+
+  .editArt {
+    display: grid;
+    justify-items: center;
+  }
+
+  .editArt .editTile {
+    --print-stage-inset: 0;
+
+    aspect-ratio: var(--print-ratio);
+    inline-size: min(15rem, calc(20rem * var(--print-ratio)));
+  }
+}
+
+@media (max-width: 47.999rem) {
   .story {
     grid-template-columns: 1fr;
   }
 
-  /* the prints become a sideways slider of 311 px, as drawn; the slider is a named, focusable
-     group, so a keyboard can scroll it too */
+  /* the two prints one under the other (the design pass: no sideways slider), each the column's
+     width at its own shape, no empty margin round it, so the frames stand an even 32 apart */
   .storyPhotos {
     order: -1;
-    display: flex;
-    margin-inline: calc(-1 * var(--shop-gutter));
-    padding-inline: var(--shop-gutter);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-6);
   }
 
-  .storyPhotos > * {
-    flex: 0 0 19.4375rem;
-    scroll-snap-align: start;
+  .storyPhotos .photo {
+    --print-stage-inset: 0;
+
+    aspect-ratio: var(--print-ratio);
+    inline-size: min(100%, calc(28rem * var(--print-ratio)));
   }
 
-  .storyPhotos:focus-visible {
-    outline: var(--focus-width) solid var(--color-focus);
-    outline-offset: -2px;
-  }
-
-  /* under the slider: the grid's 24 plus the handoff's own 24 */
+  /* under the prints: the grid's 24 plus the handoff's own 24 */
   .storyText {
     max-inline-size: none;
     margin-block-start: var(--space-5);
@@ -182,24 +197,72 @@
   }
 
   .edit {
+    position: relative;
     grid-template-columns: 1fr;
     min-block-size: 0;
   }
 
-  .editPhoto {
-    display: none;
+  /* the page's last band (the home always ends on it): a hairline along its foot, centred, 80% of
+     the content's width (the band less its two gutters), between it and the footer; on a phone only;
+     a desktop and a tablet, which take the desktop layout, have none (the design pass) */
+  .edit:last-child::after {
+    content: '';
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: calc(var(--shop-gutter) + (100% - 2 * var(--shop-gutter)) / 10);
+    border-block-end: var(--rule-hair) solid var(--color-border);
   }
 
-  /* one column on a phone: no seam to draw */
+  /* one column on a phone, top to bottom: the map, a hairline, the second original, then the
+     words and the link (the design pass); each print at its own shape, no empty margin round it,
+     so the hairline stands an even 32 from both */
+  .editPhoto {
+    justify-items: center;
+    padding: var(--space-5) var(--space-5) 0;
+  }
+
+  .editPhoto .original {
+    justify-self: stretch;
+    justify-items: center;
+  }
+
+  .editPhoto .editWall {
+    --print-stage-inset: 0;
+
+    aspect-ratio: var(--print-ratio);
+    block-size: auto;
+    inline-size: min(100%, calc(26rem * var(--print-ratio)));
+  }
+
+  /* no seam between halves to draw; the hairline between the originals instead, centred, 80% of
+     the content's width */
   .editStack::before {
     display: none;
   }
 
   .editPanel {
-    padding: var(--space-5);
+    padding: var(--space-6) var(--space-5) var(--space-5);
+  }
+
+  .editPanel::before {
+    content: '';
+    inline-size: 80%;
+    margin-block-end: var(--space-6);
+    border-block-start: var(--rule-hair) solid var(--color-border);
   }
 
   .editArt {
-    inline-size: 18.125rem;
+    order: -1;
+    display: grid;
+    justify-items: center;
+    inline-size: 100%;
+    margin-block: 0 var(--space-6);
+  }
+
+  .editArt .editTile {
+    --print-stage-inset: 0;
+
+    aspect-ratio: var(--print-ratio);
+    inline-size: min(15rem, calc(20rem * var(--print-ratio)));
   }
 }

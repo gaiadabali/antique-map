@@ -3,27 +3,18 @@
 .gallery {
   /* the lightbox's frame wraps its picture, so it is as wide as the picture */
   --dialog-width: fit-content;
-  --lightbox-frame: 0rem;
+  --lightbox-frame: var(--space-4);
 
   min-inline-size: 0;
 }
 
-/* several pictures: the lightbox's row holds them all side by side, so its frame takes a set
-   width — the window's, less the gutters, at most 72 rem (fit-content, or a percentage, would add
-   the pictures up) — and each picture fits inside it */
-.gallery[data-many] {
-  --dialog-width: min(calc(100vw - 2 * var(--shop-gutter)), 72rem);
-}
-
-/* the stage: white, 531 px tall, the framed print centred in it */
-.stage {
+/* the stage and, with more than one view, an arrow at either side of it */
+.stageRow {
   position: relative;
-  display: grid;
-  block-size: 33.1875rem;
-  background: var(--color-surface);
 }
 
-/* the views in one row the buyer swipes; each fills the stage and snaps into place */
+/* the views side by side, one in sight: the track slides to the next as the rails do (`../ui/rail`,
+   the UI/UX revision of 2026-12-08), a swipe stopping at every view */
 .track {
   display: flex;
   overflow-x: auto;
@@ -36,16 +27,35 @@
   display: none;
 }
 
-.slide {
+/* the stage: white, 531 px tall, the framed print centred in it; the whole stage is the button
+   that enlarges the view (the UI/UX revision of 2026-12-07: no Enlarge button under it) */
+.stage {
   position: relative;
   display: grid;
-  flex: 0 0 100%;
+  flex: none;
+  inline-size: 100%;
+  block-size: 33.1875rem;
+  padding: 0;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: zoom-in;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
 
-.stage > :first-child,
-.slide > :first-child {
+/* the ring 3 px outside the stage, as before the track: drawn by the track, which would clip the
+   stage's own */
+.stage:focus-visible {
+  outline: none;
+}
+
+.track:has(> .stage:focus-visible) {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.stage > :not(.zoom) {
   --print-tile-bg: var(--color-surface);
   --print-tile-bg-hover: var(--color-surface);
   --print-stage-inset: 4%;
@@ -54,75 +64,71 @@
   block-size: 100%;
 }
 
-/* previous and next, at the stage's sides; the swipe is the phone's way, so they show from the
-   tablet up */
+/* with the arrows at its sides, the print keeps 56 px clear of each */
+.stageRow[data-many] .stage > :not(.zoom) {
+  --print-stage-inset: 4% 3.5rem;
+}
+
+/* the enlarge icon, no word: a small white square in the stage's corner, inked under the pointer,
+   which stays the plain arrow over it (the UI/UX revision of 2026-12-07: no magnifier there) */
+.zoom {
+  position: absolute;
+  cursor: default;
+  inset-block-end: var(--space-4);
+  inset-inline-end: var(--space-4);
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-border);
+  transition:
+    background-color var(--dur-out) var(--ease),
+    color var(--dur-out) var(--ease);
+}
+
+.zoom svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.stage:hover .zoom {
+  background: var(--color-text);
+  color: var(--color-surface);
+}
+
+/* the arrows: the rails' chevrons, larger, each a 44 px target at the stage's middle */
 .arrow {
   position: absolute;
   inset-block-start: 50%;
-  z-index: 1;
-  display: none;
+  display: grid;
   place-items: center;
   inline-size: 2.75rem;
   block-size: 2.75rem;
   padding: 0;
-  border: var(--rule-hair) solid var(--color-border);
-  background: var(--color-surface);
+  border: 0;
+  background: none;
   color: var(--color-text);
-  font: var(--text-body-large);
-  line-height: 1;
   translate: 0 -50%;
   cursor: pointer;
-  transition:
-    border-color var(--dur-out) var(--ease),
-    box-shadow var(--dur-out) var(--ease);
+  transition: opacity var(--dur-out) var(--ease);
 }
 
-/* hover: a ringed ink border, as the chips are drawn (the owner, 2026-12-09) */
-.arrow:hover:not(:disabled) {
-  border-color: var(--color-text);
-  box-shadow:
-    inset 0 0 0 var(--rule-hair) var(--color-text),
-    inset 0 0 0 0.1875rem var(--color-surface),
-    inset 0 0 0 0.25rem var(--color-text);
+.arrow:hover {
+  opacity: 0.6;
 }
 
-.arrow:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.arrow:focus-visible {
-  outline: var(--focus-width) solid var(--color-focus);
-  outline-offset: var(--space-1);
+.arrow svg {
+  inline-size: 0.625rem;
+  block-size: 1.125rem;
 }
 
 .previous {
-  inset-inline-start: var(--space-3);
+  inset-inline-start: var(--space-1);
 }
 
 .next {
-  inset-inline-end: var(--space-3);
-}
-
-@media (min-width: 56.3125rem) {
-  .arrow {
-    display: grid;
-  }
-}
-
-/* the whole picture is the button that enlarges it */
-.zoom {
-  position: absolute;
-  inset: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: zoom-in;
-}
-
-.zoom:focus-visible {
-  outline: var(--focus-width) solid var(--color-focus);
-  outline-offset: calc(-1 * var(--space-1));
+  inset-inline-end: var(--space-1);
 }
 
 .note,
@@ -142,11 +148,23 @@
   font-size: 0.5625rem;
 }
 
+/* a node for each view under the stage, the views' buttons 12 px under them (the UI/UX
+   revisions of 2026-12-08: `../ui/nodes`, on a phone, then on every screen) */
+.nodes {
+  margin-block-start: var(--space-2);
+}
+
+.nodes + .note,
+.nodes ~ .thumbs {
+  margin-block-start: var(--space-3);
+}
+
+/* the views, centred under the stage (the UI/UX revision of 2026-12-07) */
 .thumbs {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
   justify-content: center;
+  align-items: flex-start;
   gap: var(--shop-gap);
   margin: var(--space-4) 0 0;
   padding: 0;
@@ -174,42 +192,11 @@
   --print-stage-inset: 12%;
 }
 
-/* the lightbox: the picture alone on the scrim — no frame, no mat (the owner, 2026-12-09) — its
-   caption in small capitals beneath */
+/* the lightbox: the picture on white in an ink frame, its caption in small capitals beneath */
 .frame {
-  position: relative;
-}
-
-/* the dialog's own row, swiped the same way as the stage's */
-.dialogTrack {
-  display: flex;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.dialogTrack:focus-visible {
-  outline: var(--focus-width) solid var(--color-focus);
-  outline-offset: var(--space-1);
-}
-
-.dialogTrack::-webkit-scrollbar {
-  display: none;
-}
-
-.dialogSlide {
-  display: grid;
-  flex: 0 0 100%;
-  place-items: center;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-
-/* on a phone the arrows stay hidden on the stage, where a swipe moves it; in the dialog they show
-   at every width, inside the frame */
-.frame .arrow {
-  display: grid;
+  padding: var(--lightbox-frame);
+  background: var(--color-surface-dark);
+  box-shadow: var(--shadow-panel);
 }
 
 .caption {
@@ -234,17 +221,17 @@
   opacity: 0.7;
 }
 
-/* the dialog's picture: the print's own shape, no margin and no background, as large as the
-   window allows (its height less the caption, its width less the gutters), whole */
+/* the dialog's picture: the print's own shape with an even margin on white, as large as the
+   window allows (its height less the frame and the caption, its width less the gutters), whole */
 .large {
   display: grid;
   place-items: center;
+  background: var(--color-surface);
 }
 
 .large > * {
-  --print-tile-bg: transparent;
-  --print-tile-bg-hover: transparent;
-  --print-stage-inset: 0%;
+  --print-tile-bg: var(--color-surface);
+  --print-stage-inset: 9%;
 
   aspect-ratio: var(--print-ratio);
   inline-size: min(
@@ -252,19 +239,51 @@
     calc((100dvh - 10rem) * var(--print-ratio)),
     calc(60rem * var(--print-ratio))
   );
-  max-inline-size: 100%;
   block-size: auto;
 }
 
+/* a phone and a tablet (to 900 px), where the page stacks (product.module.css) */
 @media (max-width: 56.25rem) {
+  /* the stage gives way to a short screen, so the print, and the dots and the views under it when
+     there are more views, show inside the browser's bars (Safari leaves a 390 px iPhone about
+     664 px): the screen less what stands above the gallery (product.module.css), the dots and the
+     views (116 px) and 16 px of air; never under 16rem (the UI/UX revisions of 2026-12-08) */
   .stage {
     block-size: auto;
     aspect-ratio: 1 / 1.1;
+    max-block-size: max(16rem, calc(100svh - var(--gallery-above, 0rem) - 1rem));
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
+  .stageRow[data-many] .stage {
+    max-block-size: max(16rem, calc(100svh - var(--gallery-above, 0rem) - 8.25rem));
+  }
+
+  /* on a phone the arrows sit on the stage's very edge and the print keeps 36 px clear of each,
+     so it loses less of the narrow width to them; and 56 px clear of the stage's foot, where the
+     enlarge icon sits 8 px in, so a print as tall as the stage never runs under the icon */
+  .stageRow[data-many] .stage > :not(.zoom) {
+    --print-stage-inset: 4% 2.25rem 3.5rem;
+  }
+
+  .stageRow[data-many] .zoom {
+    inset-block-end: var(--space-2);
+    inset-inline-end: var(--space-2);
+  }
+
+  /* the arrows at the print's middle, which the clear foot lifts 20 px over the stage's */
   .arrow {
-    transition: none;
+    inset-block-start: calc(50% - 1.25rem);
+  }
+
+  .previous {
+    inset-inline-start: 0;
+  }
+
+  .next {
+    inset-inline-end: 0;
+  }
+
+  .gallery {
+    --lightbox-frame: var(--space-2);
   }
 }

@@ -1,5 +1,6 @@
 /* The shop's partnership page (the redesign of 2026-10-20, the handoff's oei.css §partnership):
-   hero halves, a warm trust band, alternating stories, the apply band. Every value is a token. */
+   hero halves (page-hero.module.css), a trust band, alternating stories, the apply band.
+   Every value is a token. */
 
 /* Breaks out of the shell's reading column to the full width, flush with the header. */
 .wrap {
@@ -9,78 +10,50 @@
   margin-block: calc(-1 * var(--space-7)) calc(-1 * var(--space-8));
 }
 
+/* opening with its hero (page-hero.module.css), the page runs under the sticky header too, which
+   lies clear over the hero as over the home's */
+.wrap:has(> [data-clear-header]) {
+  margin-block-start: calc(-1 * (var(--space-7) + var(--shop-header)));
+}
+
 .eyebrow {
   display: block;
   color: var(--shop-umber);
 }
 
-/* hero: 694 px, two halves */
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  block-size: 43.375rem;
-}
-
-.heroWords {
-  display: grid;
-  place-items: center;
-  background: var(--shop-warm);
-}
-
-.heroBlock {
-  inline-size: 26.875rem;
-  max-inline-size: calc(100% - 2 * var(--shop-gutter));
-  padding: 1.5625rem 1.5625rem 2.1875rem;
-  text-align: center;
-}
-
-.heroTitle {
-  margin: 0.9375rem 0 0;
-  font: var(--shop-title-hero);
-  text-wrap: balance;
-}
-
-.heroLede {
-  margin: 0.9375rem 0 0;
-  font: var(--shop-text-body);
-  color: var(--color-text-muted);
-}
-
-.heroActions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-1) var(--space-5);
-  margin-block-start: 1.3125rem;
-}
-
-.heroWall {
-  display: grid;
-  background: var(--shop-well);
-}
-
-.heroWall .heroTile {
-  --print-stage-inset: 12% 14%;
-
-  aspect-ratio: auto;
-  block-size: 100%;
-}
-
-/* the facts on a warm band, one row of as many equal columns as there are facts (the owner sets
-   them; two since the owner's feedback of 2026-11-19 dropped the paper and the workshop) */
+/* the facts, one row of as many equal columns as there are facts (the owner sets them; two since
+   the owner's feedback of 2026-11-19 dropped the paper and the workshop), on the page's white as
+   the story under them, a hairline between the columns and none over the band (the UI/UX
+   revisions of 2026-12-09) */
 .trust {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: var(--shop-gap);
+  gap: 0;
   margin: 0;
   padding: 2.5rem var(--shop-gutter) var(--shop-section);
   list-style: none;
-  font: var(--shop-text-caps);
   text-align: center;
-  background: var(--shop-warm);
-  border-block-start: var(--rule-hair) solid var(--shop-rule-mid);
+}
+
+/* each fact a size container, so its words scale with its column; the line stands 8 px proud of
+   the words above and below, and 16 px clear of them at the sides */
+.trust > li {
+  container-type: inline-size;
+  padding: var(--space-2) var(--space-4);
+}
+
+/* in the H2 titles' face ("Become a Retailer"), not as headings: at the H2s' 38 px where the
+   column allows, else small enough that the longest fact, "Pengiriman ke seluruh Indonesia &
+   dunia" (16.2 em), keeps to one line (the UI/UX revision of 2026-12-09) */
+.fact {
+  display: block;
+  font: var(--shop-title-hero);
+  font-size: min(2.375rem, 5.75cqi);
+}
+
+.trust > li + li {
+  border-inline-start: var(--rule-hair) solid var(--shop-rule-mid);
 }
 
 /* a story: words 414 | 24 | two 4:5 prints; the second on the warm band */
@@ -190,7 +163,11 @@
   color: var(--color-text-muted);
 }
 
+/* a quiet call to action as the shop's others (`../ui/caps-link`): no line at rest, the hairline
+   drawn in under the pointer (`../ui/hover-line`), a step heavier than the words (the UI/UX
+   revision of 2026-12-09) */
 .talkLink {
+  font-weight: 600;
   color: var(--color-text);
 }
 
@@ -206,41 +183,33 @@
   background: var(--color-surface);
 }
 
-@media (max-width: 56.25rem) {
-  .hero {
-    grid-template-columns: 1fr;
-    block-size: auto;
-  }
-
-  .heroWords {
-    min-block-size: 26.375rem;
-    padding-block: var(--space-7);
-  }
-
-  .heroBlock {
-    inline-size: 100%;
-  }
-
-  .heroTitle {
-    font-size: 1.75rem;
-  }
-
-  .heroWall {
-    block-size: 26.375rem;
-  }
-
+@media (max-width: 47.999rem) {
+  /* on a phone the facts stack, one to a row, a hairline between them */
   .trust {
     grid-auto-flow: row;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-4) var(--shop-gap);
+    grid-template-columns: 1fr;
     padding-block: var(--space-6);
+  }
+
+  .trust > li {
+    padding-block: var(--space-4);
+  }
+
+  /* no larger than a phone's H2s, 28 px */
+  .fact {
+    font-size: min(1.75rem, 5.75cqi);
+  }
+
+  .trust > li + li {
+    border-inline-start: 0;
+    border-block-start: var(--rule-hair) solid var(--shop-rule-mid);
   }
 
   .story {
     grid-template-columns: 1fr;
   }
 
-  /* under the slider: the grid's 24 plus the handoff's own 24 */
+  /* under the prints: the grid's 24 plus the handoff's own 24 */
   .storyText {
     max-inline-size: none;
     margin-block-start: var(--space-5);
@@ -250,26 +219,22 @@
     font-size: 1.75rem;
   }
 
-  /* the prints become a sideways slider of 311 px, as drawn; the slider is a named, focusable
-     group, so a keyboard can scroll it too */
+  /* the two prints one under the other, as the home's trade story (the UI/UX revision of
+     2026-12-09: no sideways slider), each at its own shape, no empty margin round it, so the
+     frames stand an even 32 apart; 40% smaller than the home's, so 60% of the column across and
+     at most 60% of its 448 tall, centred */
   .storyPhotos {
     order: -1;
-    display: flex;
-    margin-inline: calc(-1 * var(--shop-gutter));
-    padding-inline: var(--shop-gutter);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-6);
   }
 
-  .storyPhotos > * {
-    flex: 0 0 19.4375rem;
-    scroll-snap-align: start;
-  }
+  .storyPhotos .photo {
+    --print-stage-inset: 0;
 
-  .storyPhotos:focus-visible {
-    outline: var(--focus-width) solid var(--color-focus);
-    outline-offset: -2px;
+    aspect-ratio: var(--print-ratio);
+    inline-size: min(60%, calc(0.6 * 28rem * var(--print-ratio)));
   }
 
   .apply {

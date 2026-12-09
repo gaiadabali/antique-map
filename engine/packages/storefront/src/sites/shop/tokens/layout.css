@@ -17,6 +17,9 @@
   /* what sticks at the top of the screen: the contact bar and the header under it */
   --shop-chrome: calc(var(--shop-strip) + var(--shop-header));
   --shop-logo: 3.5rem;
+  /* the width of the header's icon targets (search, bag, the owner's accounts): 32 px for a
+     mouse, as the contact bar's were; 44 px on touch and on a phone */
+  --shop-tool: 2rem;
   --shop-footer-logo: 5.25rem;
 
   /* type: Cormorant for titles, Karla for everything read or clicked */
@@ -32,6 +35,15 @@
   --shop-title-about: 500 3rem / 1.2 var(--font-display); /* 48 */
   --shop-numeral: 500 2rem / 2.5rem var(--font-display); /* the process band's 01 02 03 */
 
+  /* Every underline sits under the letters' tails, 3 px below them, never through a p, g or y (the
+     UI/UX revision of 2026-12-07): 3 px, as the header's links' line sits under their words. Both
+     inherit, so a link inside running text and a button take them too; the links' own rule reads
+     the knob (`@engine/site` shell). */
+  --link-underline-offset: 0.1875rem;
+
+  text-underline-position: under;
+  text-underline-offset: var(--link-underline-offset);
+
   /* colours the shop's own components name */
   --shop-well: var(--primitive-oei-well);
   --shop-well-hover: var(--primitive-oei-well-hover);
@@ -43,7 +55,8 @@
   --shop-on-umber: var(--primitive-oei-white);
   --shop-sheet-shadow: 0 -2px 8px #00000014;
 
-  /* a print framed in code: a soft-black frame, a 7 % mount, over a grey well */
+  /* a print framed in code: a soft-black frame, a 7 % mount, hung on the page itself (the UI/UX
+     revision of 2026-12-07: no grey well behind it) */
   --shop-frame: var(--primitive-oei-ink);
   --shop-frame-width: clamp(4px, 0.5cqi, 8px);
   --shop-mount-pad: 7%;
@@ -58,21 +71,13 @@
   --button-tracking: var(--shop-tracking-caps);
   --button-case: uppercase;
   --print-tile-ratio: 10 / 13;
-  --print-tile-bg: var(--shop-well);
-  --print-tile-bg-hover: var(--shop-well-hover);
-  /* Every picture full bleed on its tile (the owner's feedback of 2026-12-08): no code frame, no
-     mount, no margin and no shadow — the picture whole, as wide or as tall as the tile allows; the
-     well shows only where its shape differs from the tile's. */
-  --print-stage-inset: 0;
-  --print-stage-inset-small: 0;
-  --print-stage-inset-large: 0;
-  --print-frame-width: 0;
-  --print-frame-color: transparent;
-  --print-mount-pad: 0;
-  --print-mount: transparent;
-  --print-shadow: none;
-  --print-shadow-lift: none;
-  --print-lift: 0;
+  --print-tile-bg: transparent;
+  --print-tile-bg-hover: transparent;
+  --print-stage-inset: 9% 11%;
+  --print-frame-width: var(--shop-frame-width);
+  --print-frame-color: var(--shop-frame);
+  --print-mount-pad: var(--shop-mount-pad);
+  --print-mount: var(--shop-mount);
   --pager-rule: var(--shop-rule-mid);
   --pager-font: 400 0.75rem / 1 var(--font-body);
   --field-label-font: var(--shop-text-caps);
@@ -101,16 +106,18 @@
   [data-site='shop'] {
     --button-height: 2.75rem;
     --button-height-small: 2.75rem;
+    --shop-tool: 2.75rem;
   }
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   [data-site='shop'] {
     --shop-gutter: 0.75rem;
     --shop-gap: 0.375rem;
     --shop-section: 2.25rem;
     --shop-header: 4.25rem;
     --shop-logo: 3rem;
+    --shop-tool: 2.75rem;
     --shop-footer-logo: 4.5rem;
     --shop-title-product: 500 2.25rem / 1.17 var(--font-display);
     --shop-title-about: 500 2.25rem / 1.17 var(--font-display);

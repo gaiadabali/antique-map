@@ -1,13 +1,16 @@
 /**
  * The shop's card (the redesign of 2026-10-20, the handoff's Poster Club card): the print framed
- * on its grey well (the shared `PrintTile`, which the shop's tokens frame and mount), a small white
- * badge at its top left, then two 13 px rows — the name and the price, then a muted line. The whole
- * card is one plain link (no prefetch: a storefront page costs a database read). Every word arrives
- * as a prop.
+ * on the page (the shared `PrintTile`, which the shop's tokens frame and mount), a small white
+ * badge at its top left, then its words in 13 px. Every card — a product, a collection, a theme —
+ * stands its frame at the foot of a square place and centres its words just under it (the UI/UX
+ * revision of 2026-12-07): the name on one line, the price or the count on the next, then a muted
+ * line. The whole card is one plain link (no prefetch: a storefront page costs a database read).
+ * Every word arrives as a prop.
  */
 import type { ReactNode } from 'react'
 
 import { PrintTile, PrintTileNote } from '@engine/ui/print-tile'
+import hover from './hover-line.module.css'
 import styles from './shop-card.module.css'
 
 type Props = {
@@ -19,9 +22,9 @@ type Props = {
   readonly title: string
   /** The name as shown, when it carries marks (a search's words); `title` otherwise. */
   readonly heading?: ReactNode
-  /** The right of the first row: a price, a count. */
+  /** The line under the name: a price, a count. */
   readonly aside?: ReactNode
-  /** The second row, muted. */
+  /** The last line, muted. */
   readonly meta?: ReactNode
   /** A word on the well's corner: Sold out, Digital mockup. */
   readonly badge?: string | null
@@ -48,11 +51,12 @@ export function ShopCard({
         <PrintTile ratio={ratio}>{picture ?? <PrintTileNote>{title}</PrintTileNote>}</PrintTile>
       </span>
       <span className={styles.info}>
-        <span className={styles.row}>
-          <Title className={styles.title}>{heading ?? title}</Title>
-          {aside !== undefined && <span className={styles.aside}>{aside}</span>}
-        </span>
-        {meta !== undefined && <span className={`${styles.row} ${styles.meta}`}>{meta}</span>}
+        <Title className={styles.title}>
+          {/* under the pointer, the header's line, under each line of the name (`./hover-line`) */}
+          <span className={hover.text}>{heading ?? title}</span>
+        </Title>
+        {aside !== undefined && <span className={styles.aside}>{aside}</span>}
+        {meta !== undefined && <span className={styles.meta}>{meta}</span>}
       </span>
     </a>
   )

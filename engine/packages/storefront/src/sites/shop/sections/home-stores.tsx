@@ -1,6 +1,7 @@
 /**
  * The home's "Stores" (TASKS.md 28.2; the owner's feedback of 2026-11-19): the flagship stores by
- * area, the regions and Nearby as links into the stores page, and "See all stores". The read is the
+ * area, the regions as links into the stores page (no Nearby since the UI/UX revision of
+ * 2026-12-09), and "See all stores". The read is the
  * stores page's own public projection (`server/shop/stores`), streamed; with no listed store, or a
  * failed read, the section is left out.
  */
@@ -12,6 +13,7 @@ import { storeDirectory, type StoreDirectoryData } from '../../../server/shop/st
 import { storesText } from '../stores/copy'
 import { areaAnchors, sectionLabels } from '../stores/stores-view'
 import { CapsLink } from '../ui/caps-link'
+import hover from '../ui/hover-line.module.css'
 import { sectionsText } from './copy'
 import styles from './sections.module.css'
 
@@ -26,12 +28,9 @@ async function Stores({ locale }: { readonly locale: SiteLocale }) {
   const t = sectionsText(locale)
   const words = storesText(locale)
   const storesHref = createHref(SITES.shop)('stores', {}, locale)
-  // The stores page's own anchors, so a region link (and Nearby) lands on its section.
+  // The stores page's own anchors, so a region link lands on its section.
   const anchors = areaAnchors(sectionLabels(data, words)).slice(data.flagships.length > 0 ? 1 : 0)
-  const links = [
-    ...data.regions.map((group) => words(`stores.region.${group.region}`)),
-    ...(data.nearby.length > 0 ? [words('stores.nearby')] : []),
-  ]
+  const links = data.regions.map((group) => words(`stores.region.${group.region}`))
   return (
     <section className={styles.band} aria-labelledby="home-stores">
       <h2 id="home-stores" className={styles.bandTitle}>
@@ -53,7 +52,9 @@ async function Stores({ locale }: { readonly locale: SiteLocale }) {
       <ul className={styles.regions}>
         {links.map((label, index) => (
           <li key={label}>
-            <a href={`${storesHref}#${anchors[index] ?? ''}`}>{label}</a>
+            <a className={hover.line} href={`${storesHref}#${anchors[index] ?? ''}`}>
+              {label}
+            </a>
           </li>
         ))}
       </ul>

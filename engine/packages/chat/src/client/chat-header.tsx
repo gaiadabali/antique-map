@@ -6,7 +6,7 @@
  * ruled pill with an icon that on a narrow phone keeps its icon and name (the name goes visually
  * hidden, never removed), so the row never wraps. The plain look (the shop, its handoff's chat): the
  * chat icon in the avatar, the name in the serif, the status free to wrap, and the action the words
- * alone, underlined, at every width.
+ * alone at every width, a hairline drawn in under them under the pointer.
  */
 import { ChatAvatar } from './chat-agent'
 import type { TalkLink } from './chat-contact'

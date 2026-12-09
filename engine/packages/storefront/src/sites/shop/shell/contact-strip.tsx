@@ -5,8 +5,9 @@
  * address: the owner took it out of the header, the footer and the menu (2026-11-24). Drawn inside
  * the phone's menu; the footer has its own Contact column. With no detail set, nothing is drawn.
  *
- * The slim bar above the header is gone (the owner, 2026-12-08): its icons — the owner's accounts
- * and WhatsApp (`./contact-icons`) — sit beside the bag in the header (`HeaderContactIcons`).
+ * The slim bar above the header is gone (the UI/UX revision of 2026-12-04; the owner, 2026-12-08):
+ * its icons — the owner's accounts and WhatsApp (`./contact-icons`) — sit beside the bag in the
+ * header (`../../../shell/shop-shell`).
  */
 import type { SiteLocale } from '@engine/config/sites'
 import type { PublicSiteSettings } from '@engine/site/site-settings'
@@ -56,29 +57,6 @@ export function contactLinesOf(
     })
   }
   return lines
-}
-
-/** The header's icons beside the bag: the owner's accounts, then WhatsApp (a wide screen only). */
-export function HeaderContactIcons({
-  contact,
-  locale,
-  social,
-  newTab,
-}: {
-  readonly contact: PublicSiteSettings['contact']
-  readonly locale: SiteLocale
-  readonly social: PublicSiteSettings['social']
-  readonly newTab: (label: string) => string
-}) {
-  const whatsapp = contactLinesOf(contact, locale).find((line) => line.key === 'whatsapp')
-  return (
-    <ContactIcons
-      links={contactIconLinks(social, whatsapp)}
-      newTab={newTab}
-      className={styles.headerIcons}
-      linkClassName={styles.headerIconLink}
-    />
-  )
 }
 
 export function ContactStrip({

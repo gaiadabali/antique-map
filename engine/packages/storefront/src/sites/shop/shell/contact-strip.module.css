@@ -23,7 +23,6 @@
 .item a:hover,
 .item a:focus-visible {
   text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 /* The menu: the lines stacked under the links, each a 44 px target. */
@@ -67,38 +66,4 @@
 .menu .iconLink svg {
   inline-size: 1.25rem;
   block-size: 1.25rem;
-}
-
-/* The header's icons beside the bag (the owner, 2026-12-08): 16 px glyphs in 44 px targets, as the
-   search and the bag; on a phone they live in the menu instead. */
-.headerIcons {
-  display: flex;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.headerIconLink {
-  display: inline-grid;
-  place-items: center;
-  inline-size: 44px;
-  block-size: 44px;
-  color: var(--color-text);
-  transition: opacity var(--dur-out) var(--ease);
-}
-
-.headerIconLink:hover {
-  opacity: 0.6;
-}
-
-.headerIconLink svg {
-  inline-size: 1rem;
-  block-size: 1rem;
-}
-
-@media (max-width: 56.25rem) {
-  .headerIcons {
-    display: none;
-  }
 }

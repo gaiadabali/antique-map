@@ -19,6 +19,9 @@ export const SHOP_SHELL_MESSAGES = defineMessages({
   'shell.shop.breadcrumb': 'Breadcrumb',
   // The footer's last line when the owner sets none (TASKS.md 27.5.c).
   'shell.shop.copyright': '© {year} Old East Indies',
+  // The bar's legal links while the owner lists none of their own (the UI/UX revision of 2026-12-07).
+  'shell.shop.privacy': 'Privacy Policy',
+  'shell.shop.terms': 'Terms & Conditions',
   // A staff member's draft preview (TASKS.md 27.5.a).
   'shell.shop.preview': 'Preview: you are seeing this page’s latest draft.',
   'shell.shop.previewLeave': 'Leave preview',

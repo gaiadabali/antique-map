@@ -121,10 +121,11 @@ test.describe('Shop product page (6.1.c)', () => {
     await axeClean(page, 'product with variants, 1280px')
   })
 
-  test('"About this product" sits under the name; the band under the buy block recommends other products', async ({
+  test('"About this product" sits under the price, folded behind Read more; the rail under the page shows more prints', async ({
     page,
   }) => {
-    // The owner's feedback of 2026-12-08.
+    // The UI/UX revision of 2026-12-07 (About under the price, more prints under the page) and the
+    // owner's feedback of 2026-12-08 (a long text folded behind Read more).
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 844 })
       const slug = candidates.withVariants.slug
@@ -147,14 +148,15 @@ test.describe('Shop product page (6.1.c)', () => {
           )
         }
       }
-      const rail = page.getByRole('heading', { name: 'You may also like' })
+      // "More Mounted Art Prints", or "More prints" for a product without a collection.
+      const rail = page.getByRole('heading', { name: /^More / })
       await expect(rail).toBeVisible()
       const cards = rail.locator('xpath=ancestor::section[1]').locator('a[href*="/product/"]')
       expect(await cards.count()).toBeGreaterThan(0)
       await expect(cards.and(page.locator(`[href$="/product/${slug}"]`))).toHaveCount(0)
-      await shoot(page, `product-recommendations-${width}`)
+      await shoot(page, `product-more-${width}`)
     }
-    await axeClean(page, 'product with recommendations, 1280px')
+    await axeClean(page, 'product with more prints, 1280px')
   })
 
   test('Add to cart works: choosing a variant and pressing Add to cart adds it, and pressing again raises its quantity to 2', async ({

@@ -28,14 +28,19 @@ export const PRODUCT_KEYS = defineMessages({
   'product.description': 'About this product',
   'product.readMore': 'Read more',
   'product.readLess': 'Read less',
-  'product.recommendTitle': 'You may also like',
   'product.enlarge': 'Enlarge',
   'product.enlargeTitle': '{name}, enlarged',
   'product.closeEnlarge': 'Close',
   'product.views': 'Other views',
   'product.view': 'View {n}',
+  // The stage's arrows (the UI/UX revision of 2026-12-07).
   'product.previousView': 'Previous view',
   'product.nextView': 'Next view',
+  // The rail under the page, in the place "About this product" had (the same revision): more of
+  // the product's own kind, its words "More Mounted Art Prints"; "More prints" without a kind.
+  'product.more': 'More {category}',
+  'product.moreAny': 'More prints',
+  'product.moreAll': 'See all {category}',
   'product.optionLabel': 'Option',
   // The options are the product's sizes, each its own price (TASKS.md 28.2, F6).
   'product.sizeLabel': 'Size',

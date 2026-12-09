@@ -76,7 +76,7 @@ async function Tiles({ locale, t, title, linkLabel, allHref }: Props) {
                   src={collection.image.url}
                   srcSet={collection.image.srcSet}
                   alt={imageAlt(words, collection.image)}
-                  sizes="(max-width: 56.25rem) 45vw, 24vw"
+                  sizes="(max-width: 47.999rem) 45vw, 24vw"
                   unoptimized
                 />
               ) : null

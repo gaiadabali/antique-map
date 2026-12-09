@@ -47,20 +47,22 @@ export type StoreVM = {
 
 /**
  * The stores page's sections (TASKS.md 28.2; the owner's feedback of 2026-11-19, F4, and the
- * order of 2026-11-25): the flagships first, then the four regions in the owner's order with one
- * store each, then every other store as Nearby. A store names its region in the admin (`region`).
+ * order of 2026-11-25): the flagships first, then the four regions in the owner's order with two
+ * stores each (the UI/UX revision of 2026-12-07; one before), then every other store as Nearby. A
+ * store names its region in the admin (`region`).
  */
 export const STORE_REGION_ORDER = ['lombok', 'ubud', 'amed', 'canggu'] as const
 export type StoreRegionKey = (typeof STORE_REGION_ORDER)[number]
 
-/** How many stores a region shows (the order of 2026-11-25: one each); the rest are Nearby. */
-export const REGION_SHOWS = 1
+/** How many stores a region shows (two each, side by side; one until 2026-12-07); the rest are
+ *  Nearby. */
+export const REGION_SHOWS = 2
 
 type Store = StoreVM & { readonly area: string | null }
 
 /**
  * A Nearby store: its rounded position, for the page's "nearest to me", and its region when it is
- * one of a region's stores past the first (a region's "N more stores" link narrows Nearby to them).
+ * one of a region's stores past those it shows (its "N more stores" link narrows Nearby to them).
  */
 export type NearbyStoreVM = Store & {
   readonly position: Position | null
@@ -70,7 +72,7 @@ export type NearbyStoreVM = Store & {
 export type RegionGroup = {
   readonly region: StoreRegionKey
   readonly stores: readonly Store[]
-  /** How many of the region's stores are under Nearby instead (past its first). */
+  /** How many of the region's stores are under Nearby instead (past those it shows). */
   readonly more: number
 }
 
@@ -78,7 +80,7 @@ export type StoreDirectoryData = {
   readonly flagships: readonly Store[]
   readonly regions: readonly RegionGroup[]
   /**
-   * Every other store — a region's stores past its first, and the stores of no region — by area,
+   * Every other store — a region's past those it shows, and the stores of no region — by area,
    * as each Nearby card names it, then by name; a store with no area last. The page puts them
    * nearest first instead once the visitor's browser gives a position.
    */
@@ -98,7 +100,7 @@ const withoutPosition = (store: NearbyStoreVM): Store => ({
 const regionOf = (value: unknown): StoreRegionKey | null =>
   (STORE_REGION_ORDER as readonly unknown[]).includes(value) ? (value as StoreRegionKey) : null
 
-/** Flagships first (by name), then each region with a store (its first by name), then Nearby. */
+/** Flagships first (by name), then each region with a store (its first two by name), then Nearby. */
 export function groupByRegion(docs: readonly unknown[]): StoreDirectoryData {
   const flagships: Store[] = []
   const byRegion = new Map<StoreRegionKey, NearbyStoreVM[]>()

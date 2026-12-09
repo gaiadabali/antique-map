@@ -1,44 +1,140 @@
-/* The header's language dropdown (`./locale-menu-view`): the current code in the header's small
-   capitals with a chevron; the list opens under it, right-aligned, on a white panel. Every value
-   is a token. */
+/* The shop header's languages (`./locale-menu`): the current code and a chevron in the header's
+   small capitals, drawn as the header's links; the list hangs just under the header's hairline, a
+   white sheet with a hairline round it; the current code in bold, the others underlined under the
+   pointer.
+   Every value is a token. */
 
-.details {
+.menu {
   position: relative;
 }
 
-.button {
+/* its line under the pointer, and while the list is open: the header's links' own
+   (`../ui/hover-line`), under the code and the chevron both (the UI/UX revision of 2026-12-07) */
+.toggle {
+  --hover-line-inset: var(--space-2);
+
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
   min-block-size: 44px;
-  padding-inline: var(--space-1);
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--color-text);
   font: var(--shop-text-caps);
   letter-spacing: var(--shop-tracking-caps);
   text-transform: uppercase;
-  color: var(--color-text);
-  list-style: none;
   cursor: pointer;
-}
-
-.button::-webkit-details-marker {
-  display: none;
-}
-
-.button:focus-visible {
-  outline: var(--focus-width) solid var(--color-focus);
-  outline-offset: 2px;
 }
 
 .chevron {
   inline-size: 0.625rem;
   block-size: 0.375rem;
-  transition: rotate 150ms ease;
+  transition: rotate var(--dur-out) var(--ease);
 }
 
-.details[open] .chevron {
+.toggle[aria-expanded='true'] .chevron {
   rotate: 180deg;
 }
 
+/* The list: under the button, its top 4 px under the header's hairline (the button is a 44 px
+   target centred in the header; the UI/UX revision of 2026-12-07), centred on the code. */
+.panel {
+  position: absolute;
+  inset-block-start: calc(100% + (var(--shop-header) - 44px) / 2 + var(--space-1));
+  inset-inline-start: 50%;
+  z-index: 1;
+  min-inline-size: 4.5rem;
+  margin: 0;
+  padding: var(--space-1) 0;
+  list-style: none;
+  background: var(--color-surface);
+  box-shadow:
+    0 0 0 var(--rule-hair) var(--color-border),
+    var(--shadow-panel);
+  translate: -50% 0;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  color: var(--color-text);
+  font: var(--shop-text-caps);
+  letter-spacing: var(--shop-tracking-caps);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.option[aria-current='true'] {
+  font-weight: 700;
+}
+
+.option:not([aria-current='true']):hover .code {
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule-hair);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: panel-in var(--dur-out) var(--ease-out) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    translate: -50% calc(-1 * var(--space-1));
+  }
+
+  to {
+    opacity: 1;
+    translate: -50% 0;
+  }
+}
+
+/* The phone drawer's codes: side by side at the left, 16 px with a hairline rule between them, as
+   the header's between its icons (the UI/UX revision of 2026-12-08: they were the header's 12 px
+   capitals, small under the drawer's 22 px links). Each is a 44 px target, its code in the middle;
+   the list steps back by the targets' padding, so the first code lines up with the links above. */
+.links ul {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  margin-inline-start: calc(-1 * var(--space-3));
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  display: flex;
+  align-items: center;
+}
+
+.links li + li::before {
+  content: '';
+  flex: none;
+  inline-size: var(--rule-hair);
+  block-size: 1rem;
+  margin-inline: var(--space-1);
+  background: var(--color-border-strong);
+}
+
+.links .option {
+  min-inline-size: 44px;
+  padding-inline: var(--space-3);
+  font-size: 1rem;
+}
+
+/* A language's name: said after its code, not drawn. */
 .hidden {
   position: absolute;
   inline-size: 1px;
@@ -46,50 +142,4 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.list {
-  position: absolute;
-  inset-block-start: 100%;
-  inset-inline-end: 0;
-  z-index: 10;
-  min-inline-size: 12rem;
-  margin: 0;
-  padding: var(--space-1) 0;
-  list-style: none;
-  background: var(--color-surface);
-  border: var(--rule-hair) solid var(--color-border);
-  box-shadow: var(--shadow-panel);
-}
-
-.link {
-  display: block;
-  padding: var(--space-2) var(--space-4);
-  font: var(--shop-text-caps);
-  letter-spacing: var(--shop-tracking-caps);
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--color-text);
-  white-space: nowrap;
-}
-
-.link[aria-current='true'] {
-  font-weight: 700;
-}
-
-.link:hover,
-.link:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.45em;
-}
-
-.link:focus-visible {
-  outline: var(--focus-width) solid var(--color-focus);
-  outline-offset: -2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chevron {
-    transition: none;
-  }
 }

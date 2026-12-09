@@ -1,0 +1,50 @@
+/* The shop header's icons for the owner's accounts (`./shop-header-slot`), beside the bag on every
+   screen; since the UI/UX revision of 2026-12-07 the phone's drawer no longer repeats them. Every
+   value is a token. */
+
+/* The owner's accounts beside the bag: the brands' solid marks a size under the magnifier's and the
+   bag's lines, so the three weigh as much as those two; each a target as wide as the magnifier's
+   and the bag's, side by side with no gap, a line under the glyph for the pointer, as under the
+   magnifier and the bag. */
+.socialList {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.socialLink {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--shop-tool);
+  block-size: 44px;
+  color: var(--color-text);
+}
+
+.socialLink svg {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+.socialLink::after {
+  content: '';
+  position: absolute;
+  inset-inline: calc(50% - 0.5rem);
+  inset-block-end: 0.5rem;
+  block-size: var(--rule-hair);
+  /* filled in from the left, never stretched, so it keeps one weight (`../ui/hover-line`) */
+  background: linear-gradient(currentColor 0 0) no-repeat 100% 0 / 0 100%;
+  transition: background-size var(--dur-in) var(--ease);
+}
+
+.socialLink:hover::after {
+  background-position: 0 0;
+  background-size: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socialLink::after {
+    transition: none;
+  }
+}

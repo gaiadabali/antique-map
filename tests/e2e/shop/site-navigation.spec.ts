@@ -239,7 +239,9 @@ test.describe('the shop’s pages, menu and footer (27.5)', () => {
             page.getByRole('banner').getByRole('link', { name: menuLabel }),
           ).toBeVisible()
         } else {
-          await page.getByRole('banner').getByRole('button').first().click()
+          // The menu button stands last in the header's row (the UI/UX revision of 2026-12-07), after
+          // the languages' button.
+          await page.getByRole('banner').getByRole('button').last().click()
           await expect(
             page.getByRole('dialog').getByRole('link', { name: menuLabel }),
           ).toBeVisible()

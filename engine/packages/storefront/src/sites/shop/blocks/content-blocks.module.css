@@ -104,7 +104,7 @@
   padding: var(--shop-section) var(--shop-gutter) 0;
 }
 
-@media (max-width: 56.25rem) {
+@media (max-width: 47.999rem) {
   .split {
     grid-template-columns: 1fr;
     gap: var(--space-5);

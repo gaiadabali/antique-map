@@ -115,7 +115,7 @@ function Picture({ image, locale }: { image: CatalogueImage | null } & Locale) {
       src={image.url}
       srcSet={image.srcSet}
       alt={imageAlt(productText(locale), image)}
-      sizes="(max-width: 56.25rem) 45vw, 24vw"
+      sizes="(max-width: 47.999rem) 45vw, 24vw"
       unoptimized
     />
   )

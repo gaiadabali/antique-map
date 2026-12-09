@@ -1,7 +1,8 @@
 /**
  * The shop header's server half: the links with the current page marked (from the public path the
  * proxy hands the request, as `PrimaryNav` reads it), the search and bag addresses, each marked
- * current on its own page (the design pass: shown in bold), and the bag's count. The links are the
+ * current on its own page (the design pass: shown in bold), the bag's count, and the owner's
+ * accounts as icons beside the bag (the UI/UX revision of 2026-12-04). The links are the
  * owner's main menu (`shop-header`; TASKS.md 27.5.c), or the shop's own four while the menu is empty.
  * The client half is `./shop-header`.
  */
@@ -15,17 +16,22 @@ import type { NavLink } from '../../../server/shop/pages/navigation/load'
 import { isCurrent, navItems } from '../../../shell/primary-nav'
 import { siteHref, type ShellText } from '../../../shell/site'
 import { BagLink } from './bag-link'
+import { ContactIcons, type ContactIconLink } from './contact-icons'
 import { SearchBar } from './search-bar'
 import { ShopHeader } from './shop-header'
+import styles from './header-social.module.css'
 import { shopShellText } from './shell-messages'
 
 type Props = {
   readonly locale: LocaleCode
   readonly logo: ReactNode
   readonly locales: ReactNode
-  readonly localeMenu: ReactNode
-  /** The owner's accounts and WhatsApp, beside the bag. */
-  readonly icons?: ReactNode
+  /** The drawer's languages (the header's code list on a phone). */
+  readonly drawerLocales?: ReactNode
+  /** The owner's accounts and WhatsApp, drawn as icons beside the bag. */
+  readonly icons?: readonly ContactIconLink[]
+  /** An icon's name with "opens in a new tab", from the shell's lexicon. */
+  readonly newTab?: (label: string) => string
   /** The owner's main menu, resolved; empty draws the shop's own four links. */
   readonly menu: readonly NavLink[]
   /** The contact details, drawn in the phone's menu (TASKS.md 28.2). */
@@ -37,9 +43,10 @@ export async function ShopHeaderSlot({
   locale,
   logo,
   locales,
-  localeMenu,
+  drawerLocales,
+  icons = [],
+  newTab,
   menu,
-  icons,
   contact,
   t,
 }: Props) {
@@ -65,9 +72,18 @@ export async function ShopHeaderSlot({
       logo={logo}
       links={links}
       locales={locales}
-      localeMenu={localeMenu}
-      icons={icons}
+      drawerLocales={drawerLocales}
       contact={contact}
+      social={
+        newTab && icons.length > 0 ? (
+          <ContactIcons
+            links={icons}
+            newTab={newTab}
+            className={styles.socialList}
+            linkClassName={styles.socialLink}
+          />
+        ) : null
+      }
       search={
         <SearchBar
           action={searchAction}

@@ -1,16 +1,25 @@
 'use client'
 
 /**
- * The shop's header (the redesign of 2026-10-20, the handoff's Poster Club skeleton): three equal
- * columns — the links in small capitals at the left, the stacked logo dead centre, the languages,
- * search and the bag at the right — sticky, with a hairline under it, white on every page, the
- * home's hero included (the design pass: one header, no clear variant). On a phone the links and
- * languages move into a full-screen drawer behind the menu button, which slides in from the left
- * and back out when closed (it stays mounted until its exit has played). Every word arrives as a prop.
+ * The shop's header (the redesign of 2026-10-20, the handoff's Poster Club skeleton), one row: the
+ * stacked logo at the left with the links in small capitals beside it, and at the right three
+ * groups split by thin upright rules: the languages (a code with a chevron, `./locale-menu`), search
+ * and the bag, then the owner's accounts as icons (the UI/UX revisions of 2026-12-04, the contact
+ * bar above it gone, and of 2026-12-07, the logo moved to the left and the icons drawn closer) —
+ * sticky, with a hairline under it, white on every page; over the home's hero it lies clear until
+ * the page moves (the UI/UX revision of 2026-12-08, a trial; `./shop-header.module.css`). On a
+ * phone (the UI/UX revisions of 2026-12-07) the logo stands at the left, search, the bag and the
+ * icons at the right, then the menu button at the far right, where the drawer's close button
+ * stands; the links and the languages (straight under the links) move into a full-screen drawer
+ * behind it, which slides in from the right, the button's side, and back out when closed (it
+ * stays mounted until its exit has played). The markup runs in the order the eye reads it on
+ * either screen, so the keyboard follows the same path. Every word arrives as a prop.
  */
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
+import hover from '../ui/hover-line.module.css'
 import { useRailSteps } from '../ui/rail-steps'
+import groups from './header-right.module.css'
 import styles from './shop-header.module.css'
 
 export type ShopNavLink = {
@@ -30,16 +39,17 @@ const away = (link: ShopNavLink) =>
 type Props = {
   readonly logo: ReactNode
   readonly links: readonly ShopNavLink[]
+  /** The header's languages (`./locale-menu`). */
   readonly locales: ReactNode
-  /** The header's language dropdown; the phone's drawer keeps `locales`, the plain list. */
-  readonly localeMenu: ReactNode
+  /** The drawer's languages; the header's when none is given. */
+  readonly drawerLocales?: ReactNode
   /** The contact details, in the phone's menu (TASKS.md 28.2). */
   readonly contact?: ReactNode
   /** The search toggle (`./search-bar`). */
   readonly search: ReactNode
   readonly bag: ReactNode
-  /** The owner's accounts and WhatsApp beside the bag (a wide screen; the menu on a phone). */
-  readonly icons?: ReactNode
+  /** The owner's accounts as icons, beside the bag (`./contact-icons`). */
+  readonly social?: ReactNode
   readonly navLabel: string
   readonly openLabel: string
   readonly closeLabel: string
@@ -50,11 +60,11 @@ export function ShopHeader({
   logo,
   links,
   locales,
-  localeMenu,
+  drawerLocales,
   contact,
   search,
   bag,
-  icons,
+  social,
   navLabel,
   openLabel,
   closeLabel,
@@ -94,47 +104,47 @@ export function ShopHeader({
 
   return (
     <header className={styles.header}>
-      <div className={styles.left}>
-        <button
-          ref={openRef}
-          type="button"
-          className={styles.burger}
-          aria-expanded={open}
-          aria-controls={menuId}
-          aria-label={openLabel}
-          onClick={() => {
-            setMounted(true)
-            setOpen(true)
-          }}
-        >
-          <span aria-hidden="true" />
-          <span aria-hidden="true" />
-          <span aria-hidden="true" />
-        </button>
-        <nav className={styles.nav} aria-label={navLabel}>
-          <ul className={styles.navList}>
-            {links.map((link) => (
-              <li key={link.href}>
-                <a
-                  className={styles.navLink}
-                  href={link.href}
-                  aria-current={link.current ? 'page' : undefined}
-                  {...away(link)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
       <div className={styles.logo}>{logo}</div>
-      <div className={styles.right}>
-        <div className={styles.locales}>{localeMenu}</div>
-        {search}
-        {bag}
-        {icons}
+      <nav className={styles.nav} aria-label={navLabel}>
+        <ul className={styles.navList}>
+          {links.map((link) => (
+            <li key={link.href}>
+              <a
+                className={`${styles.navLink} ${hover.line}`}
+                href={link.href}
+                aria-current={link.current ? 'page' : undefined}
+                {...away(link)}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className={groups.right}>
+        <div className={groups.locales}>{locales}</div>
+        <div className={groups.tools}>
+          {search}
+          {bag}
+        </div>
+        {social ? <div className={groups.social}>{social}</div> : null}
       </div>
+      <button
+        ref={openRef}
+        type="button"
+        className={styles.burger}
+        aria-expanded={open}
+        aria-controls={menuId}
+        aria-label={openLabel}
+        onClick={() => {
+          setMounted(true)
+          setOpen(true)
+        }}
+      >
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+      </button>
 
       {mounted && (
         <div
@@ -178,8 +188,8 @@ export function ShopHeader({
               ))}
             </ul>
           </nav>
+          <div className={styles.drawerLocales}>{drawerLocales ?? locales}</div>
           {contact}
-          <div className={styles.drawerLocales}>{locales}</div>
         </div>
       )}
     </header>

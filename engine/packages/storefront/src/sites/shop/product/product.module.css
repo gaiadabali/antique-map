@@ -1,5 +1,6 @@
 /* The product page (the handoff's oei.css §product, King & McGaw §G): a 12-column grid, gutter
-   36; the gallery in columns 1–6, the details in 8–12, the recommendations across. Every value is a token. */
+   36; the gallery in columns 1–6, the details in 8–12 with "About this product" under the price,
+   and more prints in a rail under both. Every value is a token. */
 
 /* Breaks out of the shell's reading column to the full width. */
 .page {
@@ -55,13 +56,7 @@
 
 a.category:hover {
   text-decoration: underline;
-  text-underline-offset: 0.15em;
   text-decoration-thickness: var(--rule-hair);
-}
-
-.delivery {
-  margin: 2.25rem 0 0;
-  font: var(--shop-text-read);
 }
 
 .original {
@@ -70,36 +65,50 @@ a.category:hover {
   color: var(--color-text-muted);
 }
 
-/* About this product, under the name (the owner's feedback of 2026-12-08): a small heading, the
-   words folded to their first lines (`./read-more`). */
+/* About this product, under the price (the UI/UX revision of 2026-12-07): a small caps label and
+   the product's words at the body size, so the sizes and Add to bag stay near. */
 .about {
   margin-block-start: var(--space-6);
 }
 
 .aboutTitle {
-  margin: 0 0 var(--space-2);
-  font: var(--shop-text-body);
+  margin: 0;
+  font: var(--shop-text-caps);
   color: var(--color-text-muted);
 }
 
-/* The recommendations under the picture and the buy block, ruled at their head; the rail keeps its
-   own gutter and spacing. */
-.recommend::before {
-  content: '';
-  display: block;
-  margin-inline: 2.25rem;
-  margin-block-end: var(--space-6);
+/* More prints, where the story band was: the rail on the page's own 36 px margins, ruled at its
+   head like the band before it. The rail's placeholder is ruled the same, so nothing moves. */
+.more {
+  --shop-gutter: 2.25rem;
+}
+
+/* `[class]` outweighs the rail's own padding, which is loaded after this file. */
+.more > [class] {
+  margin-inline: var(--shop-gutter);
+  padding-inline: 0;
   border-block-start: var(--rule-hair) solid var(--shop-rule-mid);
 }
 
+/* a phone and a tablet (to 900 px: the UI/UX revision of 2026-12-08), stacked: the gallery over
+   the words */
 @media (max-width: 56.25rem) {
+  /* `--gallery-above`: what stands over the gallery on a phone, so its stage can leave the dots and
+     the views room on the screen (product-gallery.module.css): the header and 40 px, or the header,
+     the same-day band (about 80 px) and 32 px either side of the band */
   .page {
+    --gallery-above: calc(var(--shop-header) + 2.5rem);
+
     margin-block-start: calc(2.5rem - var(--space-7));
+  }
+
+  .page:has(> .banner) {
+    --gallery-above: calc(var(--shop-header) + 2 * var(--space-6) + 5rem);
   }
 
   .layout {
     display: block;
-    padding: 0 1.125rem 9rem;
+    padding: 0 1.125rem var(--space-8);
   }
 
   .name {
@@ -111,11 +120,20 @@ a.category:hover {
     line-height: 1.75rem;
   }
 
-  .layout:has(+ .recommend) {
+  .layout:has(+ .more:not(:empty)) {
     padding-block-end: var(--space-7);
   }
 
-  .recommend::before {
-    margin-inline: 1.125rem;
+  .more {
+    --shop-gutter: 1.125rem;
+  }
+}
+
+/* a tablet: the words in a column about a laptop's width, centred under the gallery, so the
+   product's words keep a readable line */
+@media (min-width: 48rem) and (max-width: 56.25rem) {
+  .copy {
+    max-inline-size: 30rem;
+    margin-inline: auto;
   }
 }

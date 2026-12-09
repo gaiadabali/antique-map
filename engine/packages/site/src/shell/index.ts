@@ -5,6 +5,6 @@
  */
 export { Announcement } from './announcement'
 export { chatContact } from './chat-contact'
-export { BrandLink, localeLinks, LocaleSwitcher, type ShellFrame } from './frame'
+export { BrandLink, localeLinks, LocaleSwitcher, type LocaleLink, type ShellFrame } from './frame'
 export { isCurrent, socialLinks } from './nav'
 export type { ShellT } from './text'

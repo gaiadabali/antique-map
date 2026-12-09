@@ -95,8 +95,9 @@
 
 /* The plain look (the shop, its handoff's oei-chat.js .head): a 36 px ink avatar holding the chat
    icon, the name in the serif at 20 px, the status at 12 px free to wrap, and "Talk to a person"
-   as the words alone — 13 px medium, underlined 4 px below in the ink, no icon or rule, shown at
-   every width. */
+   as the words alone — 13 px, no icon or rule, shown at every width; as the shop's other quiet
+   calls to action (the UI/UX revision of 2026-12-09) a step heavier, 600, with no underline at
+   rest and a hairline drawn in under the words from the left under the pointer. */
 .header[data-look='plain'] {
   padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
   border-bottom-color: var(--chat-line, var(--color-border));
@@ -131,13 +132,33 @@
 .header[data-look='plain'] .talk {
   padding-inline: 0.625rem;
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text);
-  text-decoration: underline;
-  text-decoration-thickness: var(--rule-hair);
-  text-underline-offset: 4px;
+  text-decoration: none;
   border: 0;
   border-radius: 0;
+}
+
+.header[data-look='plain'] .talk:hover {
+  background: transparent;
+}
+
+/* The shop's line under the pointer (its `ui/hover-line`, which this package cannot import): the
+   words' width, 3 px under them, filled in from the left and emptied to the right. */
+.header[data-look='plain'] .talk::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0.625rem;
+  inset-block-start: calc(50% + 0.5833em + 0.1875rem);
+  block-size: var(--rule-hair);
+  background: linear-gradient(currentColor 0 0) no-repeat 100% 0 / 0 100%;
+  pointer-events: none;
+  transition: background-size var(--dur-in) var(--ease);
+}
+
+.header[data-look='plain'] .talk:hover::before {
+  background-position: 0 0;
+  background-size: 100% 100%;
 }
 
 .header[data-look='plain'] .talk .icon {
@@ -156,6 +177,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .talk,
+  .talk::before,
   .close {
     transition: none;
   }

@@ -14,7 +14,7 @@ import { loadSiteSettings } from '@engine/site/site-settings'
 import { productText } from '../sites/shop/product/copy'
 import { productPageCopy } from '../sites/shop/product/page-copy'
 import { ProductView } from '../sites/shop/product/product-view'
-import { Recommendations } from '../sites/shop/product/recommendations'
+import { SuggestedProducts } from '../sites/shop/product/suggested-products'
 import { PromoBanner } from '../sites/shop/sections/promo'
 import { currentSite, siteHref } from '../shell/site'
 import { siteLocale } from '../shell/messages'
@@ -80,6 +80,8 @@ export default async function ShopProduct({
   if (found === null) notFound()
 
   const href = siteHref('shop')
+  const categoryHref =
+    found.category === null ? null : href('collection', { slug: found.category.slug }, locale)
   // The product JSON-LD carries one integer rupiah price and its availability, nothing more.
   const price = found.variants[0]?.price ?? found.price
   const jsonLd =
@@ -106,16 +108,8 @@ export default async function ShopProduct({
         shopHref={href('browse', {}, locale)}
         original={original?.(found, locale) ?? null}
         banner={<PromoBanner locale={locale} />}
-        recommendations={
-          <Recommendations
-            locale={locale}
-            slug={found.slug}
-            categorySlug={found.category?.slug ?? null}
-          />
-        }
-        categoryHref={
-          found.category === null ? null : href('collection', { slug: found.category.slug }, locale)
-        }
+        categoryHref={categoryHref}
+        more={<SuggestedProducts product={found} locale={locale} categoryHref={categoryHref} />}
       />
     </>
   )

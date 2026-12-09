@@ -45,7 +45,8 @@ import { StoreDirectory } from './store-directory'
 
 type Locale = 'en' | 'id'
 
-type Context = { readonly locale: Locale; readonly offerOrdinal: number }
+/** `opens`: the block is the first of a framed page, right under the header. */
+type Context = { readonly locale: Locale; readonly offerOrdinal: number; readonly opens: boolean }
 
 type Renderers = {
   readonly [Type in ShopBlockType]: (
@@ -73,10 +74,10 @@ const RENDERERS: Renderers = {
       allHref={createHref(SITES.shop)('browse', {}, locale)}
     />
   ),
-  steps: (block) => <Process block={block} />,
+  steps: (block, { locale }) => <Process locale={locale} block={block} />,
   story: (block, { locale }) => <Story locale={locale} block={block} />,
   originals: (block, { locale }) => <Originals locale={locale} block={block} />,
-  pageHero: (block, { locale }) => <PageHero locale={locale} block={block} />,
+  pageHero: (block, { locale, opens }) => <PageHero locale={locale} block={block} opens={opens} />,
   factStrip: (block) => <FactStrip block={block} />,
   offer: (block, { locale, offerOrdinal }) => (
     <Offer locale={locale} block={block} ordinal={offerOrdinal} />
@@ -118,9 +119,12 @@ export function ShopBlocks({ blocks, locale, frame, title }: Props) {
   const lang: Locale = locale === 'id' ? 'id' : 'en'
   const headed = blocks.some((block) => HEADED.has(block.type))
   let offers = 0
-  const drawBlock = (block: ShopBlockVM) => {
+  const drawBlock = (block: ShopBlockVM, index = -1) => {
     const offerOrdinal = block.type === 'offer' ? offers++ : offers
-    return <Fragment key={block.id}>{render(block, { locale: lang, offerOrdinal })}</Fragment>
+    const opens = frame === 'page' && index === 0
+    return (
+      <Fragment key={block.id}>{render(block, { locale: lang, offerOrdinal, opens })}</Fragment>
+    )
   }
   const sections = (
     <>
@@ -133,7 +137,7 @@ export function ShopBlocks({ blocks, locale, frame, title }: Props) {
               <Fragment key={item.kind}>{BUILT_IN[item.kind](lang)}</Fragment>
             ),
           )
-        : blocks.map(drawBlock)}
+        : blocks.map((block, index) => drawBlock(block, index))}
     </>
   )
   if (frame === 'bare') return sections

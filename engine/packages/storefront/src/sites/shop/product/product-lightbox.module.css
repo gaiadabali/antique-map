@@ -1,0 +1,27 @@
+/* The product gallery's dialog track (`./product-gallery`). Every value is a token. */
+
+/* Enlarged, the views slide in the dialog as on the stage (the owner, 2026-12-09), the arrows at
+   the track's sides. The dialog is as wide as its content, so the track takes the window's width
+   less the gutters and the frame (at most 64 rem), each view centred in it. */
+.dialogRow {
+  position: relative;
+  inline-size: min(calc(100vw - 2 * var(--shop-gutter) - 2 * var(--lightbox-frame)), 64rem);
+}
+
+.dialogRow > :first-child:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--space-1);
+}
+
+.dialogSlide {
+  display: grid;
+  flex: 0 0 100%;
+  place-items: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-inline-size: 0;
+}
+
+.dialogSlide > * > * {
+  max-inline-size: 100%;
+}

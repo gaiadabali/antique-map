@@ -72,10 +72,12 @@ body {
   color: var(--color-text);
 }
 
+/* a site may set the underline's distance (`--link-underline-offset`: the shop, 3 px under the
+   letters' tails); the fallback is the gallery's */
 a {
   color: inherit;
   text-decoration-thickness: var(--rule-hair);
-  text-underline-offset: 0.24em;
+  text-underline-offset: var(--link-underline-offset, 0.24em);
 }
 
 :focus-visible {

@@ -32,7 +32,7 @@
 
 /* The summary comes first in the source, as on a phone it reads: the order you see is the order a
    keyboard and a screen reader follow. On a desktop the grid sets it in the right-hand column. */
-@media (min-width: 56.3125rem) {
+@media (min-width: 48rem) {
   .columns {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -234,4 +234,14 @@
 
 .back {
   align-self: flex-start;
+}
+
+/* Back to bag: a quiet call to action as the shop's others (`../ui/caps-link`): no underline at
+   rest, the hairline drawn in under the pointer under the words alone (`../ui/hover-line`), a step
+   heavier (the UI/UX revision of 2026-12-09) */
+.back .backLink {
+  --hover-line-inset: var(--space-2);
+
+  font-weight: 600;
+  text-decoration: none;
 }

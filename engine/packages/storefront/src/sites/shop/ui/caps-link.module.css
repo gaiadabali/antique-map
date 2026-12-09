@@ -5,19 +5,15 @@
   text-transform: uppercase;
 }
 
-/* 18 px tall as drawn; on touch the target grows to 44 px. */
+/* 18 px tall as drawn; on touch the target grows to 44 px. At rest and under the pointer, the
+   header's links' own look (`./hover-line`, the UI/UX revision of 2026-12-07). */
 .link {
   display: inline-flex;
+  /* a step heavier than the capitals' 500, so a call to action reads as one (the UI/UX revision
+     of 2026-12-09) */
+  font-weight: 600;
   align-items: center;
   color: var(--color-text);
-  text-decoration: underline;
-  text-decoration-thickness: var(--rule-hair);
-  text-underline-offset: 0.42em;
-  transition: color var(--dur-out) var(--ease);
-}
-
-.link:hover {
-  color: var(--color-text-muted);
 }
 
 @media (pointer: coarse) {

@@ -1,6 +1,6 @@
 /* The product page's buying block (the handoff's oei.css §product, K&M §G): the price, the ruled
-   option row with its ringed chips, the 60 px Add to bag (a white bar at the screen's foot on a
-   phone), the stock line. Every value is a token. */
+   option row with its ringed chips, the 60 px Add to bag (in the page on every screen, as on a
+   desktop: the UI/UX revision of 2026-12-08, no longer a bar at a phone's foot), the stock line. Every value is a token. */
 
 .picker {
   display: flex;
@@ -201,25 +201,14 @@
   color: var(--color-text-muted);
 }
 
-/* "View bag" on the stock line: the line's small capitals, in ink, underlined */
+/* "View bag" on the stock line: the line's small capitals, in ink, with the header's links' line
+   under the pointer (`../ui/hover-line`, the UI/UX revision of 2026-12-07) */
 .stock .stockLink {
+  display: inline-flex;
   font: inherit;
   letter-spacing: inherit;
   color: var(--color-text);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-  transition: opacity var(--dur-out) var(--ease);
-}
-
-/* under the pointer it fades, as the footer's social icons do */
-.stock .stockLink:hover {
-  opacity: 0.6;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stock .stockLink {
-    transition: none;
-  }
+  text-decoration: none;
 }
 
 .status {
@@ -227,21 +216,4 @@
   letter-spacing: 0;
   font: var(--shop-text-body);
   color: var(--color-text);
-}
-
-@media (max-width: 56.25rem) {
-  .buyBar {
-    position: fixed;
-    inset-inline: 0;
-    inset-block-end: 0;
-    z-index: 25;
-    margin: 0;
-    padding: var(--space-5) 1.125rem calc(var(--space-5) + env(safe-area-inset-bottom));
-    background: var(--color-surface);
-    box-shadow: var(--shop-sheet-shadow);
-  }
-
-  .add {
-    block-size: 4rem;
-  }
 }

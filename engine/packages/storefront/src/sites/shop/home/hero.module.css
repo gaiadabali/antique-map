@@ -64,10 +64,10 @@ p.lede {
   color: var(--color-text-muted);
 }
 
+/* the right half: the page's own white behind the frame (the UI/UX revision of 2026-12-07) */
 .wall {
   position: relative;
   min-inline-size: 0;
-  background: var(--shop-well);
 }
 
 /* The tile is the whole right half: the picture full bleed in it, under the clear header (the
@@ -83,22 +83,24 @@ p.lede {
   display: block;
 }
 
+/* a phone and a tablet (to 900 px, the UI/UX trial of 2026-12-08), stacked: the words at their own
+   height with air above and below; the print in the rest of the screen, as much air under it as
+   over it (the UI/UX revisions of 2026-12-08), so the whole print shows inside a phone browser's
+   bars (Safari on a 390 px iPhone leaves about 664 px); never shorter than 12rem */
 @media (max-width: 56.25rem) {
-  /* stacked: the words at their own height, a little air under the header; the print fills the
-     rest of the screen, never shorter than 10rem, so the hero still fits a 667 px phone */
   .hero {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(10rem, 1fr);
+    grid-template-rows: auto minmax(12rem, 1fr);
   }
 
   .words {
-    padding-block-start: calc(var(--shop-header) + var(--space-5));
+    padding-block-start: var(--shop-header);
   }
 
   .block {
     inline-size: 100%;
     max-inline-size: none;
-    padding: var(--shop-gutter);
+    padding: var(--space-7) var(--shop-gutter);
   }
 
   .title {
@@ -106,10 +108,23 @@ p.lede {
   }
 
   .wall {
-    min-block-size: 10rem;
+    min-block-size: 12rem;
   }
 
   .wall .tile {
-    --print-stage-inset: 0;
+    --print-stage-inset: var(--space-6) 18%;
+  }
+}
+
+/* a tablet keeps the words' column at the desktop's measure, not one line across the screen, and
+   gives the words and the print a step more air than a phone */
+@media (min-width: 48rem) and (max-width: 56.25rem) {
+  .block {
+    max-inline-size: 26.875rem;
+    padding-block: var(--space-9);
+  }
+
+  .wall .tile {
+    --print-stage-inset: var(--space-8) 22%;
   }
 }
