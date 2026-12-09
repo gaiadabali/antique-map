@@ -28,3 +28,5 @@ cc51ccfac7689fff017a360dd77e5c7cb855a004:docs/gates/rehearsal/shots/created.ndjs
 cc51ccfac7689fff017a360dd77e5c7cb855a004:docs/gates/rehearsal/shots/created.ndjson:generic-api-key:9
 # 27.7 timed staff recipe: the made-up password of a throwaway store user the e2e test creates on a test database.
 6d4070423f204c891b69daec47a4c46c03967bd7:tests/e2e/admin/staff-timed.spec.ts:generic-api-key:33
+# Mailchimp settings test: a made-up key (no account) that the field hook seals and opens.
+988a6fc823c4239565abc768b41d7d6ef302c53c:engine/packages/cms-shop/src/globals/site-settings/shop/newsletter.test.ts:generic-api-key:18
