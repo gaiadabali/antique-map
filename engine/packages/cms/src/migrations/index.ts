@@ -26,6 +26,7 @@ import * as migration_20261208_074835_pages_site_default from './20261208_074835
 import * as migration_20261208_075449_seo_focus_keyword from './20261208_075449_seo_focus_keyword'
 import * as migration_20261208_082124_category_seo from './20261208_082124_category_seo'
 import * as migration_20261208_082450_partnership_without_sign_in from './20261208_082450_partnership_without_sign_in'
+import * as migration_20261209_062831_newsletter_mailchimp from './20261209_062831_newsletter_mailchimp'
 
 export const migrations = [
   {
@@ -167,5 +168,10 @@ export const migrations = [
     up: migration_20261208_082450_partnership_without_sign_in.up,
     down: migration_20261208_082450_partnership_without_sign_in.down,
     name: '20261208_082450_partnership_without_sign_in',
+  },
+  {
+    up: migration_20261209_062831_newsletter_mailchimp.up,
+    down: migration_20261209_062831_newsletter_mailchimp.down,
+    name: '20261209_062831_newsletter_mailchimp',
   },
 ]
