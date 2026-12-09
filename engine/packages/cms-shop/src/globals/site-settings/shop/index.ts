@@ -20,6 +20,7 @@ import {
   replyPromise,
 } from '@engine/cms-core/globals/site-settings/common'
 import { checkoutFields } from './checkout'
+import { newsletterFields } from './newsletter'
 import { notificationFields } from './notifications'
 import { productPageFields } from './product-page'
 import { storefrontFields } from './storefront'
@@ -103,6 +104,7 @@ export const shopTab: Tab = {
               fields: notificationFields,
             },
             { label: { en: 'Promotions', id: 'Promosi' }, fields: storefrontFields },
+            { label: { en: 'Newsletter', id: 'Buletin' }, fields: newsletterFields },
             { label: { en: 'Chat and AI', id: 'Chat dan AI' }, fields: [aiGroup(AI)] },
             {
               label: { en: 'Product page', id: 'Halaman produk' },

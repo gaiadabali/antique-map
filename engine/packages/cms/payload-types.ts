@@ -3905,6 +3905,23 @@ export interface SiteSetting {
       title?: string | null
       text?: string | null
     }
+    /**
+     * Newsletter sign-ups are kept as leads and also added to this Mailchimp audience. Mailchimp → Profile → Extras → API keys gives the key; Audience → Settings → Audience name and defaults gives the audience ID.
+     */
+    mailchimp?: {
+      /**
+       * Paste the key to save it. It is stored encrypted and never shown again; leave this blank to keep the saved key.
+       */
+      apiKey?: string | null
+      /**
+       * Its last four characters.
+       */
+      apiKeyHint?: string | null
+      removeApiKey?: boolean | null
+      apiKeySealed?: string | null
+      audienceId?: string | null
+      doubleOptIn?: boolean | null
+    }
     ai?: {
       /**
        * Turns the chat helper on for this site. Off means visitors do not see it.
@@ -4312,6 +4329,16 @@ export interface SiteSettingsSelect<T extends boolean = true> {
               enabled?: T
               title?: T
               text?: T
+            }
+        mailchimp?:
+          | T
+          | {
+              apiKey?: T
+              apiKeyHint?: T
+              removeApiKey?: T
+              apiKeySealed?: T
+              audienceId?: T
+              doubleOptIn?: T
             }
         ai?:
           | T
