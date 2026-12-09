@@ -67,6 +67,11 @@
   color: var(--color-text-muted);
 }
 
+/* a search that found nothing: the line centred in the page (the owner, 2026-12-09) */
+.searchEmpty {
+  text-align: center;
+}
+
 .pager {
   margin-block-start: 2.5rem;
 }

@@ -31,6 +31,8 @@ export const BROWSE_KEYS = defineMessages({
   'listing.soldOut': 'Sold out',
   'search.title': 'Search',
   'search.empty': 'Nothing matched “{query}” — try another word.',
+  // Before the SKU a search found its words in.
+  'search.sku': 'SKU',
 })
 
 export type BrowseMessageKey = keyof typeof BROWSE_KEYS

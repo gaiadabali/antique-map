@@ -71,7 +71,9 @@ test('a payment after expiry is paid at its store, flagged, and the owner clears
     for (const [label, value] of fields) await expect(buyer.getByLabel(label)).toHaveValue(value)
   }).toPass({ timeout: 20_000 })
   // The pin by a pasted Google Maps link (no Maps key needed; no typed coordinates since 2026-12-08).
-  await buyer.getByRole('radio', { name: 'Google Maps link' }).check()
+  // The choice shows only when the address can be searched (a server Maps key).
+  const linkChoice = buyer.getByRole('radio', { name: 'Google Maps link' })
+  if ((await linkChoice.count()) > 0) await linkChoice.check()
   await buyer.locator('#map-link').fill(`https://www.google.com/maps/@${PIN.lat},${PIN.lng},17z`)
   await buyer.locator('#map-link').blur()
   await expect(buyer.locator('input[type="hidden"][name="lat"]')).toHaveValue(String(PIN.lat))

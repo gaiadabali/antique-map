@@ -25,6 +25,17 @@
   padding-block-start: 0.75rem;
 }
 
+/* an empty cart: its title, line and way back centred in the page, a section's space above and
+   below (the owner, 2026-12-09) */
+.bagEmpty {
+  padding-block: var(--shop-section);
+  text-align: center;
+}
+
+.bagEmpty .empty {
+  align-items: center;
+}
+
 .emptyText {
   margin: 0;
   font: var(--shop-text-body);

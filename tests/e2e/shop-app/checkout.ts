@@ -74,7 +74,9 @@ export async function fillCheckout(
   // Exact: the contact bar's "Email …" link is labelled too (TASKS.md 28.2).
   await page.getByLabel('Email', { exact: true }).fill(buyer.email)
   // The pin by a pasted Google Maps link (no Maps key needed; no typed coordinates since 2026-12-08).
-  await page.getByRole('radio', { name: 'Google Maps link' }).check()
+  // The choice shows only when the address can be searched (a server Maps key).
+  const linkChoice = page.getByRole('radio', { name: 'Google Maps link' })
+  if ((await linkChoice.count()) > 0) await linkChoice.check()
   await page.locator('#map-link').fill(`https://www.google.com/maps/@${pin.lat},${pin.lng},17z`)
   await page.locator('#map-link').blur()
   await expect(page.locator('input[type="hidden"][name="lat"]')).toHaveValue(String(pin.lat))

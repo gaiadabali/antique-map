@@ -30,6 +30,13 @@ export const CHECKOUT_KEYS = defineMessages({
   'checkout.pinSearch': 'Search for an address',
   'checkout.pinLinkUnread':
     'We could not read a place in Indonesia from that link — copy the link again from Google Maps.',
+  'checkout.placeholder.name': 'e.g. Ayu Lestari',
+  'checkout.placeholder.whatsapp': '+62 812 3456 7890',
+  'checkout.placeholder.email': 'you@example.com',
+  'checkout.placeholder.address': 'e.g. Jl. Raya Ubud No. 12, Ubud, Gianyar, Bali',
+  'checkout.placeholder.notes': 'e.g. White gate next to the warung, Villa Kembang',
+  'checkout.placeholder.giftNote': 'e.g. Happy birthday, Wayan!',
+  'checkout.osmCredit': 'map data © OpenStreetMap contributors',
   'checkout.locateBy': 'How should we find you?',
   'checkout.locateAddress': 'Address',
   'checkout.locateLink': 'Google Maps link',
@@ -37,8 +44,6 @@ export const CHECKOUT_KEYS = defineMessages({
   'checkout.addressFound': 'Found on the map: {place}',
   'checkout.addressNotFound':
     'We could not place that address on the map. Add the area or town, or use a Google Maps link instead.',
-  'checkout.addressNoSearch':
-    'Address search is not available right now — use a Google Maps link instead.',
   'checkout.notes': 'Notes for the driver (landmark, villa name) — optional',
   'checkout.giftNote': 'Gift note for the parcel (optional)',
   'checkout.backToBag': 'Back to the cart',

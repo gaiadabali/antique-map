@@ -63,3 +63,16 @@ describe('the total the pay button echoes', () => {
     expect(totalIn(render(refused({ message: 'Check your details.' })))).toBe('95000')
   })
 })
+
+describe('the delivery spot (owner, 2026-12-09)', () => {
+  it('offers the address or the link, the address first', () => {
+    const html = render(null)
+    expect(html).toContain('name="locateBy"')
+    expect(html).toContain('id="checkout-address"')
+  })
+
+  it('shows no message when the pin alone was refused', () => {
+    const html = render(refused({ message: 'PIN-REFUSED', fields: ['delivery.pin'] }))
+    expect(html).not.toContain('PIN-REFUSED')
+  })
+})

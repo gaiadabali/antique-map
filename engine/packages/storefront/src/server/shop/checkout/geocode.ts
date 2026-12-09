@@ -131,9 +131,11 @@ async function readCapped(response: Response, max: number): Promise<string | nul
 export async function fetchGeocodeJson(
   url: string,
   fetcher: typeof fetch = fetch,
+  headers?: Record<string, string>,
 ): Promise<{ status: number; body: { results?: { formatted_address?: unknown }[] } | null }> {
   const response = await fetcher(url, {
     redirect: 'error',
+    ...(headers ? { headers } : {}),
     signal: AbortSignal.timeout(GEOCODE_TIMEOUT_MS),
   })
   const text = await readCapped(response, MAX_GEOCODE_BYTES)

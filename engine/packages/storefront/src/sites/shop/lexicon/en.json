@@ -894,7 +894,14 @@
   "checkout.addressFinding": "Finding your address on the map…",
   "checkout.addressFound": "Found on the map: {place}",
   "checkout.addressNotFound": "We could not place that address on the map. Add the area or town, or use a Google Maps link instead.",
-  "checkout.addressNoSearch": "Address search is not available right now — use a Google Maps link instead.",
   "product.previousView": "Previous view",
-  "product.nextView": "Next view"
+  "product.nextView": "Next view",
+  "search.sku": "SKU",
+  "checkout.placeholder.name": "e.g. Ayu Lestari",
+  "checkout.placeholder.whatsapp": "+62 812 3456 7890",
+  "checkout.placeholder.email": "you@example.com",
+  "checkout.placeholder.address": "e.g. Jl. Raya Ubud No. 12, Ubud, Gianyar, Bali",
+  "checkout.placeholder.notes": "e.g. White gate next to the warung, Villa Kembang",
+  "checkout.placeholder.giftNote": "e.g. Happy birthday, Wayan!",
+  "checkout.osmCredit": "map data © OpenStreetMap contributors"
 }

@@ -1,14 +1,14 @@
 /* The checkout page (6.3.a; the redesign of 2026-10-20, the cart's skeleton): the title, the form
-   in sections at the left, the order summary on the warm band in a 465 px column at the right.
-   Tokens only (DESIGN-SYSTEM.md). The page breaks out of the reading column, then keeps form and
-   summary to a centred 75 rem measure, so a wide screen has no empty middle (the owner,
-   2026-12-08). */
+   in sections at the left, the order summary on the warm band at the right. Tokens only
+   (DESIGN-SYSTEM.md). The page breaks out of the reading column to the full width, and form and
+   summary share it three to two, so both grow with the window and the middle stays narrow (the
+   owner, 2026-12-09: wider, not centred). */
 .checkout {
   width: var(--page-wrap);
   margin-inline-start: 50%;
   translate: -50% 0;
   margin-block-start: calc(1.625rem - var(--space-7));
-  padding-inline: max(var(--shop-gutter), calc((var(--page-wrap) - 75rem) / 2));
+  padding-inline: var(--shop-gutter);
   padding-block-end: var(--shop-section);
 }
 
@@ -35,7 +35,7 @@
 @media (min-width: 56.3125rem) {
   .columns {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 29.0625rem;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     column-gap: var(--space-7);
     align-items: start;
     padding-block-start: var(--space-6);
@@ -165,12 +165,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-}
-
-.pinError {
-  margin: 0;
-  font: var(--text-caption);
-  color: var(--color-danger);
 }
 
 .pinPicker {
