@@ -17,6 +17,7 @@ import { StaffForStoreLink as StaffForStoreLink_3b31e2c5d7cabfb9a5648f47c2477484
 import { LeadReplyBlock as LeadReplyBlock_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
 import { LeadSourceBlock as LeadSourceBlock_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
 import { CreatePartnerButton as CreatePartnerButton_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
+import { LeadsExportLink as LeadsExportLink_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
 import { PartnerLeadsList as PartnerLeadsList_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { SharePreview as SharePreview_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
 import { AddStaffButton as AddStaffButton_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
@@ -25,7 +26,6 @@ import { AdminIcon as AdminIcon_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine
 import { AdminLogo as AdminLogo_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
 import { DashboardView as DashboardView_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
 import { OrdersPanelView as OrdersPanelView_4df423f4b662933d24d5292cc4d9a593 } from '@engine/cms-shop/admin/orders'
-import { LeadsInboxView as LeadsInboxView_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
 import { StockImportView as StockImportView_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { StockMatrixView as StockMatrixView_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { SeedsView as SeedsView_4013f4520eeb415b79ebee39fbe1d6a0 } from '@engine/cms/admin/views'
@@ -57,6 +57,7 @@ export const importMap = {
   "@engine/cms/admin/views#LeadReplyBlock": LeadReplyBlock_4013f4520eeb415b79ebee39fbe1d6a0,
   "@engine/cms/admin/views#LeadSourceBlock": LeadSourceBlock_4013f4520eeb415b79ebee39fbe1d6a0,
   "@engine/cms/admin/views#CreatePartnerButton": CreatePartnerButton_4013f4520eeb415b79ebee39fbe1d6a0,
+  "@engine/cms/admin/views#LeadsExportLink": LeadsExportLink_4013f4520eeb415b79ebee39fbe1d6a0,
   "@engine/cms-shop/admin/views#PartnerLeadsList": PartnerLeadsList_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms/admin/views#SharePreview": SharePreview_4013f4520eeb415b79ebee39fbe1d6a0,
   "@engine/cms/admin/views#AddStaffButton": AddStaffButton_4013f4520eeb415b79ebee39fbe1d6a0,
@@ -65,7 +66,6 @@ export const importMap = {
   "@engine/cms/admin/views#AdminLogo": AdminLogo_4013f4520eeb415b79ebee39fbe1d6a0,
   "@engine/cms/admin/views#DashboardView": DashboardView_4013f4520eeb415b79ebee39fbe1d6a0,
   "@engine/cms-shop/admin/orders#OrdersPanelView": OrdersPanelView_4df423f4b662933d24d5292cc4d9a593,
-  "@engine/cms/admin/views#LeadsInboxView": LeadsInboxView_4013f4520eeb415b79ebee39fbe1d6a0,
   "@engine/cms-shop/admin/views#StockImportView": StockImportView_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#StockMatrixView": StockMatrixView_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms/admin/views#SeedsView": SeedsView_4013f4520eeb415b79ebee39fbe1d6a0,

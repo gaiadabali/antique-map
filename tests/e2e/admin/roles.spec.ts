@@ -124,7 +124,7 @@ for (const role of ROLES) {
       const leadsSql = count(`SELECT count(*) FROM leads WHERE status = 'new'`)
       const needs = await widgetCount(page, '/admin/orders?tab=needs_action')
       const packing = await widgetCount(page, '/admin/orders?tab=processing')
-      const leads = await widgetCount(page, '/admin/leads')
+      const leads = await widgetCount(page, '/admin/collections/leads?where[status][equals]=new')
       expect(needs).toBe(needsSql)
       expect(packing).toBe(packingSql)
       // New leads are the owner's card; nobody else is shown one.

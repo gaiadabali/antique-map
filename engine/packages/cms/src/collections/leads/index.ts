@@ -19,6 +19,8 @@ export const Leads = leadsCollection({
   site: recordSiteField(),
   items: 'works',
   endpoints: [createPartnerEndpoint],
+  // This app reaches cms-core through this package: the link is re-exported from its barrel.
+  exportLink: '@engine/cms/admin/views#LeadsExportLink',
   adminBlocks: [
     {
       name: 'reply_block',

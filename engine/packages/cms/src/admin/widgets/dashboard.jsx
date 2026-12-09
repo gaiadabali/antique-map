@@ -86,7 +86,7 @@ export async function NewLeadsWidget({ req }) {
   if (!hasRole(req?.user, 'owner')) return null
   const count = await countNewLeads({ req })
   return (
-    <a href="/admin/leads">
+    <a href="/admin/collections/leads?where[status][equals]=new">
       {label('newLeads', req)}: {count}
     </a>
   )

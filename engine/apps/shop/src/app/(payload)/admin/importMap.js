@@ -14,6 +14,7 @@ import { ProductDocActions as ProductDocActions_3b31e2c5d7cabfb9a5648f47c2477484
 import { StoreLocationField as StoreLocationField_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { StaffForStoreLink as StaffForStoreLink_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { CreatePartnerButton as CreatePartnerButton_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
+import { LeadsExportLink as LeadsExportLink_892f4aa188cc82dbdead703ddbaf243b } from '@engine/cms-core/admin/leads-export'
 import { PartnerLeadsList as PartnerLeadsList_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { AddStaffButton as AddStaffButton_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
 import { AdminNav as AdminNav_3b31e2c5d7cabfb9a5648f47c2477484 } from '@engine/cms-shop/admin/views'
@@ -46,6 +47,7 @@ export const importMap = {
   "@engine/cms-shop/admin/views#StoreLocationField": StoreLocationField_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#StaffForStoreLink": StaffForStoreLink_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#CreatePartnerButton": CreatePartnerButton_3b31e2c5d7cabfb9a5648f47c2477484,
+  "@engine/cms-core/admin/leads-export#LeadsExportLink": LeadsExportLink_892f4aa188cc82dbdead703ddbaf243b,
   "@engine/cms-shop/admin/views#PartnerLeadsList": PartnerLeadsList_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#AddStaffButton": AddStaffButton_3b31e2c5d7cabfb9a5648f47c2477484,
   "@engine/cms-shop/admin/views#AdminNav": AdminNav_3b31e2c5d7cabfb9a5648f47c2477484,

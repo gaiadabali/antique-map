@@ -33,8 +33,8 @@ export {
   TodayView,
 } from '@engine/cms-shop/admin/views'
 export { AdminNav, HomeView } from './shell'
-export { LeadsInboxView } from './leads/inbox'
 export { LeadSourceBlock } from './leads/source-block'
+export { LeadsExportLink } from '@engine/cms-core/admin/leads-export'
 export { LeadReplyBlock } from './leads/reply-block'
 export { SeedsView } from './seeds/view'
 export { DashboardView } from './dashboard/view'

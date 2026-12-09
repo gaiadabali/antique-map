@@ -36,11 +36,10 @@ const PLANTS = {
     test: 'tests/security/webhook-replay.db.test.ts',
   },
   xss: {
-    what: 'the leads inbox renders a visitor’s message as HTML (dangerouslySetInnerHTML)',
-    file: 'engine/packages/cms/src/admin/leads/inbox-body.jsx',
-    find: /\{message && <div style=\{\{ fontSize: 14, marginTop: 4 \}\}>\{message\}<\/div>\}/,
-    replace:
-      '{message && <div style={{ fontSize: 14, marginTop: 4 }} dangerouslySetInnerHTML={{ __html: message }} />}',
+    what: 'the lead’s source block renders a work’s title as HTML (dangerouslySetInnerHTML)',
+    file: 'engine/packages/cms/src/admin/leads/source-block.jsx',
+    find: /\{item\.title \?\? L\('sourceAdminPage', language\)\}/,
+    replace: '<span dangerouslySetInnerHTML={{ __html: item.title }} />',
     test: 'tests/security/lead-note-xss.test.ts',
   },
   upload: {

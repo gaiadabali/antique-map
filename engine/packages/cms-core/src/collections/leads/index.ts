@@ -56,6 +56,8 @@ export type LeadsOptions = SharedCollectionOptions & {
   readonly relations?: readonly Field[]
   /** The CMS's own endpoints — the shop's "create partner". */
   readonly endpoints?: Endpoint[]
+  /** Where the CMS's import map finds the list's export link; cms-core's own by default. */
+  readonly exportLink?: string
 }
 
 export function leadsCollection(options: LeadsOptions): CollectionConfig & { slug: 'leads' } {
@@ -69,15 +71,22 @@ export function leadsCollection(options: LeadsOptions): CollectionConfig & { slu
       admin: { ...options.site.admin, hidden: true },
     } as Field)
   const kinds = options.kinds ?? LEAD_KINDS
+  // Payload's own list (the owner's call, 2026-12-09: no inbox of its own), newest first; the
+  // first column, the date, opens the lead, as every lead has one.
   const columns = [
+    'createdAt',
+    'kind',
     'payload.name',
     'payload.email',
     'payload.message',
-    'kind',
     'status',
     'source',
-    'createdAt',
   ]
+  // Above the list, "Export CSV" of what it shows; today's one CMS shows (and exports) the shop's.
+  const exportLink = {
+    path: options.exportLink ?? '@engine/cms-core/admin/leads-export#LeadsExportLink',
+    ...(options.site ? { serverProps: { site: 'shop' } } : {}),
+  }
   return {
     slug: 'leads',
     labels: {
@@ -89,11 +98,13 @@ export function leadsCollection(options: LeadsOptions): CollectionConfig & { slu
       hidden: hiddenFromAllButOwner,
       useAsTitle: 'id',
       defaultColumns: columns,
+      components: { beforeListTable: [exportLink] },
       description: {
         en: 'People the client should reply to: enquiries, sellers, partners and chat hand-offs.',
         id: 'Orang yang harus dijawab klien: pertanyaan, penjual, mitra, dan percakapan yang diteruskan.',
       },
     },
+    defaultSort: '-createdAt',
     access: LEADS_ACCESS,
     // Every CMS's leads export as a spreadsheet (`./export`), with the CMS's own endpoints after.
     endpoints: [leadsExportEndpoint, ...(options.endpoints ?? [])],

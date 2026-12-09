@@ -2,7 +2,7 @@
  * A lead's form in the admin shows what the lead holds (the owner's feedback of 2026-12-09): a
  * newsletter sign-up is its email alone — no name, message, items or WhatsApp; an enquiry shows its
  * name, email and message but not an empty WhatsApp; no lead shows its site or the consent version,
- * and a save still goes through.
+ * and a save still goes through. The leads are Payload's own list, with its "Export CSV".
  * As the owner on a production build. The two leads are made through the admin's own REST in the
  * signed-in browser and deleted at the end.
  */
@@ -61,6 +61,20 @@ test("a lead's form shows only the fields the lead uses", async ({ page }) => {
       },
     })
     made.push(contact)
+
+    // The leads are Payload's own list (the owner, 2026-12-09): the sidebar opens it, newest
+    // first, no site column, and "Export CSV" downloads what its filter shows.
+    await page.goto('/admin')
+    await page.locator('nav a[href="/admin/collections/leads"]').first().click()
+    await page.waitForURL(/\/admin\/collections\/leads(\?|$)/)
+    const headers = page.locator('table thead th')
+    await expect(headers.nth(1)).toContainText(/created/i)
+    await expect(headers.filter({ hasText: /^\s*site\s*$/i })).toHaveCount(0)
+    await expect(page.locator(`a[href$="/collections/leads/${contact}"]`).first()).toBeVisible()
+    const exportCsv = page.getByRole('link', { name: 'Export CSV' })
+    await expect(exportCsv).toHaveAttribute('href', '/api/leads/export?site=shop')
+    await page.goto('/admin/collections/leads?where[status][equals]=new')
+    await expect(exportCsv).toHaveAttribute('href', '/api/leads/export?site=shop&status=new')
 
     await page.goto(`/admin/collections/leads/${newsletter}`)
     await expect(field(page, 'payload.email')).toHaveValue('e2e-lead-fields@example.test')

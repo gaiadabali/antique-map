@@ -12,7 +12,6 @@
 import type { AdminViewConfig } from 'payload'
 
 import { dashboardViewEntries } from '../admin/dashboard/entry'
-import { leadsViewEntries } from '../admin/leads/entry'
 import { seedsViewEntries } from '../admin/seeds/entry'
 import { wallViewEntries } from '../admin/wall/entry'
 import {
@@ -31,7 +30,6 @@ import { uniqueEntries, type RegistryEntry } from '@engine/cms-core/registries/e
 export const ADMIN_VIEWS: readonly RegistryEntry<AdminViewConfig>[] = [
   ...dashboardViewEntries, // ADM, the owner's dashboard (TASKS.md 9.2.b)
   ...ordersViewEntries, // ADM, the orders inbox and page (TASKS.md 27.3; `@engine/cms-shop`)
-  ...leadsViewEntries, // ADM, the leads inbox (TASKS.md 9.1.a)
   ...stockImportViewEntries, // ADM, the owner's stock import screen (TASKS.md 10.8.a)
   ...stockMatrixViewEntries, // ADM, the stock matrix (TASKS.md 27.4.b)
   ...seedsViewEntries, // ADM, the owner's seed screen (staging and local only)

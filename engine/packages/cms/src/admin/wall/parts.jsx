@@ -24,7 +24,15 @@ const STATE_CHIPS = [
 export function Strip({ counts, filter, isOwner, language }) {
   const items = [
     { href: '/admin/orders', n: counts.orders, label: t('ordersToAct', language) },
-    ...(isOwner ? [{ href: '/admin/leads', n: counts.leads, label: t('newLeads', language) }] : []),
+    ...(isOwner
+      ? [
+          {
+            href: '/admin/collections/leads?where[status][equals]=new',
+            n: counts.leads,
+            label: t('newLeads', language),
+          },
+        ]
+      : []),
     {
       href: wallHref(filter, { site: 'gallery', state: 'ai', q: '' }),
       n: counts.aiDrafts,

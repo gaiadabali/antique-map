@@ -29,18 +29,12 @@ export const LEADS_COPY = t({
     en: 'This lead left no WhatsApp number or email address to reply to.',
     id: 'Calon pembeli ini tidak meninggalkan nomor WhatsApp atau alamat email.',
   },
-  filterSite: { en: 'Site', id: 'Situs' },
-  filterKind: { en: 'Kind', id: 'Jenis' },
-  filterStatus: { en: 'Status', id: 'Status' },
   filterAll: { en: 'All', id: 'Semua' },
-  filterApply: { en: 'Filter', id: 'Saring' },
   exportCsv: { en: 'Export CSV', id: 'Ekspor CSV' },
   exportCsvHint: {
     en: 'Download the leads this filter shows as a spreadsheet (CSV).',
     id: 'Unduh calon pembeli yang tampil di saringan ini sebagai spreadsheet (CSV).',
   },
-  emptyList: { en: 'No leads here right now.', id: 'Belum ada calon pembeli di sini.' },
-  noMessage: { en: 'No message.', id: 'Tidak ada pesan.' },
   pagePrev: { en: '← Newer', id: '← Lebih baru' },
   pageNext: { en: 'Older →', id: 'Lebih lama →' },
   pageOf: { en: 'Page', id: 'Halaman' },
@@ -67,7 +61,6 @@ export const LEADS_COPY = t({
     en: 'No leads point to this partner yet.',
     id: 'Belum ada calon pembeli yang menunjuk ke mitra ini.',
   },
-  ageJustNow: { en: 'just now', id: 'baru saja' },
 })
 
 export function L(key: keyof typeof LEADS_COPY, language: Language): string {

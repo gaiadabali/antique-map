@@ -1,21 +1,20 @@
 /**
  * Script in a lead (TASKS.md 10.1.e, class 3; SECURITY.md B1, V1–V2, §2.8): a visitor puts markup
  * in a lead form's name or message, and the owner — or anyone — puts it in a note. The text is
- * stored as text, and every place the owner's admin shows it renders it escaped: the leads inbox
- * rows, the "open the source" block. No `dangerouslySetInnerHTML` stands between the stored
+ * stored as text, and every place the owner's admin shows it renders it escaped: Payload's own
+ * leads list and form, and the "open the source" block. No `dangerouslySetInnerHTML` stands between the stored
  * string and the page.
  *
  * Rendered with `react-dom/server` from the real components (`admin/leads/*.jsx`) given hostile
  * lead rows, no database needed — the safety is in the render, not in the query.
  *
- * Planted violation (tests/security/plants/run-plants.mjs, class "xss"): the inbox row's message
- * rendered with `dangerouslySetInnerHTML` in `engine/packages/cms/src/admin/leads/inbox-body.jsx`.
+ * Planted violation (tests/security/plants/run-plants.mjs, class "xss"): the source block's work
+ * title rendered with `dangerouslySetInnerHTML` in `engine/packages/cms/src/admin/leads/source-block.jsx`.
  */
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
 import { LeadSourceBlock } from '../../engine/packages/cms/src/admin/leads/source-block'
-import { LeadsInboxViewBody } from '../../engine/packages/cms/src/admin/leads/inbox-body'
 import { jsonLdScript } from '../../engine/packages/site/src/seo/json-ld'
 import { LEAD_LIMITS, parseLeadInput } from '../../engine/packages/site/src/leads/input'
 
@@ -38,43 +37,7 @@ const payloadWith = (docs: unknown[]) => ({
   find: async () => ({ docs, totalDocs: docs.length, totalPages: 1, page: 1 }),
 })
 
-const inbox = async (docs: unknown[]) =>
-  renderToStaticMarkup(
-    (await LeadsInboxViewBody({
-      payload: payloadWith(docs),
-      i18n: { language: 'en' },
-      searchParams: {},
-      initPageResult: { req: { user: owner } },
-    } as never)) as never,
-  )
-
 describe('a lead’s text is shown escaped in the owner’s admin', () => {
-  it.each(HOSTILE)('the inbox row shows %s as text', async (hostile) => {
-    const html = await inbox([
-      {
-        id: 7,
-        kind: 'ask',
-        site: 'gallery',
-        status: 'new',
-        createdAt: new Date().toISOString(),
-        payload: { name: hostile, preferredChannel: hostile, message: hostile },
-      },
-    ])
-    expect(html).not.toMatch(LIVE)
-    // No real tag carries an event handler: in escaped text the `<` is an entity, so a tag with
-    // `on…=` could only be one the component itself made.
-    expect(html).not.toMatch(/<[a-z][^>]*\son[a-z]+=/i)
-    // It is there, as characters: the angle brackets and quotes are entities.
-    expect(html).toContain(
-      hostile
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#x27;'),
-    )
-  })
-
   it('the source block shows a work’s title and stock number as text', async () => {
     const hostile = HOSTILE[0]!
     const html = renderToStaticMarkup(
@@ -87,21 +50,6 @@ describe('a lead’s text is shown escaped in the owner’s admin', () => {
     )
     expect(html).not.toMatch(LIVE)
     expect(html).toContain('&lt;script&gt;')
-  })
-
-  it('the inbox links go to admin paths built from the row id alone', async () => {
-    const html = await inbox([
-      {
-        id: 12,
-        kind: 'ask',
-        site: 'shop',
-        status: 'new',
-        createdAt: new Date().toISOString(),
-        payload: { name: '"><a href="//evil.example">x</a>', message: 'hi' },
-      },
-    ])
-    const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map((match) => match[1]!)
-    expect(hrefs.every((href) => href.startsWith('/admin/'))).toBe(true)
   })
 })
 
