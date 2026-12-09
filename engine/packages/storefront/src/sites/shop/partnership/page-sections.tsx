@@ -70,7 +70,7 @@ export function FactStrip({ block }: { readonly block: FactStripVM }) {
     <ul className={styles.trust}>
       {block.facts.map((fact) => (
         <li key={fact}>
-          <Caps>{fact}</Caps>
+          <Caps className={styles.fact}>{fact}</Caps>
         </li>
       ))}
     </ul>

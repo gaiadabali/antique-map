@@ -42,6 +42,11 @@
   padding-block: var(--space-2);
 }
 
+/* the facts at twice the small capitals' 12 px (the UI/UX revision of 2026-12-09) */
+.trust .fact {
+  font-size: 1.5rem;
+}
+
 .trust > li + li {
   border-inline-start: var(--rule-hair) solid var(--shop-rule-mid);
 }
