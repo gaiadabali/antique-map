@@ -13,7 +13,8 @@ import type { CollectionConfig, CollectionSlug, Endpoint, Field } from 'payload'
 
 import { hiddenFromAllButOwner } from '../../access/hidden'
 import { isOwner } from '../../access/user-roles'
-import { insertedAt, withSiteColumn, type SharedCollectionOptions } from '../options'
+import { insertedAt, type SharedCollectionOptions } from '../options'
+import { whenSet } from './conditions'
 import { CONTACT_GROUP, FOLLOW_UP_FIELDS } from './fields'
 import { LEAD_KIND_LABELS, LEAD_KINDS, SOURCE_LABELS, SOURCES, type LeadKind } from './kinds'
 import { leadsExportEndpoint } from './export'
@@ -34,6 +35,7 @@ export {
   type StatusHistoryRow,
 } from './kinds'
 export { appendStatusHistory } from './status-history'
+export { hasValue, never, notNewsletter, whenSet, whenSiblingSet } from './conditions'
 export { leadsExportEndpoint } from './export'
 
 export const LEADS_ACCESS = {
@@ -57,9 +59,25 @@ export type LeadsOptions = SharedCollectionOptions & {
 }
 
 export function leadsCollection(options: LeadsOptions): CollectionConfig & { slug: 'leads' } {
-  const { site } = options
+  // A lead's site stays in the record (today's one CMS keeps both sites' leads), but not in the
+  // form or the list: the admin opens its lists filtered to the shop (the owner, 2026-12-09).
+  const site =
+    options.site &&
+    ({
+      ...options.site,
+      // Hidden, not conditional: a condition would make the required column optional in the schema.
+      admin: { ...options.site.admin, hidden: true },
+    } as Field)
   const kinds = options.kinds ?? LEAD_KINDS
-  const columns = ['payload.name', 'payload.message', 'kind', 'status', 'source', 'createdAt']
+  const columns = [
+    'payload.name',
+    'payload.email',
+    'payload.message',
+    'kind',
+    'status',
+    'source',
+    'createdAt',
+  ]
   return {
     slug: 'leads',
     labels: {
@@ -70,7 +88,7 @@ export function leadsCollection(options: LeadsOptions): CollectionConfig & { slu
       group: options.group,
       hidden: hiddenFromAllButOwner,
       useAsTitle: 'id',
-      defaultColumns: withSiteColumn(columns, 3, site),
+      defaultColumns: columns,
       description: {
         en: 'People the client should reply to: enquiries, sellers, partners and chat hand-offs.',
         id: 'Orang yang harus dijawab klien: pertanyaan, penjual, mitra, dan percakapan yang diteruskan.',
@@ -115,6 +133,7 @@ export function leadsCollection(options: LeadsOptions): CollectionConfig & { slu
         hasMany: true,
         label: { en: 'Items', id: 'Barang' },
         admin: {
+          condition: whenSet('items'),
           description: {
             en: 'Works or products the person asked about.',
             id: 'Barang yang ditanyakan orang ini.',
@@ -126,7 +145,7 @@ export function leadsCollection(options: LeadsOptions): CollectionConfig & { slu
         type: 'relationship',
         relationTo: 'chat-sessions',
         label: { en: 'Chat session', id: 'Sesi chat' },
-        admin: { position: 'sidebar' },
+        admin: { position: 'sidebar', condition: whenSet('chatSession') },
       },
       ...(options.relations ?? []),
       ...FOLLOW_UP_FIELDS,

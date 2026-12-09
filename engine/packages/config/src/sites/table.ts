@@ -126,6 +126,7 @@ const shop = {
       order: 'order',
       partnership: 'collaboration',
       stores: 'stores',
+      contact: 'contact',
     },
     id: {
       browse: 'belanja',
@@ -138,6 +139,7 @@ const shop = {
       order: 'pesanan',
       partnership: 'kolaborasi',
       stores: 'toko',
+      contact: 'kontak',
     },
     facets: { path: [], vocabularies: {} },
     defaultSort: { browse: 'featured', search: 'relevance' },

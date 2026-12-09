@@ -65,6 +65,8 @@ export const Leads = leadsCollection({
       label: { en: 'Partner', id: 'Mitra' },
       admin: {
         position: 'sidebar',
+        // Only a partnership lead becomes a partner.
+        condition: (data) => (data as { kind?: unknown } | undefined)?.kind === 'partnership',
         description: {
           en: 'The partner created from this lead.',
           id: 'Mitra yang dibuat dari calon ini.',

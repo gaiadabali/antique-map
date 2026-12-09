@@ -54,6 +54,7 @@ describe('href() and parsePublicPath() round-trip on each site', () => {
       ['order', { token: 'k3Jd9xQ2', simulate: true }],
       ['partnership', {}],
       ['stores', {}],
+      ['contact', {}],
       ['page', { slug: 'delivery' }],
     ],
   } as const satisfies Record<'gallery' | 'shop', readonly (readonly [LinkSurface, object])[]>
@@ -85,6 +86,7 @@ describe('href() and parsePublicPath() round-trip on each site', () => {
     expect(s('cart', {}, 'id')).toBe('/id/keranjang')
     expect(s('tracking', { token: 'abc' }, 'en')).toBe('/track/abc')
     expect(s('stores', {}, 'id')).toBe('/id/toko')
+    expect(s('contact', {}, 'id')).toBe('/id/kontak')
     expect(s('order', { token: 'abc' }, 'en')).toBe('/order/abc')
     expect(s('order', { token: 'abc' }, 'id')).toBe('/id/pesanan/abc')
     expect(s('order', { token: 'abc', simulate: true }, 'en')).toBe('/order/abc/simulate')

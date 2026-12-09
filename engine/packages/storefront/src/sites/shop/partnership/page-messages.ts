@@ -41,12 +41,9 @@ export const PARTNERSHIP_MESSAGES = defineMessages({
   'partnership.talkFirst': 'Prefer to talk first?',
   'partnership.talkWhatsapp': 'WhatsApp {number}',
   'partnership.talkWhatsappLabel': 'WhatsApp {number} (opens in a new tab)',
-  'partnership.ctaEmail': 'Email us',
+  'partnership.ctaMessage': 'Send us a message',
   'partnership.whatsappMessage':
     'Hello — I am buying for a shop, hotel or company and would like to know about your trade terms.',
-  'partnership.emailSubject': 'Collaboration enquiry — Old East Indies',
-  'partnership.emailBody':
-    'Hello — I am buying for a shop, hotel or company. Please tell me about your trade terms.',
   'partnership.formEyebrow': 'Or write here',
   'partnership.formName': 'Your name',
   'partnership.formEmail': 'Email address',
