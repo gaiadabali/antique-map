@@ -1,5 +1,5 @@
 /* The shop's partnership page (the redesign of 2026-10-20, the handoff's oei.css §partnership):
-   hero halves (page-hero.module.css), a warm trust band, alternating stories, the apply band.
+   hero halves (page-hero.module.css), a trust band, alternating stories, the apply band.
    Every value is a token. */
 
 /* Breaks out of the shell's reading column to the full width, flush with the header. */
@@ -21,20 +21,29 @@
   color: var(--shop-umber);
 }
 
-/* the facts on a warm band, one row of as many equal columns as there are facts (the owner sets
-   them; two since the owner's feedback of 2026-11-19 dropped the paper and the workshop) */
+/* the facts, one row of as many equal columns as there are facts (the owner sets them; two since
+   the owner's feedback of 2026-11-19 dropped the paper and the workshop), on the page's white as
+   the story under them, a hairline between the columns and none over the band (the UI/UX
+   revision of 2026-12-09) */
 .trust {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: var(--shop-gap);
+  gap: 0;
   margin: 0;
   padding: 2.5rem var(--shop-gutter) var(--shop-section);
   list-style: none;
   font: var(--shop-text-caps);
   text-align: center;
-  background: var(--shop-warm);
-  border-block-start: var(--rule-hair) solid var(--shop-rule-mid);
+}
+
+/* the line stands 8 px proud of the words above and below */
+.trust > li {
+  padding-block: var(--space-2);
+}
+
+.trust > li + li {
+  border-inline-start: var(--rule-hair) solid var(--shop-rule-mid);
 }
 
 /* a story: words 414 | 24 | two 4:5 prints; the second on the warm band */
@@ -164,8 +173,13 @@
   .trust {
     grid-auto-flow: row;
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-4) var(--shop-gap);
+    gap: var(--space-4) 0;
     padding-block: var(--space-6);
+  }
+
+  /* two to a row: no line at a row's start */
+  .trust > li:nth-child(2n + 1) {
+    border-inline-start: 0;
   }
 
   .story {
