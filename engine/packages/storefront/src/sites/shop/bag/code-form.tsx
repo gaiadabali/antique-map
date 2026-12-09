@@ -9,6 +9,7 @@ import { useActionState } from 'react'
 
 import type { CodeActionState } from '../../../server/shop/bag/actions'
 import { applyCodeAction } from '../../../server/shop/bag/actions'
+import hover from '../ui/hover-line.module.css'
 import styles from './bag-summary.module.css'
 
 export type CodeFormProps = {
@@ -61,7 +62,7 @@ export function CodeForm({
           autoComplete="off"
           autoCapitalize="characters"
         />
-        <button type="submit" className={styles.codeApply} disabled={pending}>
+        <button type="submit" className={`${styles.codeApply} ${hover.line}`} disabled={pending}>
           {applyLabel}
         </button>
       </form>

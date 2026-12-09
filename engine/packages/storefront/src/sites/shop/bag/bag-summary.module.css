@@ -46,27 +46,21 @@
   border-radius: 0;
 }
 
+/* Apply moves as Remove does (the UI/UX revision of 2026-12-09): no underline at rest, the shop's
+   hairline drawn in under the words from the left under the pointer (`../ui/hover-line`, its
+   inset the padding's), a step heavier as the shop's other quiet calls to action */
 .codeApply {
+  --hover-line-inset: var(--space-3);
+
   min-height: 44px;
   padding: var(--space-2) var(--space-3);
   font: var(--text-small);
+  font-weight: 600;
   border: none;
   background: none;
   color: var(--color-text);
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
-  transition: opacity var(--dur-out) var(--ease);
-}
-
-/* under the pointer it fades, as Remove and the footer's icons do */
-.codeApply:hover:not(:disabled) {
-  opacity: 0.6;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .codeApply {
-    transition: none;
-  }
 }
 
 .codeApply:disabled {
