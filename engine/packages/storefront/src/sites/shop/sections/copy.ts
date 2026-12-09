@@ -42,7 +42,7 @@ export const SECTIONS_KEYS = defineMessages({
   'contact.whatsapp': 'WhatsApp {number}',
   'contact.whatsappLabel': 'WhatsApp {number} (opens in a new tab)',
   'contact.phoneLabel': 'Call {number}',
-  'contact.emailLabel': 'Email {email}',
+  'contact.emailLabel': 'Send a message to {email}',
   'homeStores.title': 'Stores',
   'homeStores.lede': 'Find our prints in person, across Bali and Lombok.',
   'homeStores.flagship': 'Flagship store',

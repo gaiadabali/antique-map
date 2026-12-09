@@ -1,6 +1,6 @@
 /**
- * The partnership enquiry and the partners' sign-in as blocks. The enquiry: WhatsApp and email with
- * a prepared message, and the short form that creates a `partnership` lead (9.1.c, `./partnership-
+ * The partnership enquiry and the partners' sign-in as blocks. The enquiry: WhatsApp with a prepared
+ * message (an email address leads to the contact form), and the short form that creates a `partnership` lead (9.1.c, `./partnership-
  * form`) on white. The sign-in: an approved partner's sign-in, or their account once signed in
  * (`./partner-panel`). The words around them are the page's blocks; the form's own labels, checks
  * and messages are the lexicon's (`./page-messages`), and the contact is site-settings'. Turnstile's
@@ -43,11 +43,9 @@ export async function Enquiry({
   const wa = contact.whatsapp
     ? `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`
     : null
-  const mail = contact.email
-    ? `mailto:${contact.email}?subject=${encodeURIComponent(
-        t('partnership.emailSubject'),
-      )}&body=${encodeURIComponent(t('partnership.emailBody'))}`
-    : null
+  // No mail program: an email address sends the visitor to the website's contact form, which keeps
+  // the message in the CMS (the owner, 2026-12-09).
+  const mail = contact.email ? siteHref('shop')('contact', {}, locale) : null
   const titleId = `enquiry-${block.id}`
   return (
     <section id={block.anchor ?? undefined} className={styles.apply} aria-labelledby={titleId}>
@@ -76,7 +74,7 @@ export async function Enquiry({
             </a>
           ) : mail ? (
             <a href={mail} className={`${styles.talkLink} ${hover.line}`}>
-              {t('partnership.ctaEmail')}
+              {t('partnership.ctaMessage')}
             </a>
           ) : (
             <span className={styles.note}>{t('partnership.contactMissing')}</span>
@@ -109,7 +107,7 @@ export async function PartnerSignIn({
   return (
     <PartnerPanel
       text={{
-        ...panelText(t, contact),
+        ...panelText(t, contact, locale),
         ...(block.eyebrow ? { eyebrow: block.eyebrow } : {}),
         title: block.title,
         ...(block.body ? { body: block.body } : {}),
@@ -119,12 +117,12 @@ export async function PartnerSignIn({
 }
 
 /** The partner sign-in's words, resolved here: the form is a Client Component. */
-function panelText(t: PartnershipText, contact: Contact): PartnerPanelText {
+function panelText(t: PartnershipText, contact: Contact, locale: SiteLocale): PartnerPanelText {
   const ask = encodeURIComponent(t('partnership.signInForgotMessage'))
   const forgotHref = contact.whatsapp
     ? `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}?text=${ask}`
     : contact.email
-      ? `mailto:${contact.email}?subject=${ask}`
+      ? siteHref('shop')('contact', {}, locale)
       : '#apply'
   return {
     eyebrow: t('partnership.signInEyebrow'),
@@ -153,7 +151,7 @@ function panelText(t: PartnershipText, contact: Contact): PartnerPanelText {
 }
 
 /** An E.164 number as people read it: +62 813 1900 4269 (other countries as stored). */
-function spacedNumber(e164: string): string {
+export function spacedNumber(e164: string): string {
   const match = /^\+62(\d{3})(\d{4})(\d+)$/.exec(e164)
   return match ? `+62 ${match[1]} ${match[2]} ${match[3]}` : e164
 }

@@ -118,4 +118,11 @@ describe('the contact strip’s lines', () => {
     ])
     expect(contactLinesOf({ whatsapp: null, email: null, phone: null }, 'en')).toEqual([])
   })
+
+  it('sends the email line to the website contact form, not a mail program', () => {
+    const contact = { whatsapp: null, email: 'hello@example.test', phone: null }
+    const email = (locale: 'en' | 'id') => contactLinesOf(contact, locale)[0]
+    expect(email('en')).toMatchObject({ text: 'hello@example.test', href: '/contact' })
+    expect(email('id')?.href).toBe('/id/kontak')
+  })
 })

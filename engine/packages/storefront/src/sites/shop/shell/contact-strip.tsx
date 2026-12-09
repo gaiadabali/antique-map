@@ -9,12 +9,14 @@
  * its icons — the owner's accounts and WhatsApp (`./contact-icons`) — sit beside the bag in the
  * header (`../../../shell/shop-shell`).
  */
-import type { SiteLocale } from '@engine/config/sites'
+import { createHref, SITES, type SiteLocale } from '@engine/config/sites'
 import type { PublicSiteSettings } from '@engine/site/site-settings'
 
 import { sectionsText } from '../sections/copy'
 import { ContactIcons, contactIconLinks } from './contact-icons'
 import styles from './contact-strip.module.css'
+
+const shopHref = createHref(SITES.shop)
 
 type Line = {
   readonly key: 'phone' | 'whatsapp' | 'email'
@@ -52,7 +54,8 @@ export function contactLinesOf(
     lines.push({
       key: 'email',
       text: contact.email,
-      href: `mailto:${contact.email}`,
+      // The website form, not a mail program: the message is kept in the CMS (the owner, 2026-12-09).
+      href: shopHref('contact', {}, locale),
       label: t('contact.emailLabel', { email: contact.email }),
     })
   }

@@ -12,6 +12,9 @@ import dynamic from 'next/dynamic'
 export const PartnershipForm = dynamic(() =>
   import('../partnership/partnership-form').then((module) => module.PartnershipForm),
 )
+export const ContactForm = dynamic(() =>
+  import('../contact/contact-form').then((module) => module.ContactForm),
+)
 export const SignInForm = dynamic(() =>
   import('../partnership/sign-in-form').then((module) => module.SignInForm),
 )
