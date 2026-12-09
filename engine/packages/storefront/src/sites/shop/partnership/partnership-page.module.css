@@ -209,7 +209,7 @@
     grid-template-columns: 1fr;
   }
 
-  /* under the slider: the grid's 24 plus the handoff's own 24 */
+  /* under the prints: the grid's 24 plus the handoff's own 24 */
   .storyText {
     max-inline-size: none;
     margin-block-start: var(--space-5);
@@ -219,26 +219,21 @@
     font-size: 1.75rem;
   }
 
-  /* the prints become a sideways slider of 311 px, as drawn; the slider is a named, focusable
-     group, so a keyboard can scroll it too */
+  /* the two prints one under the other, as the home's trade story (the UI/UX revision of
+     2026-12-09: no sideways slider), each the column's width at its own shape, no empty margin
+     round it, so the frames stand an even 32 apart */
   .storyPhotos {
     order: -1;
-    display: flex;
-    margin-inline: calc(-1 * var(--shop-gutter));
-    padding-inline: var(--shop-gutter);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-6);
   }
 
-  .storyPhotos > * {
-    flex: 0 0 19.4375rem;
-    scroll-snap-align: start;
-  }
+  .storyPhotos .photo {
+    --print-stage-inset: 0;
 
-  .storyPhotos:focus-visible {
-    outline: var(--focus-width) solid var(--color-focus);
-    outline-offset: -2px;
+    aspect-ratio: var(--print-ratio);
+    inline-size: min(100%, calc(28rem * var(--print-ratio)));
   }
 
   .apply {

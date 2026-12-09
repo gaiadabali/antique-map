@@ -116,7 +116,7 @@ export function Offer({
           </CapsLink>
         ) : null}
       </div>
-      <div className={styles.storyPhotos} role="group" aria-label={block.title} tabIndex={0}>
+      <div className={styles.storyPhotos} role="group" aria-label={block.title}>
         <FeaturedPrint
           locale={locale}
           index={ordinal * 2}
