@@ -5,6 +5,7 @@
  */
 import type { Field } from 'payload'
 
+import { never, notNewsletter, whenSet, whenSiblingSet } from './conditions'
 import { LEAD_STATUS_LABELS, LEAD_STATUSES } from './kinds'
 
 /** How to reach the person: what the form or the chat collected, and their consent. */
@@ -18,12 +19,14 @@ export const CONTACT_GROUP: Field = {
       type: 'text',
       maxLength: 160,
       label: { en: 'Name', id: 'Nama' },
+      admin: { condition: notNewsletter },
     },
     {
       name: 'whatsapp',
       type: 'text',
       maxLength: 16,
       label: { en: 'WhatsApp', id: 'WhatsApp' },
+      admin: { condition: whenSiblingSet('whatsapp') },
       validate: (value: unknown) => {
         if (!value) return true
         return /^\+[1-9]\d{6,14}$/.test(String(value))
@@ -35,11 +38,13 @@ export const CONTACT_GROUP: Field = {
       name: 'email',
       type: 'email',
       label: { en: 'Email', id: 'Email' },
+      admin: { condition: whenSiblingSet('email') },
     },
     {
       name: 'preferredChannel',
       type: 'select',
       label: { en: 'Preferred channel', id: 'Saluran pilihan' },
+      admin: { condition: whenSiblingSet('preferredChannel') },
       options: [
         { value: 'whatsapp', label: { en: 'WhatsApp', id: 'WhatsApp' } },
         { value: 'email', label: { en: 'Email', id: 'Email' } },
@@ -50,6 +55,7 @@ export const CONTACT_GROUP: Field = {
       type: 'textarea',
       maxLength: 2000,
       label: { en: 'Message', id: 'Pesan' },
+      admin: { condition: notNewsletter },
     },
     {
       name: 'locale',
@@ -65,6 +71,8 @@ export const CONTACT_GROUP: Field = {
       type: 'text',
       maxLength: 40,
       label: { en: 'Consent version', id: 'Versi persetujuan' },
+      // Which consent text the visitor agreed to: kept for the record and the export, not the form.
+      admin: { condition: never },
     },
     {
       name: 'consentAt',
@@ -104,6 +112,7 @@ export const FOLLOW_UP_FIELDS: Field[] = [
     type: 'array',
     label: { en: 'Status history', id: 'Riwayat status' },
     admin: {
+      condition: whenSet('statusHistory'),
       description: {
         en: 'Appended automatically when status changes.',
         id: 'Ditambahkan otomatis saat status berubah.',
