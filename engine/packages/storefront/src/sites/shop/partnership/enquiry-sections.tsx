@@ -13,6 +13,7 @@ import type { EnquiryVM, PartnerSignInVM } from '../../../server/shop/pages/bloc
 import { loadSiteSettings } from '@engine/site/site-settings'
 import { siteHref } from '../../../shell/site'
 import { Caps } from '../ui/caps-link'
+import hover from '../ui/hover-line.module.css'
 import { formText } from './form-text'
 import { partnershipText, type PartnershipText } from './page-messages'
 import { PartnerPanel, type PartnerPanelText } from './partner-panel'
@@ -69,12 +70,12 @@ export async function Enquiry({
               aria-label={t('partnership.talkWhatsappLabel', {
                 number: spacedNumber(contact.whatsapp),
               })}
-              className={styles.talkLink}
+              className={`${styles.talkLink} ${hover.line}`}
             >
               {t('partnership.talkWhatsapp', { number: spacedNumber(contact.whatsapp) })}
             </a>
           ) : mail ? (
-            <a href={mail} className={styles.talkLink}>
+            <a href={mail} className={`${styles.talkLink} ${hover.line}`}>
               {t('partnership.ctaEmail')}
             </a>
           ) : (

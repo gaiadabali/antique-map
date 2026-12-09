@@ -240,3 +240,13 @@
 .back {
   align-self: flex-start;
 }
+
+/* Back to bag: a quiet call to action as the shop's others (`../ui/caps-link`): no underline at
+   rest, the hairline drawn in under the pointer under the words alone (`../ui/hover-line`), a step
+   heavier (the UI/UX revision of 2026-12-09) */
+.back .backLink {
+  --hover-line-inset: var(--space-2);
+
+  font-weight: 600;
+  text-decoration: none;
+}

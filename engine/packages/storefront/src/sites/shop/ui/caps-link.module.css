@@ -9,6 +9,9 @@
    header's links' own look (`./hover-line`, the UI/UX revision of 2026-12-07). */
 .link {
   display: inline-flex;
+  /* a step heavier than the capitals' 500, so a call to action reads as one (the UI/UX revision
+     of 2026-12-09) */
+  font-weight: 600;
   align-items: center;
   color: var(--color-text);
 }

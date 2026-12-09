@@ -24,7 +24,7 @@
 /* the facts, one row of as many equal columns as there are facts (the owner sets them; two since
    the owner's feedback of 2026-11-19 dropped the paper and the workshop), on the page's white as
    the story under them, a hairline between the columns and none over the band (the UI/UX
-   revision of 2026-12-09) */
+   revisions of 2026-12-09) */
 .trust {
   display: grid;
   grid-auto-flow: column;
@@ -33,18 +33,23 @@
   margin: 0;
   padding: 2.5rem var(--shop-gutter) var(--shop-section);
   list-style: none;
-  font: var(--shop-text-caps);
   text-align: center;
 }
 
-/* the line stands 8 px proud of the words above and below */
+/* each fact a size container, so its words scale with its column; the line stands 8 px proud of
+   the words above and below, and 16 px clear of them at the sides */
 .trust > li {
-  padding-block: var(--space-2);
+  container-type: inline-size;
+  padding: var(--space-2) var(--space-4);
 }
 
-/* the facts at twice the small capitals' 12 px (the UI/UX revision of 2026-12-09) */
-.trust .fact {
-  font-size: 1.5rem;
+/* in the H2 titles' face ("Become a Retailer"), not as headings: at the H2s' 38 px where the
+   column allows, else small enough that the longest fact, "Pengiriman ke seluruh Indonesia &
+   dunia" (16.2 em), keeps to one line (the UI/UX revision of 2026-12-09) */
+.fact {
+  display: block;
+  font: var(--shop-title-hero);
+  font-size: min(2.375rem, 5.75cqi);
 }
 
 .trust > li + li {
@@ -156,7 +161,11 @@
   color: var(--color-text-muted);
 }
 
+/* a quiet call to action as the shop's others (`../ui/caps-link`): no line at rest, the hairline
+   drawn in under the pointer (`../ui/hover-line`), a step heavier than the words (the UI/UX
+   revision of 2026-12-09) */
 .talkLink {
+  font-weight: 600;
   color: var(--color-text);
 }
 
@@ -175,16 +184,25 @@
 }
 
 @media (max-width: 47.999rem) {
+  /* on a phone the facts stack, one to a row, a hairline between them */
   .trust {
     grid-auto-flow: row;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-4) 0;
+    grid-template-columns: 1fr;
     padding-block: var(--space-6);
   }
 
-  /* two to a row: no line at a row's start */
-  .trust > li:nth-child(2n + 1) {
+  .trust > li {
+    padding-block: var(--space-4);
+  }
+
+  /* no larger than a phone's H2s, 28 px */
+  .fact {
+    font-size: min(1.75rem, 5.75cqi);
+  }
+
+  .trust > li + li {
     border-inline-start: 0;
+    border-block-start: var(--rule-hair) solid var(--shop-rule-mid);
   }
 
   .story {

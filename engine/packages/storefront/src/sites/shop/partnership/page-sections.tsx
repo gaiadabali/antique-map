@@ -64,13 +64,13 @@ export function PageHero({
   )
 }
 
-/** The warm band of short facts. */
+/** The band of short facts, in the H2 titles' face but not headings. */
 export function FactStrip({ block }: { readonly block: FactStripVM }) {
   return (
     <ul className={styles.trust}>
       {block.facts.map((fact) => (
         <li key={fact}>
-          <Caps className={styles.fact}>{fact}</Caps>
+          <span className={styles.fact}>{fact}</span>
         </li>
       ))}
     </ul>
