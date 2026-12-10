@@ -35,11 +35,11 @@ export function SearchBar({
 
   useEffect(() => {
     if (!open) return
-    field.current?.focus()
+    field.current?.focus({ preventScroll: true })
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       setOpen(false)
-      toggle.current?.focus()
+      toggle.current?.focus({ preventScroll: true })
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
@@ -92,7 +92,7 @@ export function SearchBar({
             aria-label={closeLabel}
             onClick={() => {
               setOpen(false)
-              toggle.current?.focus()
+              toggle.current?.focus({ preventScroll: true })
             }}
           >
             <span aria-hidden="true" />
