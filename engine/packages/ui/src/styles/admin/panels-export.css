@@ -1,0 +1,57 @@
+/* The leads list's "Export CSV" (cms-core `admin/leads-export.jsx`): a button that unfolds the
+   export's own filter — days, kinds, status, source — above Payload's list. Tokens only. Imported
+   by panels.css. */
+
+.ix-export {
+  margin-block-end: calc(var(--base) * 0.75);
+}
+
+.ix-export > summary {
+  list-style: none;
+  cursor: pointer;
+  inline-size: fit-content;
+}
+
+.ix-export > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ix-export__form {
+  margin-block: calc(var(--base) * 0.5) 0;
+}
+
+.ix-export__field .ix-input {
+  inline-size: auto;
+  min-inline-size: 11rem;
+}
+
+.ix-export__kinds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--base) * 0.3) calc(var(--base) * 0.9);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  flex-basis: 100%;
+}
+
+.ix-export__kinds > legend {
+  padding: 0;
+  margin-block-end: calc(var(--base) * 0.3);
+}
+
+.ix-export__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--base) * 0.4);
+  min-block-size: var(--admin-target);
+  font: var(--admin-text-body);
+  color: var(--admin-ink);
+}
+
+.ix-export__hint {
+  flex-basis: 100%;
+  margin: 0;
+  font: var(--admin-text-small);
+}

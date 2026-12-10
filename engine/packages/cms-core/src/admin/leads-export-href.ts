@@ -30,13 +30,19 @@ function equalsOf(pairs: ReadonlyArray<[string, string]>, field: string): string
   )?.[1]
 }
 
-/** The export address for a list address's search params; `site` narrows today's one CMS to its site. */
-export function leadsExportHref(searchParams: Params, site?: string): string {
+/** The kind and the status the list's filter picks, to start the export form with. */
+export function listFilter(searchParams: Params): { kind?: string; status?: string } {
   const pairs = flatten(searchParams)
-  const query = new globalThis.URLSearchParams()
-  if (site) query.set('site', site)
   const kind = equalsOf(pairs, 'kind')
   const status = equalsOf(pairs, 'status')
+  return { ...(kind ? { kind } : {}), ...(status ? { status } : {}) }
+}
+
+/** The export address for a list address's search params; `site` narrows today's one CMS to its site. */
+export function leadsExportHref(searchParams: Params, site?: string): string {
+  const query = new globalThis.URLSearchParams()
+  if (site) query.set('site', site)
+  const { kind, status } = listFilter(searchParams)
   if (kind) query.set('kind', kind)
   if (status) query.set('status', status)
   const search = query.toString()

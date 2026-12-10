@@ -2,10 +2,13 @@
  * A lead's form in the admin shows what the lead holds (the owner's feedback of 2026-12-09): a
  * newsletter sign-up is its email alone — no name, message, items or WhatsApp; an enquiry shows its
  * name, email and message but not an empty WhatsApp; no lead shows its site or the consent version,
- * and a save still goes through. The leads are Payload's own list, with its "Export CSV".
+ * and a save still goes through. The leads are Payload's own list, with its "Export CSV" and the
+ * export's own filter (days, kinds, status, source).
  * As the owner on a production build. The two leads are made through the admin's own REST in the
  * signed-in browser and deleted at the end.
  */
+import { readFileSync } from 'node:fs'
+
 import { expect, test, type Page } from '@playwright/test'
 
 import { ACCOUNTS } from './accounts'
@@ -71,10 +74,27 @@ test("a lead's form shows only the fields the lead uses", async ({ page }) => {
     await expect(headers.nth(1)).toContainText(/created/i)
     await expect(headers.filter({ hasText: /^\s*site\s*$/i })).toHaveCount(0)
     await expect(page.locator(`a[href$="/collections/leads/${contact}"]`).first()).toBeVisible()
-    const exportCsv = page.getByRole('link', { name: 'Export CSV' })
-    await expect(exportCsv).toHaveAttribute('href', '/api/leads/export?site=shop')
+    // "Export CSV" unfolds its own filter (the owner, 2026-12-10), starting with the list's.
     await page.goto('/admin/collections/leads?where[status][equals]=new')
-    await expect(exportCsv).toHaveAttribute('href', '/api/leads/export?site=shop&status=new')
+    await page.locator('.ix-export > summary', { hasText: 'Export CSV' }).click()
+    const form = page.locator('.ix-export__form')
+    await expect(form.locator('select[name="status"]')).toHaveValue('new')
+    await expect(form.locator('input[name="kind"]')).toHaveCount(5)
+    await expect(form.locator('input[name="kind"][value="sell"]')).toHaveCount(0)
+    // Newsletter sign-ups from today (Bali time): this test's sign-up, not its enquiry.
+    const today = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10)
+    await form.locator('input[name="from"]').fill(today)
+    await form.locator('input[name="to"]').fill(today)
+    await form.getByLabel('Newsletter sign-up').check()
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      form.getByRole('button', { name: 'Download CSV' }).click(),
+    ])
+    expect(download.suggestedFilename()).toBe(`leads-newsletter-${today}_${today}.csv`)
+    const csv = readFileSync(await download.path(), 'utf8')
+    expect(csv).toContain('"Newsletter sign-up"')
+    expect(csv).toContain('"e2e-lead-fields@example.test"')
+    expect(csv).not.toContain('E2E Lead Fields')
 
     await page.goto(`/admin/collections/leads/${newsletter}`)
     await expect(field(page, 'payload.email')).toHaveValue('e2e-lead-fields@example.test')

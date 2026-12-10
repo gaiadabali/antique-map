@@ -58,6 +58,8 @@ export type LeadsOptions = SharedCollectionOptions & {
   readonly endpoints?: Endpoint[]
   /** Where the CMS's import map finds the list's export link; cms-core's own by default. */
   readonly exportLink?: string
+  /** The kinds the export form offers; the collection's own kinds by default. */
+  readonly exportKinds?: readonly LeadKind[]
 }
 
 export function leadsCollection(options: LeadsOptions): CollectionConfig & { slug: 'leads' } {
@@ -82,10 +84,14 @@ export function leadsCollection(options: LeadsOptions): CollectionConfig & { slu
     'status',
     'source',
   ]
-  // Above the list, "Export CSV" of what it shows; today's one CMS shows (and exports) the shop's.
+  // Above the list, "Export CSV" with its own filter, offering this CMS's kinds; today's one CMS
+  // shows (and exports) the shop's.
   const exportLink = {
     path: options.exportLink ?? '@engine/cms-core/admin/leads-export#LeadsExportLink',
-    ...(options.site ? { serverProps: { site: 'shop' } } : {}),
+    serverProps: {
+      kinds: [...(options.exportKinds ?? kinds)],
+      ...(options.site ? { site: 'shop' } : {}),
+    },
   }
   return {
     slug: 'leads',
