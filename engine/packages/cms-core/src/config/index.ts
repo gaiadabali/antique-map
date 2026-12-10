@@ -32,6 +32,7 @@ import { id } from 'payload/i18n/id'
 import { restrictLockedDocuments, siteOrigin, trustedOrigins, USERS_SLUG } from '../access'
 import { buildDatabaseAdapter, type BundledMigration } from '../db'
 import { removingRequestTempFiles } from '../hooks'
+import { LANGUAGE_WORDS } from './language-words'
 
 export type Env = Readonly<Record<string, string | undefined>>
 
@@ -148,8 +149,9 @@ export function cmsConfig(options: CmsConfigOptions): Config {
     ...(email ? { email } : {}),
     // Nothing reads content through GraphQL: loaders use the Local API.
     graphQL: { disable: true },
-    // The admin in English unless the user picks Indonesian (ARCHITECTURE.md §11).
-    i18n: { supportedLanguages: { en, id }, fallbackLanguage: 'en' },
+    // The admin in English unless the user picks Indonesian (ARCHITECTURE.md §11), saying
+    // "language" where Payload says "locale" (`./language-words`).
+    i18n: { supportedLanguages: { en, id }, fallbackLanguage: 'en', translations: LANGUAGE_WORDS },
     // Run by the cron-called route (/api/x/cron/jobs), never autoRun (ARCHITECTURE.md §10).
     jobs: options.jobs,
     localization: {

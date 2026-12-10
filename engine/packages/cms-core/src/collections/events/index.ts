@@ -194,7 +194,7 @@ function eventFields(names: readonly EventName[]): Field[] {
         { value: 'en', label: { en: 'English', id: 'Inggris' } },
         { value: 'id', label: { en: 'Indonesian', id: 'Indonesia' } },
       ],
-      label: { en: 'Locale', id: 'Bahasa' },
+      label: { en: 'Language', id: 'Bahasa' },
     },
     {
       name: 'referrerHost',

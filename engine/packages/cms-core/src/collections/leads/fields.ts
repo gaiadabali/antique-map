@@ -60,7 +60,7 @@ export const CONTACT_GROUP: Field = {
     {
       name: 'locale',
       type: 'select',
-      label: { en: 'Locale', id: 'Bahasa' },
+      label: { en: 'Language', id: 'Bahasa' },
       options: [
         { value: 'en', label: { en: 'English', id: 'Inggris' } },
         { value: 'id', label: { en: 'Indonesian', id: 'Indonesia' } },
