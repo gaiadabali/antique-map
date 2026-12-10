@@ -974,6 +974,10 @@ export interface Page {
               | {
                   title: string
                   body?: string | null
+                  /**
+                   * Optional: the picture above the step. Empty: one of the gallery’s originals (the last step: one of the shop’s prints).
+                   */
+                  image?: (number | null) | Media
                   id?: string | null
                 }[]
               | null
@@ -1033,6 +1037,14 @@ export interface Page {
             title: string
             body?: string | null
             linkLabel?: string | null
+            /**
+             * Optional. Empty: one of the sister gallery’s originals.
+             */
+            firstImage?: (number | null) | Media
+            /**
+             * Optional. Empty: one of the sister gallery’s originals.
+             */
+            secondImage?: (number | null) | Media
             id?: string | null
             blockName?: string | null
             blockType: 'originals'
@@ -1083,6 +1095,10 @@ export interface Page {
               anchor?: string | null
               url?: string | null
             }
+            /**
+             * Optional: the picture on the right half. Empty: one of the shop’s prints.
+             */
+            image?: (number | null) | Media
             id?: string | null
             blockName?: string | null
             blockType: 'pageHero'
@@ -1131,6 +1147,14 @@ export interface Page {
               url?: string | null
             }
             warm?: boolean | null
+            /**
+             * Optional. Empty: one of the shop’s prints.
+             */
+            firstImage?: (number | null) | Media
+            /**
+             * Optional. Empty: one of the shop’s prints.
+             */
+            secondImage?: (number | null) | Media
             /**
              * Optional. A link to “a section on this page” uses this name.
              */
@@ -2123,6 +2147,7 @@ export interface PagesSelect<T extends boolean = true> {
                 | {
                     title?: T
                     body?: T
+                    image?: T
                     id?: T
                   }
               anchor?: T
@@ -2161,6 +2186,8 @@ export interface PagesSelect<T extends boolean = true> {
               title?: T
               body?: T
               linkLabel?: T
+              firstImage?: T
+              secondImage?: T
               id?: T
               blockName?: T
             }
@@ -2186,6 +2213,7 @@ export interface PagesSelect<T extends boolean = true> {
                     anchor?: T
                     url?: T
                   }
+              image?: T
               id?: T
               blockName?: T
             }
@@ -2223,6 +2251,8 @@ export interface PagesSelect<T extends boolean = true> {
                     url?: T
                   }
               warm?: T
+              firstImage?: T
+              secondImage?: T
               anchor?: T
               id?: T
               blockName?: T
@@ -2720,9 +2750,9 @@ export interface SiteSetting {
       text?: string | null
     }
     /**
-     * Newsletter sign-ups are kept as leads and also added to this Mailchimp audience. Mailchimp → Profile → Extras → API keys gives the key; Audience → Settings → Audience name and defaults gives the audience ID.
+     * Newsletter sign-ups are kept as leads and also added to this Brevo list. Brevo → SMTP & API → API Keys gives the key; Contacts → Lists shows each list’s ID.
      */
-    mailchimp?: {
+    brevo?: {
       /**
        * Paste the key to save it. It is stored encrypted and never shown again; leave this blank to keep the saved key.
        */
@@ -2733,8 +2763,16 @@ export interface SiteSetting {
       apiKeyHint?: string | null
       removeApiKey?: boolean | null
       apiKeySealed?: string | null
-      audienceId?: string | null
+      listId?: number | null
       doubleOptIn?: boolean | null
+      /**
+       * The Brevo template (Double opt-in) that asks a subscriber to confirm. Without it, nothing is sent to Brevo.
+       */
+      templateId?: number | null
+      /**
+       * Where the confirmation link leads, e.g. the shop’s home page.
+       */
+      redirectUrl?: string | null
     }
     ai?: {
       /**
@@ -3087,15 +3125,17 @@ export interface SiteSettingsSelect<T extends boolean = true> {
               title?: T
               text?: T
             }
-        mailchimp?:
+        brevo?:
           | T
           | {
               apiKey?: T
               apiKeyHint?: T
               removeApiKey?: T
               apiKeySealed?: T
-              audienceId?: T
+              listId?: T
               doubleOptIn?: T
+              templateId?: T
+              redirectUrl?: T
             }
         ai?:
           | T

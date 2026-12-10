@@ -24,11 +24,11 @@ the record and runbook of staging is [ops/helios-staging.md](ops/helios-staging.
 
 ## 1. Environments
 
-| | Where | Hostnames | Data | Payments | Mail |
-| --- | --- | --- | --- | --- | --- |
-| **local** | each worktree; `docker-compose.dev.yml` runs Postgres 18, Mailpit and MinIO for the machine | `gallery.localhost`, `shop.localhost` on the worktree's `PORT` (browsers resolve `*.localhost` to loopback) | the seed (DATA.md §2), one database per worktree, `indies_<suffix>` | the simulator | Mailpit |
-| **staging** | Helios | `indies-gallery.gaiada.com`, `old-east-indies.gaiada.com` (DR-1) | the seed, then rehearsal imports of the owner's data | the simulator until the owner's Midtrans sandbox keys arrive, then sandbox | Mailpit (D13): nothing is delivered |
-| **production** | Open (Q13): the same pull pipeline and host family as staging (Helios) unless the owner names another host | `antiquemapsindonesia.com`, `oldeastindies.com`, with aliases (Open) | the owner's data, imported | Midtrans live, with the owner's go-ahead | Open (D13) |
+|                | Where                                                                                                      | Hostnames                                                                                                   | Data                                                                | Payments                                                                   | Mail                                |
+| -------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------- |
+| **local**      | each worktree; `docker-compose.dev.yml` runs Postgres 18, Mailpit and MinIO for the machine                | `gallery.localhost`, `shop.localhost` on the worktree's `PORT` (browsers resolve `*.localhost` to loopback) | the seed (DATA.md §2), one database per worktree, `indies_<suffix>` | the simulator                                                              | Mailpit                             |
+| **staging**    | Helios                                                                                                     | `indies-gallery.gaiada.com`, `old-east-indies.gaiada.com` (DR-1)                                            | the seed, then rehearsal imports of the owner's data                | the simulator until the owner's Midtrans sandbox keys arrive, then sandbox | Mailpit (D13): nothing is delivered |
+| **production** | Open (Q13): the same pull pipeline and host family as staging (Helios) unless the owner names another host | `antiquemapsindonesia.com`, `oldeastindies.com`, with aliases (Open)                                        | the owner's data, imported                                          | Midtrans live, with the owner's go-ahead                                   | Open (D13)                          |
 
 Staging deploys from a green merge to `production`, the pipeline's only Helios branch, as KOI's staging does;
 production joins the same pipeline at cutover (§11). Writes to Helios staging fall under the owner's standing
@@ -36,22 +36,22 @@ go-ahead (DR-15); production provisioning, DNS and live credentials each need th
 
 ## 2. Staging on Helios
 
-| | |
-| --- | --- |
-| Site | one CloudPanel Node.js site; its nginx vhost serves both staging hostnames (`server_name`) and passes `Host` through, which the site choice depends on |
-| Site user · pm2 process | `uindies` |
-| App port | 4030, on 127.0.0.1 only |
-| Database · role | `indies_db` · `indies` (LOGIN only, `CONNECTION LIMIT 20`), Postgres 18.6 |
-| Media bucket | `indies-media`: anonymous GET only under `derivatives/` and `iiif/`, no listing; served at `/_media/` (§6) |
-| Private bucket | `archive-masters`: masters, `orders/`, `imports/`; no anonymous access; versioned |
-| Shared services | RustFS 1.0.0 on 127.0.0.1:4032 (its console off; 4033), data in a plain directory on `/` (no cap; the loop image it had hung Helios's snapshot backups, see scripts/ops/lib/rustfs.sh); Mailpit 1.31.3 on 4034 (SMTP) and 4035 (UI), both behind auth |
-| Firewall | ufw, default `INPUT DROP`: 22, 80 and 443 public; 4030–4035 answer on loopback alone |
-| Secrets | host-only, in the site user's `shared/.env` (mode 600) and `/etc/indies/*` (D49); never printed |
-| First owner | created at provisioning, so the open first-user form is closed; credentials in `/etc/indies/staging-admin/` (600, root) |
+|                         |                                                                                                                                                                                                                                                       |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Site                    | one CloudPanel Node.js site; its nginx vhost serves both staging hostnames (`server_name`) and passes `Host` through, which the site choice depends on                                                                                                |
+| Site user · pm2 process | `uindies`                                                                                                                                                                                                                                             |
+| App port                | 4030, on 127.0.0.1 only                                                                                                                                                                                                                               |
+| Database · role         | `indies_db` · `indies` (LOGIN only, `CONNECTION LIMIT 20`), Postgres 18.6                                                                                                                                                                             |
+| Media bucket            | `indies-media`: anonymous GET only under `derivatives/` and `iiif/`, no listing; served at `/_media/` (§6)                                                                                                                                            |
+| Private bucket          | `archive-masters`: masters, `orders/`, `imports/`; no anonymous access; versioned                                                                                                                                                                     |
+| Shared services         | RustFS 1.0.0 on 127.0.0.1:4032 (its console off; 4033), data in a plain directory on `/` (no cap; the loop image it had hung Helios's snapshot backups, see scripts/ops/lib/rustfs.sh); Mailpit 1.31.3 on 4034 (SMTP) and 4035 (UI), both behind auth |
+| Firewall                | ufw, default `INPUT DROP`: 22, 80 and 443 public; 4030–4035 answer on loopback alone                                                                                                                                                                  |
+| Secrets                 | host-only, in the site user's `shared/.env` (mode 600) and `/etc/indies/*` (D49); never printed                                                                                                                                                       |
+| First owner             | created at provisioning, so the open first-user form is closed; credentials in `/etc/indies/staging-admin/` (600, root)                                                                                                                               |
 
 Everything above is made by `scripts/ops/helios-provision.sh`: idempotent (a second run plans `changes: 0`), with
 `--dry-run`, `--report` (a read-only inventory) and `--verify-restart`. Compare the packed script's sha256 with
-the reviewed commit before piping it to the host. *Reshape note:* staging runs two site users (`uig`, `uoei`), two
+the reviewed commit before piping it to the host. _Reshape note:_ staging runs two site users (`uig`, `uoei`), two
 ports, `ig_db` and `oei_db` and two media buckets today; task 3.1 provisions this shape, drops the old databases
 after a `pg_dump` and removes the two users (CARRY-OVER.md §3, step 8).
 
@@ -107,8 +107,8 @@ max_memory_restart 1536M   exp_backoff_restart_delay 200   kill_timeout 10000
   memory back when idle (about 440 MB). Soak on staging, 2026-10-10, with these settings: 5,000 requests, 3,000 of
   them distinct search pages — flat at 645–652 MB across the last 2,000, 440 MB after 90 s idle, no restart; before
   them the same soak held 648 MB idle. A restart logged as anything but `exited with code [130] via signal
-  [SIGINT]` (a reload) is worth reading. Changing `node_args` or `env` needs `pm2 delete uindies && pm2 start
-  ~/ecosystem.config.cjs && pm2 save` as the site user — `pm2 reload` keeps the old ones.
+[SIGINT]` (a reload) is worth reading. Changing `node_args` or `env` needs `pm2 delete uindies && pm2 start
+~/ecosystem.config.cjs && pm2 save` as the site user — `pm2 reload` keeps the old ones.
 
 - **One process, in fork mode.** The jobs run's single-flight, the in-process rate limits and the health check's
   memo are exact only with one process; a template running cluster mode or `-i max` breaks all three silently.
@@ -129,7 +129,7 @@ max_memory_restart 1536M   exp_backoff_restart_delay 200   kill_timeout 10000
   health check, and the agent rolls back to a release that knows the old schema — sound only while migrations add.
 - **A manual `pg_dump` just before a release that carries a migration**, kept 7 days (SECURITY.md BK4). Nothing
   takes it for you.
-- *Reshape note:* phase 2 resets the migrations to one `initial`, with the extensions and the last-owner trigger
+- _Reshape note:_ phase 2 resets the migrations to one `initial`, with the extensions and the last-owner trigger
   added by hand, and drops every existing database (CARRY-OVER.md §3, step 7).
 
 ## 5. Scheduled jobs
@@ -139,12 +139,12 @@ posts to `http://127.0.0.1:4030/api/x/cron/<route>` with `Authorization: Bearer 
 `shared/.env` through stdin, never on a command line). One call per route is in flight at a time, and it logs only
 when the outcome changes. With the secret unset the route answers 503 and does nothing.
 
-| Route | Schedule | Counts as success | Runs |
-| --- | --- | --- | --- |
-| `jobs` | every minute | 200, 409 (a run in flight) | the Payload jobs queue (ARCHITECTURE.md §10) |
-| `sweeps` | every minute | 200, 204 | expiring unpaid orders after asking Midtrans |
-| `reconcile` | every 10 minutes | 200, 204 | Midtrans status for pending orders |
-| `nightly` | 18:00 UTC (02:00 WITA) | 200, 204 | the retention purge and the roll-ups |
+| Route       | Schedule               | Counts as success          | Runs                                         |
+| ----------- | ---------------------- | -------------------------- | -------------------------------------------- |
+| `jobs`      | every minute           | 200, 409 (a run in flight) | the Payload jobs queue (ARCHITECTURE.md §10) |
+| `sweeps`    | every minute           | 200, 204                   | expiring unpaid orders after asking Midtrans |
+| `reconcile` | every 10 minutes       | 200, 204                   | Midtrans status for pending orders           |
+| `nightly`   | 18:00 UTC (02:00 WITA) | 200, 204                   | the retention purge and the roll-ups         |
 
 CloudPanel's cron screen rewrites a site's crontab: if someone saves jobs there, re-run the script, and `--report`
 fails while the block is missing. A route stays commented out until its handler lands.
@@ -179,11 +179,11 @@ boot check compares the canonical hosts with the hostnames committed in `SITES`:
 a loopback host is local only with `LOCAL_PRODUCTION_BUILD=1`, which only a worktree's `.env.local` and CI set.
 Anything else — a mix, an unknown host, none — is refused and judged production, so the strictest rules apply.
 
-| | Refused at boot |
-| --- | --- |
+|            | Refused at boot                                                                                                                   |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | production | `MIDTRANS_MODE=simulate`, a sandbox Midtrans key, `LOADERS_SOURCE=fixtures`, a development placeholder secret, any missing secret |
-| staging | a live Midtrans key, a placeholder secret, a missing secret (the Midtrans keys may be absent while `MIDTRANS_MODE=simulate`) |
-| local | a live Midtrans key; a missing secret only warns |
+| staging    | a live Midtrans key, a placeholder secret, a missing secret (the Midtrans keys may be absent while `MIDTRANS_MODE=simulate`)      |
+| local      | a live Midtrans key; a missing secret only warns                                                                                  |
 
 `/api/health` reports the environment it judged, so the deploy's check sees what the process decided.
 
@@ -194,43 +194,43 @@ chat. **No `NEXT_PUBLIC_*` variable at all**: those are inlined at build, and on
 production, so public config (Midtrans's client key, Turnstile's site key, the Google Maps browser key) reaches
 the page at request time, in server-rendered props or from a runtime-config endpoint (SECURITY.md K2).
 
-| Variable | What |
-| --- | --- |
-| `GALLERY_HOSTS`, `SHOP_HOSTS` | each site's hostnames, comma-separated, the first canonical (§1) |
-| `SITE_HOSTS` | Plan v2: one app's own hostnames, the first canonical, in place of both lists (PLAN-V2 §4.5) |
-| `GALLERY_ORIGIN` · `SHOP_ORIGIN` | Plan v2, optional: the shop app's link to the gallery ("See the original", the read API) · the gallery app's to the shop; an origin, https (http on `*.localhost`) |
-| `ADMIN_HOST` | the one host serving `/admin` and Payload's REST (Payload's `serverURL`); default the shop's canonical host, the first of `SHOP_HOSTS` (`old-east-indies.gaiada.com` on staging); both answer 404 on the other host |
-| `DATABASE_URL`, `PAYLOAD_SECRET` | the one database (one per app under DR-17); a secret per environment (and per app) |
-| `RUN_MIGRATIONS` · `PAYLOAD_DEV_PUSH` | `1` in the web process on a host · `1` for a schema author's own database only |
-| `HOSTNAME`, `PORT` | `localhost` and the app port on a host (§3); `0.0.0.0` in CI; never a loopback IP |
-| `LOCAL_PRODUCTION_BUILD` | `1` in a worktree's `.env.local` and CI only (§7) |
-| `LOADERS_SOURCE` | `payload` (the default) or `fixtures`; fixtures are refused in production |
-| `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | the storage and the app's one key |
-| `S3_BUCKET`, `MEDIA_PUBLIC_URL`, `MASTERS_BUCKET` | the media bucket and its public origin; the private bucket |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM_GALLERY`, `MAIL_FROM_SHOP` | mail (§6) |
-| `MIDTRANS_MODE` | `simulate` selects the payment simulator, which needs no key: local (CI included) and staging only, refused in production (§7); unset, Midtrans runs on the keys below |
-| `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY` | `SB-Mid-…` sandbox keys off production, live keys in production only (COMMERCE.md §6) |
-| `ANTHROPIC_API_KEY`, `AI_CHAT_MODEL`, `AI_CLASSIFY_MODEL`, `AI_DRAFT_MODEL`, `AI_CHAT_EFFORT` | one key per environment, each in its own workspace with a spend limit (AI.md §1) |
-| `ANTHROPIC_BASE_URL` | staging only: an Anthropic-compatible endpoint (https, no credentials in the URL) — staging runs the chat on OpenRouter GLM while the owner's key is pending (OA8); unset in production |
-| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET` | bot protection on lead forms and the chat |
-| `GOOGLE_MAPS_BROWSER_KEY`, `GOOGLE_MAPS_SERVER_KEY` | the checkout's map and place search (the browser key, restricted by referrer to the shop's hosts, handed to the checkout page as a server-rendered prop) · `GET /api/x/geocode` (the server key, Geocoding only, never sent to a browser); a pair per environment, host-only (SECURITY.md S4) |
-| `OSM_USER_AGENT` | optional: the User-Agent the checkout sends to OpenStreetMap's public Nominatim, which it asks for a typed address when `GOOGLE_MAPS_SERVER_KEY` is blank (one request a second, answers cached, the credit shown with the result); unset, a neutral default |
-| `MAILCHIMP_API_KEY`, `MAILCHIMP_AUDIENCE_ID`, `MAILCHIMP_DOUBLE_OPT_IN` | optional: the shop's newsletter audience. The owner normally enters the key and the audience in the admin (Settings → Newsletter; the key sealed under a key derived from `ORDER_LINK_KEY`, write-only, owner-only); set here, these win. Each saved sign-up (a `newsletter` lead) is added after the response — the address and language only; double opt-in unless switched off. Rotating `ORDER_LINK_KEY` makes the saved key unreadable: the owner enters it again |
-| `CRON_SECRET`, `REVALIDATE_SECRET`, `REVALIDATE_ORIGIN` | §5; the invalidation secret; `http://127.0.0.1:4030` on a host, where jobs and imports post invalidations |
-| `LEGACY_DATA_DIR` | workstations only: the crawl and the owner's export, outside git (DATA.md §8) |
+| Variable                                                                                                   | What                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GALLERY_HOSTS`, `SHOP_HOSTS`                                                                              | each site's hostnames, comma-separated, the first canonical (§1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `SITE_HOSTS`                                                                                               | Plan v2: one app's own hostnames, the first canonical, in place of both lists (PLAN-V2 §4.5)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `GALLERY_ORIGIN` · `SHOP_ORIGIN`                                                                           | Plan v2, optional: the shop app's link to the gallery ("See the original", the read API) · the gallery app's to the shop; an origin, https (http on `*.localhost`)                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `ADMIN_HOST`                                                                                               | the one host serving `/admin` and Payload's REST (Payload's `serverURL`); default the shop's canonical host, the first of `SHOP_HOSTS` (`old-east-indies.gaiada.com` on staging); both answer 404 on the other host                                                                                                                                                                                                                                                                                                                                                                         |
+| `DATABASE_URL`, `PAYLOAD_SECRET`                                                                           | the one database (one per app under DR-17); a secret per environment (and per app)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `RUN_MIGRATIONS` · `PAYLOAD_DEV_PUSH`                                                                      | `1` in the web process on a host · `1` for a schema author's own database only                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `HOSTNAME`, `PORT`                                                                                         | `localhost` and the app port on a host (§3); `0.0.0.0` in CI; never a loopback IP                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `LOCAL_PRODUCTION_BUILD`                                                                                   | `1` in a worktree's `.env.local` and CI only (§7)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `LOADERS_SOURCE`                                                                                           | `payload` (the default) or `fixtures`; fixtures are refused in production                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`                                     | the storage and the app's one key                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `S3_BUCKET`, `MEDIA_PUBLIC_URL`, `MASTERS_BUCKET`                                                          | the media bucket and its public origin; the private bucket                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM_GALLERY`, `MAIL_FROM_SHOP`                  | mail (§6)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `MIDTRANS_MODE`                                                                                            | `simulate` selects the payment simulator, which needs no key: local (CI included) and staging only, refused in production (§7); unset, Midtrans runs on the keys below                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`                                                               | `SB-Mid-…` sandbox keys off production, live keys in production only (COMMERCE.md §6)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `ANTHROPIC_API_KEY`, `AI_CHAT_MODEL`, `AI_CLASSIFY_MODEL`, `AI_DRAFT_MODEL`, `AI_CHAT_EFFORT`              | one key per environment, each in its own workspace with a spend limit (AI.md §1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `ANTHROPIC_BASE_URL`                                                                                       | staging only: an Anthropic-compatible endpoint (https, no credentials in the URL) — staging runs the chat on OpenRouter GLM while the owner's key is pending (OA8); unset in production                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET`                                                                   | bot protection on lead forms and the chat                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `GOOGLE_MAPS_BROWSER_KEY`, `GOOGLE_MAPS_SERVER_KEY`                                                        | the checkout's map and place search (the browser key, restricted by referrer to the shop's hosts, handed to the checkout page as a server-rendered prop) · `GET /api/x/geocode` (the server key, Geocoding only, never sent to a browser); a pair per environment, host-only (SECURITY.md S4)                                                                                                                                                                                                                                                                                               |
+| `OSM_USER_AGENT`                                                                                           | optional: the User-Agent the checkout sends to OpenStreetMap's public Nominatim, which it asks for a typed address when `GOOGLE_MAPS_SERVER_KEY` is blank (one request a second, answers cached, the credit shown with the result); unset, a neutral default                                                                                                                                                                                                                                                                                                                                |
+| `BREVO_API_KEY`, `BREVO_LIST_ID`, `BREVO_DOUBLE_OPT_IN`, `BREVO_DOI_TEMPLATE_ID`, `BREVO_DOI_REDIRECT_URL` | optional: the shop's newsletter list in Brevo (Mailchimp until 2026-12-10). The owner normally enters the key and the list in the admin (Settings → Newsletter; the key sealed under a key derived from `ORDER_LINK_KEY`, write-only, owner-only); set here, these win. Each saved sign-up (a `newsletter` lead) is added after the response — the address only; at once, or, with double opt-in on, after the subscriber confirms (Brevo's template and the page the link leads to are then required). Rotating `ORDER_LINK_KEY` makes the saved key unreadable: the owner enters it again |
+| `CRON_SECRET`, `REVALIDATE_SECRET`, `REVALIDATE_ORIGIN`                                                    | §5; the invalidation secret; `http://127.0.0.1:4030` on a host, where jobs and imports post invalidations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `LEGACY_DATA_DIR`                                                                                          | workstations only: the crawl and the owner's export, outside git (DATA.md §8)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
-*Reshape note:* `BRAND`, `BRAND_ROOT`, `TEST_STOREFRONT`, `SITE_URL`, `SISTER_*`, `LINK_TOKEN_KEYS`, the
+_Reshape note:_ `BRAND`, `BRAND_ROOT`, `TEST_STOREFRONT`, `SITE_URL`, `SISTER_*`, `LINK_TOKEN_KEYS`, the
 per-seller provider variables and the separate masters key go; `.env.example` lists exactly the table above.
 
 ## 9. Backups and restore
 
-| What | How | Kept |
-| --- | --- | --- |
-| The database | nightly `pg_dump --format=custom` at 19:40 UTC (03:40 WITA), checked with `pg_restore --list`, root-only, never half-written; refused under 10% free disk | 7 days on the host; 30 days off-box, encrypted (SECURITY.md BK1) |
-| Masters | versioning, plus replication to a second provider | forever |
-| `uploads/`, `orders/`, `imports/` | versioning, replicated with the masters | per COMPLIANCE.md §1; 30 days of versions |
-| Derivatives and tiles | not backed up | rebuilt from uploads and masters by a job |
-| Secrets | host-only `.env` on staging (D49); Infisical from production provisioning | — |
+| What                              | How                                                                                                                                                       | Kept                                                             |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| The database                      | nightly `pg_dump --format=custom` at 19:40 UTC (03:40 WITA), checked with `pg_restore --list`, root-only, never half-written; refused under 10% free disk | 7 days on the host; 30 days off-box, encrypted (SECURITY.md BK1) |
+| Masters                           | versioning, plus replication to a second provider                                                                                                         | forever                                                          |
+| `uploads/`, `orders/`, `imports/` | versioning, replicated with the masters                                                                                                                   | per COMPLIANCE.md §1; 30 days of versions                        |
+| Derivatives and tiles             | not backed up                                                                                                                                             | rebuilt from uploads and masters by a job                        |
+| Secrets                           | host-only `.env` on staging (D49); Infisical from production provisioning                                                                                 | —                                                                |
 
 - **The off-box target does not exist yet** (Open). The backup script hands each finished dump to
   `/etc/indies/backup-offbox` when that is present, and fails the run if it fails, so the timer shows it.
@@ -277,16 +277,16 @@ per-seller provider variables and the separate masters key go; `.env.example` li
 
 - **Production hosting** (Q13; the launch order is answered: both sites together) — default: the same pull
   pipeline and host family as staging (Helios), with RustFS on a dedicated volume sized for the archive, unless the
-  owner names another host; decided before the phase 10 rehearsal. *Owner, DevOps.*
+  owner names another host; decided before the phase 10 rehearsal. _Owner, DevOps._
 - **Production hostnames** — aliases (`www.`, `indiesgallery.com`) and the canonical form; default: the apex
-  canonical, the rest 301 to it. *Owner.*
+  canonical, the rest 301 to it. _Owner._
 - **The production media origin** — default `/_media/` on the shop's canonical host, as on staging; a dedicated
-  media host behind a CDN if traffic asks for it. *Owner, DevOps.*
+  media host behind a CDN if traffic asks for it. _Owner, DevOps._
 - **An HTTPS storage host** for browser uploads straight to the bucket — default: none on staging, large handovers
-  by the intake CLI. *DevOps.*
-- **The off-box backup target and the second storage provider.** *Owner.*
+  by the intake CLI. _DevOps._
+- **The off-box backup target and the second storage provider.** _Owner._
 - **The production mail sender** (D13) — default: SMTP of the owner's mail domain, else a transactional provider.
-  *Owner.*
+  _Owner._
 - **Monitoring and error reporting** — default: an external uptime check on both hosts' `/api/health` every minute,
   host alerts by email, structured logs; a hosted error reporter only with the owner's OK, as it is a processor
-  (COMPLIANCE.md §1). *Owner, DevOps.*
+  (COMPLIANCE.md §1). _Owner, DevOps._

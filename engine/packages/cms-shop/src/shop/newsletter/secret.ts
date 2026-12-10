@@ -1,5 +1,5 @@
 /**
- * A secret the owner saves in the site settings (the Mailchimp API key, the owner's choice of
+ * A secret the owner saves in the site settings (the newsletter's API key, the owner's choice of
  * 2026-12-09: entered in the CMS, not the host's .env), sealed at rest: AES-256-GCM under a key
  * derived (HKDF-SHA256) from `ORDER_LINK_KEY`, so it is never the order links' own key and a
  * database copy alone opens nothing. Rotating `ORDER_LINK_KEY` makes the saved value unreadable:
