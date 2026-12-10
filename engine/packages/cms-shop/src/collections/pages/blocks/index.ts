@@ -15,6 +15,7 @@ import { recordsCarrySite } from '../../../site'
 import { CONTENT_BLOCKS } from './content'
 import { background } from './fields'
 import { HOME_BLOCKS } from './home'
+import { LISTING_BLOCKS } from './home-sections'
 import { PARTNERSHIP_BLOCKS } from './partnership'
 
 export { RAIL_SOURCES, railSourceOf, type RailSource } from './rail-source'
@@ -25,16 +26,28 @@ export { HEX_COLOUR } from './fields'
 const coloursItself = (block: Block) => block.slug === 'homeHero'
 
 /** Every block, each ending with its background colour (`background`). */
-export const SHOP_BLOCKS: Block[] = [...HOME_BLOCKS, ...PARTNERSHIP_BLOCKS, ...CONTENT_BLOCKS].map(
-  (block) => (coloursItself(block) ? block : { ...block, fields: [...block.fields, background()] }),
+export const SHOP_BLOCKS: Block[] = [
+  ...HOME_BLOCKS,
+  ...PARTNERSHIP_BLOCKS,
+  ...LISTING_BLOCKS,
+  ...CONTENT_BLOCKS,
+].map((block) =>
+  coloursItself(block) ? block : { ...block, fields: [...block.fields, background()] },
 )
 
-export const SHOP_PAGE_KINDS = ['home', 'partnership', 'general'] as const
+export const SHOP_PAGE_KINDS = [
+  'home',
+  'partnership',
+  'shop',
+  'collections',
+  'articles',
+  'general',
+] as const
 export type ShopPageKind = (typeof SHOP_PAGE_KINDS)[number]
 
-/** A shop page's kind, from its address: the home and the partnership page are named ones. */
+/** A shop page's kind, from its address: the home, the partnership and the listing pages are named. */
 export function shopPageKind(slug: unknown): ShopPageKind {
-  return slug === 'home' || slug === 'partnership' ? slug : 'general'
+  return SHOP_PAGE_KINDS.find((kind) => kind !== 'general' && kind === slug) ?? 'general'
 }
 
 const slugsOf = (blocks: readonly Block[]) => blocks.map((block) => block.slug)
@@ -43,6 +56,9 @@ const GENERAL = slugsOf(CONTENT_BLOCKS)
 export const BLOCKS_BY_KIND: Readonly<Record<ShopPageKind, readonly string[]>> = {
   home: [...slugsOf(HOME_BLOCKS), ...GENERAL],
   partnership: [...slugsOf(PARTNERSHIP_BLOCKS), ...GENERAL],
+  shop: ['shopListing', ...GENERAL],
+  collections: ['collectionsGrid', ...GENERAL],
+  articles: ['articlesList', ...GENERAL],
   general: GENERAL,
 }
 

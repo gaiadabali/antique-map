@@ -30,6 +30,18 @@ describe('the blocks a shop page is offered', () => {
     expect(await offered({ site: 'shop', slug: 'delivery' })).toEqual(general)
   })
 
+  it('offers each listing page its automatic listing and the general blocks (2026-12-10)', async () => {
+    const general = slugs(CONTENT_BLOCKS)
+    expect(shopPageKind('shop')).toBe('shop')
+    expect(await offered({ site: 'shop', slug: 'shop' })).toEqual(['shopListing', ...general])
+    expect(await offered({ site: 'shop', slug: 'collections' })).toEqual([
+      'collectionsGrid',
+      ...general,
+    ])
+    expect(await offered({ site: 'shop', slug: 'articles' })).toEqual(['articlesList', ...general])
+    expect(BLOCKS_BY_KIND.general).not.toContain('shopListing')
+  })
+
   it('offers no home or partnership block to another page', () => {
     for (const slug of [...slugs(HOME_BLOCKS), ...slugs(PARTNERSHIP_BLOCKS)]) {
       expect(BLOCKS_BY_KIND.general, slug).not.toContain(slug)

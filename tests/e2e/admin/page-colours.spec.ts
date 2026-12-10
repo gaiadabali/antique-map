@@ -78,3 +78,27 @@ test('every section of a shop page takes any background colour, picked or typed'
   await page.keyboard.press('Escape')
   // Nothing was saved: the form is left without pressing Save.
 })
+
+test('the Shop, Collections and Articles pages are block pages too, their listing a block', async ({
+  page,
+}) => {
+  await signIn(page, ACCOUNTS.owner.email)
+  await page.goto('/admin/collections/pages')
+  for (const [slug, listing] of [
+    ['shop', 'Shop: sections and products (automatic)'],
+    ['collections', 'Collections grid (automatic)'],
+    ['articles', 'Articles list (automatic)'],
+  ] as const) {
+    const at = await pageAt(page, slug)
+    expect(at.blocks, slug).toBeGreaterThan(0)
+    await page.goto(`/admin/collections/pages/${at.id}`)
+    await page
+      .locator('.tabs-field__tab-button', { hasText: /^Content$/ })
+      .first()
+      .click()
+    await expect(page.getByText(listing, { exact: true }).first()).toBeVisible()
+    // A folded block draws none of its fields: unfold them.
+    await page.getByRole('button', { name: 'Show All' }).first().click()
+    await expect(page.locator('.bc-field')).toHaveCount(at.blocks)
+  }
+})

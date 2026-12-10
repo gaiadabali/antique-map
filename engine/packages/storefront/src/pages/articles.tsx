@@ -14,6 +14,7 @@ import { pageMetadata } from '@engine/site/seo'
 import { publishedArticles, type ArticleVM } from '../server/shop/articles/articles'
 import { siteLocale } from '../shell/messages'
 import { currentSite } from '../shell/site'
+import { ListingPage } from '../sites/shop/blocks/listing-page'
 import { ARTICLES_SLUG, ArticleCards } from '../sites/shop/sections/articles'
 import { sectionsText } from '../sites/shop/sections/copy'
 import styles from '../sites/shop/sections/sections.module.css'
@@ -53,23 +54,26 @@ export default async function ArticlesPage({ params }: LocaleProps) {
   } catch {
     articles = []
   }
+  // The articles' CMS page (`articles`): the editor's blocks around the list (2026-12-10).
   return (
-    <section className={styles.page} aria-labelledby="articles-title">
-      <Crumb
-        homeHref={href('home', {}, locale)}
-        homeLabel={shell('shell.shop.home')}
-        label={shell('shell.shop.breadcrumb')}
-        steps={[{ label: t('articles.pageTitle') }]}
-      />
-      <h1 id="articles-title" className={styles.pageTitle}>
-        {t('articles.pageTitle')}
-      </h1>
-      <p className={styles.pageLede}>{t('articles.pageLede')}</p>
-      {articles.length === 0 ? (
-        <p className={styles.pageLede}>{t('articles.empty')}</p>
-      ) : (
-        <ArticleCards articles={articles} locale={locale} heading="h2" lead />
-      )}
-    </section>
+    <ListingPage slug="articles" type="articlesList" locale={locale}>
+      <section className={styles.page} aria-labelledby="articles-title">
+        <Crumb
+          homeHref={href('home', {}, locale)}
+          homeLabel={shell('shell.shop.home')}
+          label={shell('shell.shop.breadcrumb')}
+          steps={[{ label: t('articles.pageTitle') }]}
+        />
+        <h1 id="articles-title" className={styles.pageTitle}>
+          {t('articles.pageTitle')}
+        </h1>
+        <p className={styles.pageLede}>{t('articles.pageLede')}</p>
+        {articles.length === 0 ? (
+          <p className={styles.pageLede}>{t('articles.empty')}</p>
+        ) : (
+          <ArticleCards articles={articles} locale={locale} heading="h2" lead />
+        )}
+      </section>
+    </ListingPage>
   )
 }

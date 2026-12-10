@@ -21,7 +21,8 @@ import type { SlugProps } from './props'
 const href = createHref(SITES.shop)
 
 /** The named pages' records: drawn on their own routes only. */
-const BUILT_IN = new Set(['home', 'partnership', 'stores'])
+// The listing pages' CMS pages draw at their listing's own address, never as `/{slug}` (2026-12-10).
+const BUILT_IN = new Set(['home', 'partnership', 'stores', 'shop', 'collections', 'articles'])
 
 type Props = SlugProps
 

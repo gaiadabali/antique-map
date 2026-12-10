@@ -32,6 +32,7 @@ import * as migration_20261210_022949_newsletter_brevo from './20261210_022949_n
 import * as migration_20261210_061924_block_backgrounds from './20261210_061924_block_backgrounds'
 import * as migration_20261210_064405_home_section_blocks from './20261210_064405_home_section_blocks'
 import * as migration_20261210_070225_shell_colours from './20261210_070225_shell_colours'
+import * as migration_20261210_073329_listing_blocks from './20261210_073329_listing_blocks'
 
 export const migrations = [
   {
@@ -203,5 +204,10 @@ export const migrations = [
     up: migration_20261210_070225_shell_colours.up,
     down: migration_20261210_070225_shell_colours.down,
     name: '20261210_070225_shell_colours',
+  },
+  {
+    up: migration_20261210_073329_listing_blocks.up,
+    down: migration_20261210_073329_listing_blocks.down,
+    name: '20261210_073329_listing_blocks',
   },
 ]

@@ -1270,6 +1270,33 @@ export interface Page {
             blockType: 'partnerSignIn'
           }
         | {
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
+            id?: string | null
+            blockName?: string | null
+            blockType: 'shopListing'
+          }
+        | {
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
+            id?: string | null
+            blockName?: string | null
+            blockType: 'collectionsGrid'
+          }
+        | {
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
+            id?: string | null
+            blockName?: string | null
+            blockType: 'articlesList'
+          }
+        | {
             title?: string | null
             /**
              * Leave an empty line between paragraphs.
@@ -2426,6 +2453,27 @@ export interface PagesSelect<T extends boolean = true> {
               eyebrow?: T
               title?: T
               body?: T
+              background?: T
+              id?: T
+              blockName?: T
+            }
+        shopListing?:
+          | T
+          | {
+              background?: T
+              id?: T
+              blockName?: T
+            }
+        collectionsGrid?:
+          | T
+          | {
+              background?: T
+              id?: T
+              blockName?: T
+            }
+        articlesList?:
+          | T
+          | {
               background?: T
               id?: T
               blockName?: T

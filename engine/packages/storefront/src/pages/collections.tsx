@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import { collections } from '../server/shop/catalogue/collections'
 import { collectionsText } from '../sites/shop/collections/copy'
 import { CollectionsView } from '../sites/shop/collections/collections-view'
+import { ListingPage } from '../sites/shop/blocks/listing-page'
 import { currentSite, siteHref } from '../shell/site'
 import { siteLocale } from '../shell/messages'
 import { pageMetadata } from '@engine/site/seo'
@@ -32,5 +33,10 @@ export default async function CollectionsPage({ params }: LocaleProps) {
   await connection()
   const locale = siteLocale('shop', (await params).locale)
   if (locale === null) notFound()
-  return <CollectionsView collections={await collections()} locale={locale} />
+  // The collections' CMS page (`collections`): the editor's blocks around the grid (2026-12-10).
+  return (
+    <ListingPage slug="collections" type="collectionsGrid" locale={locale}>
+      <CollectionsView collections={await collections()} locale={locale} />
+    </ListingPage>
+  )
 }

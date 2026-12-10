@@ -131,6 +131,9 @@ function rowOf(block: ShopBlockVM, surfaceOf: SurfaceOf): Row {
     case 'wallDecorRail':
     case 'latestArticles':
     case 'homeStores':
+    case 'shopListing':
+    case 'collectionsGrid':
+    case 'articlesList':
       // A home section that fills itself holds only its place.
       return base
   }

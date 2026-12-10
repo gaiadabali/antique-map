@@ -39,4 +39,10 @@ describe('the shop page preview', () => {
     expect(previewUrlOf({ slug: 'home' }, 'en', SHOP, true)).toBe(`${SHOP}/api/x/preview?path=%2F`)
     expect(previewUrlOf({ slug: 'home' }, 'en', SHOP)).toBeNull()
   })
+
+  it('frames a listing page at its listing’s own address (2026-12-10)', () => {
+    expect(shopPagePath('shop', 'en')).not.toContain('/page')
+    expect(shopPagePath('collections', 'en')).not.toContain('/page')
+    expect(shopPagePath('articles', 'en')).toContain('articles')
+  })
 })

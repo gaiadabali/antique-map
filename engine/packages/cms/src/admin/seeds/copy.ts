@@ -38,8 +38,8 @@ export const SEEDS_COPY = t({
   },
   pagesTitle: { en: 'Shop pages', id: 'Halaman toko' },
   pagesBody: {
-    en: 'The home, partnership and stores pages as editable sections, in both languages — only where the page does not exist yet.',
-    id: 'Halaman beranda, kemitraan dan toko sebagai bagian yang bisa diedit, dalam dua bahasa — hanya bila halamannya belum ada.',
+    en: 'The home, partnership, stores, shop, collections and articles pages as editable sections, in both languages — only where the page does not exist yet.',
+    id: 'Halaman beranda, kemitraan, toko, belanja, koleksi dan artikel sebagai bagian yang bisa diedit, dalam dua bahasa — hanya bila halamannya belum ada.',
   },
   picturesTitle: { en: 'Picture sizes', id: 'Ukuran gambar' },
   picturesBody: {
