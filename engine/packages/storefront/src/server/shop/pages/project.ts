@@ -112,7 +112,9 @@ function blockOf(row: Row, id: string, href: SurfaceHref): ShopBlockVM | null {
     case 'steps': {
       const steps = rowsOf(row.steps).flatMap((step) => {
         const stepTitle = text(step.title)
-        return stepTitle ? [{ title: stepTitle, body: text(step.body) }] : []
+        return stepTitle
+          ? [{ title: stepTitle, body: text(step.body), image: imageOf(step.image) }]
+          : []
       })
       return title === null || steps.length === 0
         ? null
@@ -141,6 +143,7 @@ function blockOf(row: Row, id: string, href: SurfaceHref): ShopBlockVM | null {
             title,
             body: text(row.body),
             linkLabel: text(row.linkLabel) ?? '',
+            images: [imageOf(row.firstImage), imageOf(row.secondImage)],
           }
     case 'pageHero':
       return title === null
@@ -153,6 +156,7 @@ function blockOf(row: Row, id: string, href: SurfaceHref): ShopBlockVM | null {
             lede: text(row.lede),
             primary: linkOf(row.primaryLabel, row.primaryLink, href),
             secondary: linkOf(row.secondaryLabel, row.secondaryLink, href),
+            image: imageOf(row.image),
           }
     case 'factStrip': {
       const facts = linesOf(row.facts)
@@ -175,6 +179,7 @@ function blockOf(row: Row, id: string, href: SurfaceHref): ShopBlockVM | null {
             }),
             link: linkOf(row.linkLabel, row.link, href),
             warm: row.warm === true,
+            images: [imageOf(row.firstImage), imageOf(row.secondImage)],
           }
     case 'enquiry':
       return title === null

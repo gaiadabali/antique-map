@@ -5,7 +5,7 @@
  */
 import type { Block } from 'payload'
 
-import { anchor, line, lines, link, paragraph } from './fields'
+import { anchor, line, lines, link, paragraph, picture, picturePair } from './fields'
 
 export const PageHeroBlock: Block = {
   slug: 'pageHero',
@@ -26,6 +26,14 @@ export const PageHeroBlock: Block = {
     },
     link('primaryLink', { en: 'Button goes to', id: 'Tombol menuju' }),
     link('secondaryLink', { en: 'Second link goes to', id: 'Tautan kedua menuju' }),
+    picture(
+      'image',
+      { en: 'Picture', id: 'Gambar' },
+      {
+        en: 'Optional: the picture on the right half. Empty: one of the shop’s prints.',
+        id: 'Opsional: gambar di separuh kanan. Kosong: salah satu cetakan toko.',
+      },
+    ),
   ],
 }
 
@@ -71,6 +79,10 @@ export const OfferBlock: Block = {
       label: { en: 'Warm background', id: 'Latar hangat' },
       defaultValue: false,
     },
+    picturePair({
+      en: 'Optional. Empty: one of the shop’s prints.',
+      id: 'Opsional. Kosong: salah satu cetakan toko.',
+    }),
     anchor(),
   ],
 }

@@ -6,10 +6,11 @@
  * numeral, title and words centred under it; on a phone one under another. The words are the
  * page's `steps` block.
  *
- * The block has no picture of its own yet, so the pictures are the home's stand-ins, as in the
- * story and the originals sections: every step but the last shows one of the gallery's originals
- * (`OriginalPrint`, the antique a print is made from), the last one of the shop's framed prints
- * (`FeaturedPrint`) — from the original to a print on the wall. Decorative: the words carry the step.
+ * A step shows the editor's picture when one is set (the owner, 2026-12-10); else the home's
+ * stand-ins, as in the story and the originals sections: every step but the last shows one of the
+ * gallery's originals (`OriginalPrint`, the antique a print is made from), the last one of the shop's
+ * framed prints (`FeaturedPrint`) — from the original to a print on the wall. Decorative: the words
+ * carry the step.
  */
 import type { StepsVM } from '../../../server/shop/pages/blocks'
 import { FeaturedPrint } from './featured-print'
@@ -43,7 +44,15 @@ export function Process({
         {block.steps.map((step, at) => (
           <li key={`${at}-${step.title}`} className={styles.step}>
             <div className={styles.picture} aria-hidden="true">
-              {at < last ? (
+              {step.image ? (
+                <FeaturedPrint
+                  locale={locale}
+                  index={FIRST + at}
+                  chosen={step.image}
+                  sizes={SIZES}
+                  className={styles.tile}
+                />
+              ) : at < last ? (
                 <OriginalPrint
                   locale={locale}
                   index={FIRST + at}

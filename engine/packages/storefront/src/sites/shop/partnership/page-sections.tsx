@@ -3,7 +3,8 @@
  * `Partnership`): a hero of two halves — the words on the warm left, a framed print on the white
  * right, opening its page as the home's does — a warm band of facts, and each offer as a story with its terms as a ruled list beside two
  * framed prints, the warm ones alternating. The words are the page's blocks (the CMS, or the
- * lexicon's defaults); the prints are the shop's own, chosen by position.
+ * lexicon's defaults); the pictures are the editor's where set, else the shop's own prints, chosen
+ * by position.
  */
 import type { FactStripVM, OfferVM, PageHeroVM } from '../../../server/shop/pages/blocks'
 import { Button } from '@engine/ui/button'
@@ -56,6 +57,7 @@ export function PageHero({
         <FeaturedPrint
           locale={locale}
           index={4}
+          chosen={block.image}
           sizes="(max-width: 56.25rem) 80vw, 40vw"
           className={hero.tile}
         />
@@ -120,12 +122,14 @@ export function Offer({
         <FeaturedPrint
           locale={locale}
           index={ordinal * 2}
+          chosen={block.images[0]}
           sizes="(max-width: 47.999rem) 60vw, 33vw"
           className={styles.photo}
         />
         <FeaturedPrint
           locale={locale}
           index={ordinal * 2 + 1}
+          chosen={block.images[1]}
           sizes="(max-width: 47.999rem) 60vw, 33vw"
           className={styles.photo}
         />

@@ -57,6 +57,7 @@ export function defaultPartnershipBlocks(locale: SiteLocale): readonly ShopBlock
     terms: offer.terms.map(([label, value]) => ({ label: t(label), value: t(value) })),
     link: toSection('apply', `partnership.${offer.id}Cta`),
     warm: index === 1,
+    images: [null, null],
   }))
   return [
     {
@@ -67,6 +68,7 @@ export function defaultPartnershipBlocks(locale: SiteLocale): readonly ShopBlock
       lede: t('partnership.lede'),
       primary: toSection('apply', 'partnership.ctaApply'),
       secondary: null,
+      image: null,
     },
     {
       type: 'factStrip',
