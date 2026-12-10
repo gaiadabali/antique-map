@@ -19,7 +19,7 @@
   place-items: center;
   inline-size: var(--shop-tool);
   block-size: 44px;
-  color: var(--color-text);
+  color: var(--header-ink, var(--color-text));
 }
 
 .socialLink svg {

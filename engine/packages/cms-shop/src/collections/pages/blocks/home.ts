@@ -9,7 +9,8 @@
 import { IMAGES_ONLY } from '@engine/cms-core/collections/media/kinds'
 import type { Block } from 'payload'
 
-import { anchor, line, lines, link, paragraph, picture, picturePair } from './fields'
+import { anchor, background, line, lines, link, paragraph, picture, picturePair } from './fields'
+import { HOME_SECTION_BLOCKS } from './home-sections'
 import { railSource } from './rail-source'
 
 export const HomeHeroBlock: Block = {
@@ -43,6 +44,17 @@ export const HomeHeroBlock: Block = {
           id: 'Opsional: gambar di separuh kanan. Kosong: cetakan produk unggulan pertama, dengan nama dan harganya.',
         },
       },
+    }, // The hero's two halves, each its own colour (the owner, 2026-12-10).
+    {
+      type: 'row',
+      fields: [
+        background('background', { en: 'Words side colour', id: 'Warna sisi teks' }, '50%'),
+        background(
+          'pictureBackground',
+          { en: 'Picture side colour', id: 'Warna sisi gambar' },
+          '50%',
+        ),
+      ],
     },
   ],
 }
@@ -163,4 +175,5 @@ export const HOME_BLOCKS: readonly Block[] = [
   StepsBlock,
   StoryBlock,
   OriginalsBlock,
+  ...HOME_SECTION_BLOCKS,
 ]

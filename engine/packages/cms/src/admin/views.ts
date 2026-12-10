@@ -6,6 +6,7 @@
  */
 export {
   AddStaffButton,
+  BlockColourField,
   AddStaffView,
   AdminIcon,
   AdminLogo,
@@ -28,7 +29,6 @@ export {
   StaffForStoreLink,
   StockImportView,
   StockMatrixView,
-  StoreLocationField,
   TodayPageView,
   TodayView,
 } from '@engine/cms-shop/admin/views'

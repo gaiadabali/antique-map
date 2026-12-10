@@ -16,7 +16,7 @@
   display: grid;
   place-items: center;
   padding-block-start: var(--shop-header);
-  background: var(--shop-warm);
+  background: var(--hero-words, var(--shop-warm));
 }
 
 .block {
@@ -68,6 +68,18 @@ p.lede {
 .wall {
   position: relative;
   min-inline-size: 0;
+  background: var(--hero-wall, transparent);
+}
+
+/* A half the editor coloured dark (the owner, 2026-12-10): its words read light. */
+.words[data-contrast='dark'],
+.wall[data-contrast='dark'] {
+  --color-text: var(--color-text-on-dark);
+  --color-text-strong: var(--color-text-on-dark);
+  --color-text-muted: var(--color-text-on-dark);
+  --color-accent: var(--color-text-on-dark);
+
+  color: var(--color-text-on-dark);
 }
 
 /* The tile is the whole right half: the framed print centred below the header, 40 px under it,

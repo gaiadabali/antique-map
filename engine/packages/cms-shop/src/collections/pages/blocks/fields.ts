@@ -181,3 +181,37 @@ export function picturePair(note: Label): Field {
     ],
   }
 }
+
+/** A colour as the editor types or picks it: `#` and six hex digits. */
+export const HEX_COLOUR = /^#[0-9a-f]{6}$/i
+
+/**
+ * A section's background colour (the owner's request, 2026-12-10), last in every block: any
+ * colour, picked or typed as hex; empty keeps the section's designed one. A block whose section
+ * has two colours (the home hero's halves) names its own, `width` set to sit them in a row.
+ */
+export function background(
+  name = 'background',
+  label: Label = { en: 'Background colour', id: 'Warna latar' },
+  width?: string,
+  note: Label = {
+    en: 'Pick a colour or type its hex code. Empty keeps the section’s usual colour.',
+    id: 'Pilih warna atau ketik kode hex-nya. Kosong memakai warna biasanya.',
+  },
+): Field {
+  return {
+    name,
+    type: 'text',
+    label,
+    maxLength: 7,
+    validate: (value: unknown) =>
+      value === null || value === undefined || value === '' || HEX_COLOUR.test(String(value))
+        ? true
+        : 'A colour as # and six hex digits, e.g. #f4efe6.',
+    admin: {
+      ...(width ? { width } : {}),
+      components: { Field: '@engine/cms-shop/admin/views#BlockColourField' },
+      description: note,
+    },
+  }
+}

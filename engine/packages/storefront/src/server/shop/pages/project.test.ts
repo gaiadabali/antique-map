@@ -124,4 +124,58 @@ describe("a shop page's blocks, projected", () => {
     )
     expect(cta).toMatchObject({ type: 'callToAction', link: null })
   })
+
+  it("carries a section's chosen colour; an empty or malformed one carries none", () => {
+    const row = (id: string, background: unknown) => ({
+      id,
+      blockType: 'text',
+      title: 'T',
+      body: 'B',
+      background,
+    })
+    const [chosen, empty, malformed] = projectBlocks(
+      [row('a', '#' + 'F4EFE6'), row('b', null), row('c', 'red')],
+      href,
+    )
+    expect(chosen).toMatchObject({
+      type: 'text',
+      background: { colour: '#' + 'f4efe6', dark: false },
+    })
+    expect(empty).not.toHaveProperty('background')
+    expect(malformed).not.toHaveProperty('background')
+  })
+
+  it("gives the home hero's two halves their own colours", () => {
+    const [hero] = projectBlocks(
+      [
+        {
+          id: 'h',
+          blockType: 'homeHero',
+          title: 'Hi',
+          background: '#' + '3b2a1e',
+          pictureBackground: '#' + 'ffffff',
+        },
+      ],
+      href,
+    )
+    expect(hero).toMatchObject({
+      type: 'homeHero',
+      background: { colour: '#' + '3b2a1e', dark: true },
+      pictureBackground: { colour: '#' + 'ffffff', dark: false },
+    })
+  })
+
+  it('keeps a self-filling home section as its place and colour alone', () => {
+    const blocks = projectBlocks(
+      [
+        { id: 'w', blockType: 'wallDecorRail', background: '#' + 'eeeeee' },
+        { id: 's', blockType: 'homeStores' },
+      ],
+      href,
+    )
+    expect(blocks).toEqual([
+      { type: 'wallDecorRail', id: 'w', background: { colour: '#' + 'eeeeee', dark: false } },
+      { type: 'homeStores', id: 's' },
+    ])
+  })
 })

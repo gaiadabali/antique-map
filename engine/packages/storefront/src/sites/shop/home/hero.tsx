@@ -22,6 +22,7 @@ import {
 import type { CatalogueImage } from '../../../server/shop/catalogue/view-models'
 import type { HomeHeroVM } from '../../../server/shop/pages/blocks'
 import { linkProps } from '../blocks/link-props'
+import { colourProps } from '../ui/colour-props'
 import { windowRatio } from './frame-ratio'
 import styles from './hero.module.css'
 import type { HomeText } from './home-messages'
@@ -56,13 +57,15 @@ type FrameProps = Props & {
 
 function Frame({ block, print, pending = false }: FrameProps) {
   return (
-    // data-clear-header: the header lies clear over this hero until the page moves (its styles)
+    // data-clear-header: the header lies clear over this hero until the page moves (its styles);
+    // data-dark-half: a half coloured dark keeps the header white, so its dark words still read
     <section
       className={styles.hero}
       data-clear-header=""
+      data-dark-half={block.background?.dark || block.pictureBackground?.dark ? '' : undefined}
       aria-labelledby={pending ? undefined : 'home-title'}
     >
-      <div className={styles.words}>
+      <div className={styles.words} {...colourProps(block.background, '--hero-words')}>
         <div className={styles.block}>
           <h1 id={pending ? undefined : 'home-title'} className={styles.title}>
             {block.title}
@@ -91,7 +94,9 @@ function Frame({ block, print, pending = false }: FrameProps) {
           ) : null}
         </div>
       </div>
-      <div className={styles.wall}>{print}</div>
+      <div className={styles.wall} {...colourProps(block.pictureBackground, '--hero-wall')}>
+        {print}
+      </div>
     </section>
   )
 }

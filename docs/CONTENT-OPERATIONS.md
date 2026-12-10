@@ -255,9 +255,8 @@ store** (☰ menu) → find the product → type what is on the shelf → **Ente
 
 ### 7.2 Add a store, with its place on the map · owner · **target under 3 minutes**
 
-**Stores › Stores → Create New**: **Store code**, **Name**, **Area**, **Address** → **Find the location**: type the
-address or paste a Google Maps link in **Address or Maps link** → **Search** → pick the right place from **Places
-found — pick one** (or nudge the pin with **Move the pin**, and **Check on Google Maps**) → WhatsApp, opening hours →
+**Stores › Stores → Create New**: **Store code**, **Name**, **Area**, **Address** → **Latitude** and **Longitude**
+(in Google Maps, right-click the store's pin and copy the two numbers) → WhatsApp, opening hours →
 **Takes orders** (needs the address and pin) and **Listed on the shop** → **Save**. A store that stops: untick
 **Takes orders** — never delete one with stock or orders.
 

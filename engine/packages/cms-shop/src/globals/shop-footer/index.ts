@@ -13,6 +13,7 @@ import { settingsTag } from '@engine/cache'
 import type { GlobalConfig } from 'payload'
 
 import { ADMIN_GROUPS } from '@engine/cms-core/admin/groups'
+import { background } from '../../collections/pages/blocks/fields'
 import { SHOP_CHROME_ACCESS } from '../shop-links'
 import { footerFields } from './fields'
 
@@ -29,5 +30,21 @@ export const ShopFooter: GlobalConfig & { slug: 'shop-footer' } = {
   },
   access: SHOP_CHROME_ACCESS,
   hooks: { afterChange: [invalidatingSettings([settingsTag('shop')])] },
-  fields: footerFields,
+  fields: [
+    ...footerFields,
+    // The footer's two colours: its band and the slim bar under it (the owner, 2026-12-10).
+    {
+      type: 'row',
+      fields: [
+        background('background', { en: 'Footer colour', id: 'Warna footer' }, '50%', {
+          en: 'The band with the logo and links. Empty keeps the white.',
+          id: 'Bagian dengan logo dan tautan. Kosong tetap putih.',
+        }),
+        background('barBackground', { en: 'Bottom bar colour', id: 'Warna bar bawah' }, '50%', {
+          en: 'The slim line at the very bottom. Empty keeps the warm sand.',
+          id: 'Garis tipis paling bawah. Kosong tetap pasir hangat.',
+        }),
+      ],
+    },
+  ],
 }

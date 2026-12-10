@@ -14,6 +14,8 @@
  */
 import type { Field } from 'payload'
 
+import { background } from '../../../collections/pages/blocks/fields'
+
 type Words = { readonly en: string; readonly id: string }
 
 /** The default words, in both languages. */
@@ -87,6 +89,11 @@ const promo: Field = {
       label: { en: 'Condition (the small print)', id: 'Syarat (tulisan kecil)' },
       admin: { rows: 2 },
     },
+    // The banner's colour (the owner, 2026-12-10).
+    background('background', { en: 'Banner colour', id: 'Warna spanduk' }, undefined, {
+      en: 'Pick a colour or type its hex code. Empty keeps the dark brown. On a light colour the words turn dark.',
+      id: 'Pilih warna atau ketik kode hex-nya. Kosong tetap coklat tua. Di warna terang teks jadi gelap.',
+    }),
     {
       type: 'row',
       fields: [

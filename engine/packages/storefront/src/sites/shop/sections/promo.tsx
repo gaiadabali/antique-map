@@ -13,6 +13,7 @@ import type { SiteLocale } from '@engine/config/sites'
 
 import { loadStorefrontSettings } from '../../../server/shop/settings/storefront'
 import { sectionsText } from './copy'
+import { colourProps } from '../ui/colour-props'
 import styles from './sections.module.css'
 
 /** True while an order placed at `now` is still delivered the same day. */
@@ -56,7 +57,11 @@ export async function PromoBanner({ locale }: { readonly locale: SiteLocale }) {
   const t = sectionsText(locale)
   const open = sameDayOpen(new Date(), settings)
   return (
-    <section className={styles.promo} aria-label={t('promo.label')}>
+    <section
+      className={styles.promo}
+      aria-label={t('promo.label')}
+      {...colourProps(settings.background, '--promo-background')}
+    >
       <p className={styles.promoText}>{settings.text}</p>
       <p className={styles.promoNote}>
         {settings.condition}

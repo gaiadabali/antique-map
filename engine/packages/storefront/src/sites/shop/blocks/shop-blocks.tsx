@@ -13,7 +13,7 @@
  * Wall Decor, the latest articles and the stores — sections that are not blocks — placed beside the
  * blocks they follow, the Antiques last.
  */
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
 
 import { createHref, SITES, type SiteLocale } from '@engine/config/sites'
 
@@ -42,6 +42,7 @@ import { PromoBanner } from '../sections/promo'
 import { WallDecorRail } from '../sections/shop-by-rails'
 import { DocumentLinkSection, VideoSection } from './media-blocks'
 import { StoreDirectory } from './store-directory'
+import backgroundStyles from './background.module.css'
 
 type Locale = 'en' | 'id'
 
@@ -91,6 +92,11 @@ const RENDERERS: Renderers = {
   storeDirectory: (block, { locale }) => <StoreDirectory locale={locale} block={block} />,
   video: (block, { locale }) => <VideoSection locale={locale} block={block} />,
   documentLink: (block, { locale }) => <DocumentLinkSection locale={locale} block={block} />,
+  // The home's self-filling sections, where the editor placed them (`../sections/home-order`).
+  sameDayPromo: (_block, { locale }) => BUILT_IN.promo(locale),
+  wallDecorRail: (_block, { locale }) => BUILT_IN.wallDecor(locale),
+  latestArticles: (_block, { locale }) => BUILT_IN.articles(locale),
+  homeStores: (_block, { locale }) => BUILT_IN.stores(locale),
 }
 
 const BUILT_IN: { readonly [Section in BuiltInSection]: (locale: Locale) => ReactNode } = {
@@ -105,6 +111,25 @@ const HEADED: ReadonlySet<ShopBlockType> = new Set(['homeHero', 'pageHero', 'sto
 function render(block: ShopBlockVM, context: Context): ReactNode {
   const renderer = RENDERERS[block.type] as (block: ShopBlockVM, context: Context) => ReactNode
   return renderer(block, context)
+}
+
+/**
+ * A section with the editor's background colour: a box-less wrapper hands the colour to the
+ * section's own box, and turns its words light on a dark colour.
+ */
+function coloured(block: ShopBlockVM, drawn: ReactNode): ReactNode {
+  // The home hero colours its two halves itself (`../home/hero`).
+  if (!block.background || block.type === 'homeHero') return drawn
+  const { colour, dark } = block.background
+  return (
+    <div
+      className={backgroundStyles.coloured}
+      data-contrast={dark ? 'dark' : 'light'}
+      style={{ '--block-background': colour } as CSSProperties}
+    >
+      {drawn}
+    </div>
+  )
 }
 
 type Props = {
@@ -123,7 +148,9 @@ export function ShopBlocks({ blocks, locale, frame, title }: Props) {
     const offerOrdinal = block.type === 'offer' ? offers++ : offers
     const opens = frame === 'page' && index === 0
     return (
-      <Fragment key={block.id}>{render(block, { locale: lang, offerOrdinal, opens })}</Fragment>
+      <Fragment key={block.id}>
+        {coloured(block, render(block, { locale: lang, offerOrdinal, opens }))}
+      </Fragment>
     )
   }
   const sections = (

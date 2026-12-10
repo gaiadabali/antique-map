@@ -6,8 +6,9 @@
  * block added to the CMS before its renderer never breaks a page.
  */
 import { imageOf } from '../catalogue/images'
+import { backgroundOf } from './background'
 import type { BlockLink, ShopBlockVM } from './blocks'
-import { mediaBlockOf } from './project-media'
+import { homeSectionOf, mediaBlockOf } from './project-media'
 import { railSelectionOf } from './rail'
 
 /** Builds a shop page's address in the visitor's language: `href('browse')` → `/id/belanja`. */
@@ -96,6 +97,7 @@ function blockOf(row: Row, id: string, href: SurfaceHref): ShopBlockVM | null {
             secondary: linkOf(row.secondaryLabel, row.secondaryLink, href),
             signals: linesOf(row.signals),
             image: imageOf(row.image),
+            pictureBackground: backgroundOf(row.pictureBackground),
           }
     case 'categoryRail':
       return { type: 'categoryRail', id, title: title ?? '', linkLabel: text(row.linkLabel) }
@@ -258,7 +260,7 @@ function contentBlockOf(
         ? null
         : { type: 'storeDirectory', id, title, lede: text(row.lede), empty: text(row.empty) }
     default:
-      return mediaBlockOf(row, id)
+      return mediaBlockOf(row, id) ?? homeSectionOf(row, id)
   }
 }
 
@@ -267,6 +269,8 @@ export function projectBlocks(layout: unknown, href: SurfaceHref): readonly Shop
   return rowsOf(layout).flatMap((row, index) => {
     const id = text(row.id) ?? `block-${index}`
     const block = blockOf(row, id, href)
-    return block === null ? [] : [block]
+    if (block === null) return []
+    const background = backgroundOf(row.background)
+    return [background ? { ...block, background } : block]
   })
 }

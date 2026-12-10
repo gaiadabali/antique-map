@@ -21,6 +21,7 @@ import hover from '../ui/hover-line.module.css'
 import { useRailSteps } from '../ui/rail-steps'
 import groups from './header-right.module.css'
 import styles from './shop-header.module.css'
+import type { ColourProps } from '../ui/colour-props'
 
 export type ShopNavLink = {
   readonly href: string
@@ -54,10 +55,16 @@ type Props = {
   readonly openLabel: string
   readonly closeLabel: string
   readonly menuLabel: string
+  /** The owner's header colour (`../ui/colour-props`); none keeps the white. */
+  readonly colour?: ColourProps
+  /** The logo in the white phone menu, when the header's own is for a dark colour. */
+  readonly drawerLogo?: ReactNode
 }
 
 export function ShopHeader({
   logo,
+  colour = {},
+  drawerLogo,
   links,
   locales,
   drawerLocales,
@@ -105,7 +112,7 @@ export function ShopHeader({
   }, [open, close])
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} {...colour}>
       <div className={styles.logo}>{logo}</div>
       <nav className={styles.nav} aria-label={navLabel}>
         <ul className={styles.navList}>
@@ -162,7 +169,7 @@ export function ShopHeader({
           aria-label={menuLabel}
         >
           <div className={styles.drawerTop}>
-            <div className={styles.drawerLogo}>{logo}</div>
+            <div className={styles.drawerLogo}>{drawerLogo ?? logo}</div>
             <button
               ref={closeRef}
               type="button"

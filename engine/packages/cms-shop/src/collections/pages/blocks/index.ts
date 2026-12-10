@@ -13,12 +13,21 @@ import type { Block, BlocksField } from 'payload'
 import { recordsCarrySite } from '../../../site'
 
 import { CONTENT_BLOCKS } from './content'
+import { background } from './fields'
 import { HOME_BLOCKS } from './home'
 import { PARTNERSHIP_BLOCKS } from './partnership'
 
 export { RAIL_SOURCES, railSourceOf, type RailSource } from './rail-source'
 
-export const SHOP_BLOCKS: Block[] = [...HOME_BLOCKS, ...PARTNERSHIP_BLOCKS, ...CONTENT_BLOCKS]
+export { HEX_COLOUR } from './fields'
+
+/** A block that names its own colours (the home hero's two halves) takes no generic one. */
+const coloursItself = (block: Block) => block.slug === 'homeHero'
+
+/** Every block, each ending with its background colour (`background`). */
+export const SHOP_BLOCKS: Block[] = [...HOME_BLOCKS, ...PARTNERSHIP_BLOCKS, ...CONTENT_BLOCKS].map(
+  (block) => (coloursItself(block) ? block : { ...block, fields: [...block.fields, background()] }),
+)
 
 export const SHOP_PAGE_KINDS = ['home', 'partnership', 'general'] as const
 export type ShopPageKind = (typeof SHOP_PAGE_KINDS)[number]

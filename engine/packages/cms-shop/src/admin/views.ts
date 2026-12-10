@@ -10,7 +10,6 @@ export { SharePreview } from '@engine/cms-core/admin/share-preview'
 export { AdminNav, HomeView } from './shell'
 export { StockImportView } from './stock-import/view'
 export { StockMatrixView } from './stock-matrix/view'
-export { StoreLocationField } from './store-map/field'
 export { AdminIcon, AdminLogo } from './brand/marks'
 export { RupiahCell } from './cells'
 export { TodayView } from './today/view'
@@ -18,6 +17,7 @@ export { TodayPageView } from './today/page-view'
 export { AddStaffButton } from './staff/add-button'
 export { AddStaffView } from './staff/add-view'
 export { StaffForStoreLink } from './staff/for-store-link'
+export { BlockColourField } from './block-colour/field'
 export {
   ProductCategoryField,
   ProductCategoryInPlace,

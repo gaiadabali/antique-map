@@ -1,0 +1,45 @@
+/* A page block's background colour picker (`./field.jsx`): admin tokens only. */
+.bc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--base, 0.75rem);
+  align-items: center;
+}
+
+.bc-picker {
+  inline-size: 3rem;
+  block-size: 2.75rem;
+  padding: 0.2rem;
+  background: var(--admin-paper);
+  border: 1px solid var(--admin-input-border);
+  border-radius: var(--style-radius-s, 3px);
+  cursor: pointer;
+}
+
+.bc-hex {
+  inline-size: 12rem;
+  block-size: 2.75rem;
+  padding: 0 0.75rem;
+  font: inherit;
+  color: var(--admin-ink);
+  background: var(--admin-paper);
+  border: 1px solid var(--admin-input-border);
+  border-radius: var(--style-radius-s, 3px);
+}
+
+.bc-picker:focus-visible,
+.bc-hex:focus-visible,
+.bc-clear:focus-visible {
+  outline: 2px solid var(--admin-focus);
+  outline-offset: 2px;
+}
+
+.bc-clear {
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--admin-accent-strong);
+  background: none;
+  border: 1px solid var(--admin-rule);
+  border-radius: var(--style-radius-s, 3px);
+  cursor: pointer;
+}
