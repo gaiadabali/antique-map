@@ -90,13 +90,6 @@ export const STORE_FIELDS: Field[] = [
             maxLength: 500,
             validate: validateAddress,
           },
-          // The address search, the Google Maps check and the nudge pad that fill `lat`/`lng`
-          // (TASKS.md 27.4.a): a `ui` field — the form only, no column and no type.
-          {
-            name: 'locationFinder',
-            type: 'ui',
-            admin: { components: { Field: '@engine/cms-shop/admin/views#StoreLocationField' } },
-          },
           {
             type: 'row',
             fields: [

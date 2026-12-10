@@ -35,6 +35,7 @@ import { PreviewBar } from '../sites/shop/shell/preview-bar'
 import { TrackingTags } from '../sites/shop/shell/tracking-tags'
 import { ShopFooter } from '../sites/shop/shell/shop-footer'
 import { ShopHeaderSlot } from '../sites/shop/shell/shop-header-slot'
+import { colourProps } from '../sites/shop/ui/colour-props'
 import { shopOrigin, type ShellText } from './site'
 
 type Props = {
@@ -54,6 +55,8 @@ export async function ShopShell({ shell, t, children }: Props) {
   // Judged now, per request, never inside a cache entry: a dated announcement starts and ends on time.
   const announcement = announcementLive(nav.announcement, new Date()) ? nav.announcement : null
   const chatText = chatPanelText(locale, 'shop')
+  // A dark header colour takes the owner's logo for dark grounds, when there is one.
+  const headerLogo = (nav.colours.header?.dark ? nav.logo.dark : null) ?? nav.logo.light
   const newTab = (label: string) => t('shell.newTab', { label })
   const languages = links.map((link) => ({
     ...link,
@@ -76,7 +79,9 @@ export async function ShopShell({ shell, t, children }: Props) {
           lines without the icons. The contact stays in the footer as well (TASKS.md 28.2). */}
       <ShopHeaderSlot
         locale={shell.locale}
-        logo={<BrandLink shell={shell} t={t} src={nav.logo.light} />}
+        logo={<BrandLink shell={shell} t={t} src={headerLogo} />}
+        colour={colourProps(nav.colours.header, '--header-background', '--header-ink')}
+        drawerLogo={<BrandLink shell={shell} t={t} src={nav.logo.light} />}
         locales={<LocaleMenu options={languages} label={t('shell.languages')} />}
         drawerLocales={<LocaleLinks options={languages} label={t('shell.languages')} />}
         icons={icons}

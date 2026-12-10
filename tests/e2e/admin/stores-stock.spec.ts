@@ -2,8 +2,8 @@
  * Stores and stock (TASKS.md 27.4) on a production build: the stock matrix (a store user counts one
  * product at a person's pace and sees only their store's column; the owner's columns, the low-stock
  * filter and the pages), the import screen (an Excel stock file previewed — the rejected rows first
- * — and applied) and the store location field (a pasted pin, a nudge, the Google Maps check, and
- * the keyless address search). Every save is checked in the database and put back; each new screen
+ * — and applied) and the store location (latitude and longitude typed in; the address-search panel
+ * was taken out at the owner's request, 2026-12-10). Every save is checked in the database and put back; each new screen
  * passes axe at 390 and 1280 px. Screenshots go to `P27_SHOTS` (default: Playwright's output
  * folder), never the repo.
  */
@@ -22,7 +22,7 @@ const PHONE = { width: 390, height: 844 }
 const DESKTOP = { width: 1280, height: 800 }
 
 /** What this task adds to the screen: every one must be axe clean, with no exception. */
-const OURS = ['.sm-scroll', '.ix-filter', '.ix-tabs', '.ix-pager', '.si-kinds', '.lc-finder']
+const OURS = ['.sm-scroll', '.ix-filter', '.ix-tabs', '.ix-pager', '.si-kinds']
 /**
  * Payload's own admin markup recorded as F6 (`docs/gates/foundation.md`), as `product-editor.spec`;
  * the select's indicators since phase 28 gave a store its region (a Payload select field), as
@@ -252,40 +252,22 @@ test('the owner imports an Excel stock file: previewed, rejected rows first, app
   sql(`UPDATE stock_levels SET quantity = ${target.quantity} WHERE id = ${target.id}`)
 })
 
-test('a store’s location from a pasted pin, nudged, checked on Google Maps', async ({ page }) => {
+test('a store’s location is its latitude and longitude, typed in; no finder panel', async ({
+  page,
+}) => {
   await page.setViewportSize(PHONE)
   await signIn(page, ACCOUNTS.owner.email)
   const id = sql(`SELECT id FROM stores WHERE code = '${target.store}'`)
   await page.goto(`/admin/collections/stores/${id}`)
   await page.getByRole('button', { name: 'Location', exact: true }).click()
-  const finder = page.locator('.lc-finder')
-  await expect(finder).toBeVisible()
-
-  // No Maps key on a local build: an address finds nothing and says so, without calling out.
-  await page.locator('#lc-query').fill('Jl. Raya Ubud')
-  await page.getByRole('button', { name: 'Search', exact: true }).click()
-  await expect(finder.locator('.lc-notice')).toContainText(/no Maps key/i)
-
-  // A pasted "lat, lng" sets the pin; the number fields show it; North moves it 10 m.
-  await page.locator('#lc-query').fill('-8.650000, 115.216000')
-  await page.getByRole('button', { name: 'Search', exact: true }).click()
-  await expect(page.locator('#field-lat')).toHaveValue('-8.65')
-  await expect(page.locator('#field-lng')).toHaveValue('115.216')
-  await page.getByRole('button', { name: /Move the pin 10 m north/ }).click()
-  await expect(page.locator('#field-lat')).toHaveValue('-8.64991')
-  const link = finder.getByRole('link', { name: /Check on Google Maps/ })
-  await expect(link).toHaveAttribute(
-    'href',
-    'https://www.google.com/maps/search/?api=1&query=-8.64991,115.216',
-  )
-  await expect(link).toHaveAttribute('target', '_blank')
+  await expect(page.locator('#field-lat')).toBeVisible()
+  await expect(page.locator('#field-lng')).toBeVisible()
+  // The address search panel is gone (the owner's request, 2026-12-10).
+  await expect(page.getByText('Find the location')).toHaveCount(0)
+  await expect(page.locator('#lc-query')).toHaveCount(0)
   await toPhone(page, false)
-  await finder.scrollIntoViewIfNeeded()
   await page.screenshot({ path: shots('store-location-390'), fullPage: true })
-  await axeClean(page, 'store location 390')
   await page.setViewportSize(DESKTOP)
-  await finder.scrollIntoViewIfNeeded()
   await page.screenshot({ path: shots('store-location-1280'), fullPage: true })
-  await axeClean(page, 'store location 1280')
   // Nothing was saved: the form is left without pressing Save.
 })

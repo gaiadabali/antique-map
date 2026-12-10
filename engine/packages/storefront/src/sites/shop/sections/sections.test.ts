@@ -58,6 +58,27 @@ describe('the landing page’s order', () => {
       'stores',
     ])
   })
+
+  it('draws a built-in section the editor placed as a block where it stands, and only there', () => {
+    const placed = order([
+      block('homeHero'),
+      block('wallDecorRail'),
+      block('categoryRail'),
+      block('steps'),
+      block('homeStores'),
+      block('story'),
+    ])
+    expect(placed).toEqual([
+      'homeHero',
+      'promo',
+      'wallDecorRail',
+      'categoryRail',
+      'steps',
+      'articles',
+      'homeStores',
+      'story',
+    ])
+  })
 })
 
 describe('the shop page’s narrowed addresses', () => {

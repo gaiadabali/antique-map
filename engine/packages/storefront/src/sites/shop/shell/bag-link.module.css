@@ -4,7 +4,7 @@
   place-items: center;
   inline-size: var(--shop-tool);
   block-size: 44px;
-  color: var(--color-text);
+  color: var(--header-ink, var(--color-text));
   text-decoration: none;
 }
 
@@ -22,8 +22,8 @@
   block-size: 0.875rem;
   padding-inline: 0.1875rem;
   border-radius: var(--primitive-radius-pill);
-  background: var(--color-text);
-  color: var(--color-surface);
+  background: var(--header-ink, var(--color-text));
+  color: var(--header-background, var(--color-surface));
   font: 500 0.5625rem / 0.875rem var(--font-body);
   text-align: center;
 }

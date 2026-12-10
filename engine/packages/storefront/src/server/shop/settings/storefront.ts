@@ -22,6 +22,8 @@ import {
 } from '@engine/cms-shop/globals/site-settings/shop'
 import type { SiteLocale } from '@engine/config/sites'
 
+import { backgroundOf, type BlockBackground } from '../pages/background'
+
 export type PromoSettings = {
   readonly enabled: boolean
   readonly text: string
@@ -30,6 +32,8 @@ export type PromoSettings = {
   readonly cutoff: string
   readonly timeZone: string
   readonly weekdaysOnly: boolean
+  /** The banner's colour (2026-12-10); `null` keeps the umber band. */
+  readonly background: BlockBackground | null
 }
 
 export type NewsletterSettings = {
@@ -65,6 +69,7 @@ export function storefrontSettingsOf(raw: unknown, locale: SiteLocale): Storefro
       cutoff: cutoff !== null && CUTOFF.test(cutoff) ? cutoff : PROMO_CUTOFF_DEFAULT,
       timeZone: str(promo.timeZone) ?? PROMO_TIME_ZONE_DEFAULT,
       weekdaysOnly: promo.weekdaysOnly !== false,
+      background: backgroundOf(promo.background),
     },
     newsletter: {
       enabled: newsletter.enabled === true,
@@ -96,6 +101,7 @@ export async function loadStorefrontSettings(locale: SiteLocale): Promise<Storef
             cutoff: true,
             timeZone: true,
             weekdaysOnly: true,
+            background: true,
           },
           newsletter: { enabled: true, title: true, text: true },
         },

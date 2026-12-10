@@ -29,6 +29,9 @@ import * as migration_20261208_082450_partnership_without_sign_in from './202612
 import * as migration_20261209_062831_newsletter_mailchimp from './20261209_062831_newsletter_mailchimp'
 import * as migration_20261210_010644_block_pictures from './20261210_010644_block_pictures'
 import * as migration_20261210_022949_newsletter_brevo from './20261210_022949_newsletter_brevo'
+import * as migration_20261210_061924_block_backgrounds from './20261210_061924_block_backgrounds'
+import * as migration_20261210_064405_home_section_blocks from './20261210_064405_home_section_blocks'
+import * as migration_20261210_070225_shell_colours from './20261210_070225_shell_colours'
 
 export const migrations = [
   {
@@ -185,5 +188,20 @@ export const migrations = [
     up: migration_20261210_022949_newsletter_brevo.up,
     down: migration_20261210_022949_newsletter_brevo.down,
     name: '20261210_022949_newsletter_brevo',
+  },
+  {
+    up: migration_20261210_061924_block_backgrounds.up,
+    down: migration_20261210_061924_block_backgrounds.down,
+    name: '20261210_061924_block_backgrounds',
+  },
+  {
+    up: migration_20261210_064405_home_section_blocks.up,
+    down: migration_20261210_064405_home_section_blocks.down,
+    name: '20261210_064405_home_section_blocks',
+  },
+  {
+    up: migration_20261210_070225_shell_colours.up,
+    down: migration_20261210_070225_shell_colours.down,
+    name: '20261210_070225_shell_colours',
   },
 ]

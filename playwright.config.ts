@@ -182,6 +182,8 @@ const admin: Project[] = [
   adminProject('admin-page-pictures', '**/page-pictures.spec.ts', ['admin']),
   // "Language", never "locale", in the admin (the owner, 2026-12-10); after roles.spec's logins.
   adminProject('admin-language-words', '**/language-words.spec.ts', ['admin']),
+  adminProject('admin-page-colours', '**/page-colours.spec.ts', ['admin']),
+  adminProject('admin-shell-colours', '**/shell-colours.spec.ts', ['admin']),
   // The orders door (TASKS.md 27.3): after store-panel, whose fresh orders it does not share.
   adminProject('admin-orders-door', '**/orders-door.spec.ts', ['admin-store-panel']),
   // Stores and stock (TASKS.md 27.4): counts and an import it puts back; after roles.spec's logins.

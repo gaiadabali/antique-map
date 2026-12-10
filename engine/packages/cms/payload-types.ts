@@ -1673,6 +1673,14 @@ export interface Page {
              * Optional: the picture on the right half. Empty: the first featured product’s print, with its name and price.
              */
             image?: (number | null) | Media
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            pictureBackground?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'homeHero'
@@ -1683,6 +1691,10 @@ export interface Page {
              */
             title?: string | null
             linkLabel?: string | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'categoryRail'
@@ -1698,6 +1710,10 @@ export interface Page {
             products?: (number | Product)[] | null
             emptyTitle?: string | null
             emptyBody?: string | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'productRail'
@@ -1719,6 +1735,10 @@ export interface Page {
              * Optional. A link to “a section on this page” uses this name.
              */
             anchor?: string | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'steps'
@@ -1762,6 +1782,10 @@ export interface Page {
              * Optional. Empty: one of the newest products’ prints.
              */
             secondImage?: (number | null) | Media
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'story'
@@ -1779,9 +1803,49 @@ export interface Page {
              * Optional. Empty: one of the sister gallery’s originals.
              */
             secondImage?: (number | null) | Media
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'originals'
+          }
+        | {
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
+            id?: string | null
+            blockName?: string | null
+            blockType: 'sameDayPromo'
+          }
+        | {
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
+            id?: string | null
+            blockName?: string | null
+            blockType: 'wallDecorRail'
+          }
+        | {
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
+            id?: string | null
+            blockName?: string | null
+            blockType: 'latestArticles'
+          }
+        | {
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
+            id?: string | null
+            blockName?: string | null
+            blockType: 'homeStores'
           }
         | {
             eyebrow?: string | null
@@ -1833,6 +1897,10 @@ export interface Page {
              * Optional: the picture on the right half. Empty: one of the shop’s prints.
              */
             image?: (number | null) | Media
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'pageHero'
@@ -1844,6 +1912,10 @@ export interface Page {
                   id?: string | null
                 }[]
               | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'factStrip'
@@ -1893,6 +1965,10 @@ export interface Page {
              * Optional. A link to “a section on this page” uses this name.
              */
             anchor?: string | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'offer'
@@ -1907,6 +1983,10 @@ export interface Page {
              * Optional. A link to “a section on this page” uses this name.
              */
             anchor?: string | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'enquiry'
@@ -1915,6 +1995,10 @@ export interface Page {
             eyebrow?: string | null
             title: string
             body?: string | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'partnerSignIn'
@@ -1929,6 +2013,10 @@ export interface Page {
              * Optional. A link to “a section on this page” uses this name.
              */
             anchor?: string | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'text'
@@ -1964,6 +2052,10 @@ export interface Page {
              * Optional. A link to “a section on this page” uses this name.
              */
             anchor?: string | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'imageText'
@@ -1981,6 +2073,10 @@ export interface Page {
              * Optional. A link to “a section on this page” uses this name.
              */
             anchor?: string | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'faq'
@@ -2009,6 +2105,10 @@ export interface Page {
               anchor?: string | null
               url?: string | null
             }
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'callToAction'
@@ -2020,6 +2120,10 @@ export interface Page {
              */
             lede?: string | null
             empty?: string | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'storeDirectory'
@@ -2038,6 +2142,10 @@ export interface Page {
              * Optional. A link to “a section on this page” uses this name.
              */
             anchor?: string | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'video'
@@ -2056,6 +2164,10 @@ export interface Page {
              * Optional. A link to “a section on this page” uses this name.
              */
             anchor?: string | null
+            /**
+             * Pick a colour or type its hex code. Empty keeps the section’s usual colour.
+             */
+            background?: string | null
             id?: string | null
             blockName?: string | null
             blockType: 'documentLink'
@@ -3292,6 +3404,8 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T
                   }
               image?: T
+              background?: T
+              pictureBackground?: T
               id?: T
               blockName?: T
             }
@@ -3300,6 +3414,7 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               title?: T
               linkLabel?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3313,6 +3428,7 @@ export interface PagesSelect<T extends boolean = true> {
               products?: T
               emptyTitle?: T
               emptyBody?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3329,6 +3445,7 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T
                   }
               anchor?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3354,6 +3471,7 @@ export interface PagesSelect<T extends boolean = true> {
                   }
               firstImage?: T
               secondImage?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3366,6 +3484,35 @@ export interface PagesSelect<T extends boolean = true> {
               linkLabel?: T
               firstImage?: T
               secondImage?: T
+              background?: T
+              id?: T
+              blockName?: T
+            }
+        sameDayPromo?:
+          | T
+          | {
+              background?: T
+              id?: T
+              blockName?: T
+            }
+        wallDecorRail?:
+          | T
+          | {
+              background?: T
+              id?: T
+              blockName?: T
+            }
+        latestArticles?:
+          | T
+          | {
+              background?: T
+              id?: T
+              blockName?: T
+            }
+        homeStores?:
+          | T
+          | {
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3392,6 +3539,7 @@ export interface PagesSelect<T extends boolean = true> {
                     url?: T
                   }
               image?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3404,6 +3552,7 @@ export interface PagesSelect<T extends boolean = true> {
                     text?: T
                     id?: T
                   }
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3432,6 +3581,7 @@ export interface PagesSelect<T extends boolean = true> {
               firstImage?: T
               secondImage?: T
               anchor?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3444,6 +3594,7 @@ export interface PagesSelect<T extends boolean = true> {
               talkFirst?: T
               whatsappMessage?: T
               anchor?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3453,6 +3604,7 @@ export interface PagesSelect<T extends boolean = true> {
               eyebrow?: T
               title?: T
               body?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3462,6 +3614,7 @@ export interface PagesSelect<T extends boolean = true> {
               title?: T
               body?: T
               anchor?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3482,6 +3635,7 @@ export interface PagesSelect<T extends boolean = true> {
                     url?: T
                   }
               anchor?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3497,6 +3651,7 @@ export interface PagesSelect<T extends boolean = true> {
                     id?: T
                   }
               anchor?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3513,6 +3668,7 @@ export interface PagesSelect<T extends boolean = true> {
                     anchor?: T
                     url?: T
                   }
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3522,6 +3678,7 @@ export interface PagesSelect<T extends boolean = true> {
               title?: T
               lede?: T
               empty?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3532,6 +3689,7 @@ export interface PagesSelect<T extends boolean = true> {
               poster?: T
               caption?: T
               anchor?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3542,6 +3700,7 @@ export interface PagesSelect<T extends boolean = true> {
               label?: T
               note?: T
               anchor?: T
+              background?: T
               id?: T
               blockName?: T
             }
@@ -3921,6 +4080,10 @@ export interface SiteSetting {
       text?: string | null
       condition?: string | null
       /**
+       * Pick a colour or type its hex code. Empty keeps the dark brown. On a light colour the words turn dark.
+       */
+      background?: string | null
+      /**
        * Ordered after this, it is delivered the next day.
        */
       cutoff?: string | null
@@ -4142,6 +4305,10 @@ export interface ShopHeader {
       }[]
     | null
   /**
+   * Pick a colour or type its hex code. Empty keeps the white. On a dark colour the words turn light; add a logo for dark backgrounds below.
+   */
+  background?: string | null
+  /**
    * Optional. Empty: the built-in Old East Indies logo.
    */
   logo?: {
@@ -4222,6 +4389,14 @@ export interface ShopFooter {
    * The words of the link to the antiques site; its address is the gallery’s own. Empty: the site’s own words.
    */
   galleryLinkLabel?: string | null
+  /**
+   * The band with the logo and links. Empty keeps the white.
+   */
+  background?: string | null
+  /**
+   * The slim line at the very bottom. Empty keeps the warm sand.
+   */
+  barBackground?: string | null
   updatedAt?: string | null
   createdAt?: string | null
 }
@@ -4357,6 +4532,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
               enabled?: T
               text?: T
               condition?: T
+              background?: T
               cutoff?: T
               timeZone?: T
               weekdaysOnly?: T
@@ -4473,6 +4649,7 @@ export interface ShopHeaderSelect<T extends boolean = true> {
         url?: T
         id?: T
       }
+  background?: T
   logo?:
     | T
     | {
@@ -4516,6 +4693,8 @@ export interface ShopFooterSelect<T extends boolean = true> {
       }
   copyright?: T
   galleryLinkLabel?: T
+  background?: T
+  barBackground?: T
   updatedAt?: T
   createdAt?: T
   globalType?: T

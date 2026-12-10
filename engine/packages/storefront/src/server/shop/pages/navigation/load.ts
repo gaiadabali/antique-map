@@ -26,6 +26,7 @@ import { createHref, SITES, type SiteLocale } from '@engine/config/sites'
 import { shopOnly } from '@engine/cms-shop/site'
 import { PUBLIC_IMAGE_SELECT } from '@engine/site/media/public-image'
 import { imageOf } from '../../catalogue/images'
+import { backgroundOf, type BlockBackground } from '../background'
 import {
   announcementOf,
   idOf,
@@ -53,6 +54,14 @@ export type ShopNavigationVM = {
   readonly galleryLinkLabel: string | null
   /** The owner's logo files' public addresses, or `null` for the built-in logo. */
   readonly logo: { readonly light: string | null; readonly dark: string | null }
+  /** The owner's colours (2026-12-10): the header, the footer's band and its bar; `null` as designed. */
+  readonly colours: ShellColours
+}
+
+export type ShellColours = {
+  readonly header: BlockBackground | null
+  readonly footerBand: BlockBackground | null
+  readonly footerBar: BlockBackground | null
 }
 
 export const EMPTY_NAVIGATION: ShopNavigationVM = {
@@ -64,6 +73,7 @@ export const EMPTY_NAVIGATION: ShopNavigationVM = {
   contactTitle: null,
   galleryLinkLabel: null,
   logo: { light: null, dark: null },
+  colours: { header: null, footerBand: null, footerBar: null },
 }
 
 type Row = Record<string, unknown>
@@ -158,7 +168,7 @@ export async function queryShopNavigation(
       overrideAccess: true,
       depth: 0,
       locale,
-      select: { announcement: true, mainMenu: true, logo: true },
+      select: { announcement: true, mainMenu: true, logo: true, background: true },
     }),
     payload.findGlobal({
       slug: 'shop-footer',
@@ -171,10 +181,17 @@ export async function queryShopNavigation(
         legalLinks: true,
         copyright: true,
         galleryLinkLabel: true,
+        background: true,
+        barBackground: true,
       },
     }),
   ])
   const doc = { ...(footer as unknown as Row), ...(header as unknown as Row) }
+  const colours: ShellColours = {
+    header: backgroundOf((header as unknown as Row).background),
+    footerBand: backgroundOf((footer as unknown as Row).background),
+    footerBar: backgroundOf((footer as unknown as Row).barBackground),
+  }
   const columnsRaw = Array.isArray(doc.footerColumns) ? (doc.footerColumns as Row[]) : []
   const ids = pickedIds(
     (doc.announcement as Row | undefined)?.link,
@@ -203,6 +220,7 @@ export async function queryShopNavigation(
     contactTitle: text(doc.contactTitle),
     galleryLinkLabel: text(doc.galleryLinkLabel),
     logo,
+    colours,
   }
 }
 

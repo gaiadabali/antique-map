@@ -22,6 +22,7 @@ import { loadLegalPages } from '../../../server/shop/pages/navigation/legal-page
 import type { NavLink, ShopNavigationVM } from '../../../server/shop/pages/navigation/load'
 import type { PublicSiteSettings } from '@engine/site/site-settings'
 import { isCurrent, navItems } from '../../../shell/primary-nav'
+import { colourProps } from '../ui/colour-props'
 import type { ShellText } from '../../../shell/site'
 import { GALLERY_LIVE_LINK } from '../gallery-live'
 import hover from '../ui/hover-line.module.css'
@@ -84,9 +85,10 @@ export async function ShopFooter({ locale, logo, settings, nav, t }: Props) {
   )
   return (
     <footer className={styles.footer}>
-      <div className={styles.band}>
+      <div className={styles.band} {...colourProps(nav.colours.footerBand, '--footer-band')}>
         <div className={styles.logo}>
-          <img src={logo} alt="" />
+          {/* a dark band takes the owner's logo for dark grounds, when there is one */}
+          <img src={(nav.colours.footerBand?.dark ? nav.logo.dark : null) ?? logo} alt="" />
         </div>
         <div className={styles.groups}>
           {nav.columns.length > 0 ? (
@@ -144,7 +146,7 @@ export async function ShopFooter({ locale, logo, settings, nav, t }: Props) {
           </div>
         </div>
       </div>
-      <div className={styles.bar}>
+      <div className={styles.bar} {...colourProps(nav.colours.footerBar, '--footer-bar')}>
         <p className={styles.copyright}>
           {nav.copyright ??
             words('shell.shop.copyright', { year: String(new Date().getFullYear()) })}

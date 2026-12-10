@@ -1,0 +1,28 @@
+/*
+ * A section's chosen background (the CMS block's `background`): the wrapper takes no box of its
+ * own, so the section lays out as it would bare; its own box takes the editor's colour, passed in
+ * as `--block-background`. On a dark colour the section's words switch to the light text token.
+ */
+.coloured {
+  display: contents;
+}
+
+.coloured > * {
+  background-color: var(--block-background);
+}
+
+.coloured[data-contrast='dark'] > * {
+  --color-text: var(--color-text-on-dark);
+  --color-text-strong: var(--color-text-on-dark);
+  --color-text-muted: var(--color-text-on-dark);
+  --color-accent: var(--color-text-on-dark);
+
+  color: var(--color-text-on-dark);
+}
+
+/* On a light colour a section drawn light-on-dark (the same-day promise's umber band) reads dark. */
+.coloured[data-contrast='light'] > * {
+  --shop-on-umber: var(--color-text);
+
+  color: var(--color-text);
+}

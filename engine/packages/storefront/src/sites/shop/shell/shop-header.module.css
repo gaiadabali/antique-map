@@ -13,7 +13,7 @@
   align-items: center;
   block-size: var(--shop-header);
   padding-inline: var(--shop-gutter);
-  background: var(--color-surface);
+  background: var(--header-background, var(--color-surface));
   box-shadow: inset 0 calc(-1 * var(--rule-hair)) 0 var(--color-border);
   transition:
     background-color var(--dur-in) var(--ease),
@@ -56,6 +56,12 @@
   :global(:root:has([data-clear-header])) .header:has([aria-expanded='true']) {
     animation: none;
   }
+
+  /* a dark hero half, or a dark header colour (2026-12-10): never clear, so the words still read */
+  :global(:root:has([data-clear-header][data-dark-half])) .header,
+  :global(:root:has([data-clear-header])) .header[data-contrast='dark'] {
+    animation: none;
+  }
 }
 
 /* The links: 64 px after the logo (the UI/UX revision of 2026-12-07), at least 48 before the icons. */
@@ -82,7 +88,7 @@
   letter-spacing: var(--shop-tracking-caps);
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--color-text);
+  color: var(--header-ink, var(--color-text));
 }
 
 /* its line under the pointer: `../ui/hover-line`, which every quiet call to action shares */
@@ -118,7 +124,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-text);
+  color: var(--header-ink, var(--color-text));
   cursor: pointer;
 }
 
@@ -159,6 +165,8 @@
    the right, the menu button's side (the UI/UX revision of 2026-12-07), and back out the same
    way; with reduced motion it simply appears and goes. */
 .drawer {
+  --header-ink: initial; /* the white sheet keeps dark words under a dark header colour */
+
   position: fixed;
   inset: 0;
   /* Under the contact bar, which stays on top of the screen: the bar never covers the drawer's

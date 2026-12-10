@@ -5,6 +5,7 @@
  * The seed (`./seed`) writes the shop's first pages from the same shapes.
  */
 import type { CatalogueImage } from '../catalogue/view-models'
+import type { BlockBackground } from './background'
 import type { RailSelection } from './rail'
 
 /** A resolved link: its words and its address. `external` opens in a new tab. */
@@ -14,7 +15,12 @@ export type BlockLink = {
   readonly external: boolean
 }
 
-type Of<Type extends string, Props> = { readonly type: Type; readonly id: string } & Props
+type Of<Type extends string, Props> = {
+  readonly type: Type
+  readonly id: string
+  /** The editor's colour; absent, the section keeps its designed background. */
+  readonly background?: BlockBackground
+} & Props
 
 export type HomeHeroVM = Of<
   'homeHero',
@@ -26,6 +32,8 @@ export type HomeHeroVM = Of<
     signals: readonly string[]
     /** The editor's chosen picture; `null` draws the first featured product's print. */
     image: CatalogueImage | null
+    /** The picture half's colour; the words half's is the block's `background`. */
+    pictureBackground: BlockBackground | null
   }
 >
 export type CategoryRailVM = Of<'categoryRail', { title: string; linkLabel: string | null }>
@@ -174,6 +182,21 @@ export type DocumentLinkVM = Of<
   { anchor: string | null; document: PublicFile; label: string; note: string | null }
 >
 
+/**
+ * The home's sections that fill themselves (`@engine/cms-shop` `blocks/home-sections`): a block
+ * holds only their place and colour.
+ */
+export const HOME_SECTION_TYPES = [
+  'sameDayPromo',
+  'wallDecorRail',
+  'latestArticles',
+  'homeStores',
+] as const
+export type HomeSectionType = (typeof HOME_SECTION_TYPES)[number]
+export type HomeSectionVM = {
+  [Type in HomeSectionType]: Of<Type, Record<never, never>>
+}[HomeSectionType]
+
 export type ShopBlockVM =
   | HomeHeroVM
   | CategoryRailVM
@@ -193,6 +216,7 @@ export type ShopBlockVM =
   | StoreDirectoryVM
   | VideoVM
   | DocumentLinkVM
+  | HomeSectionVM
 
 export type ShopBlockType = ShopBlockVM['type']
 

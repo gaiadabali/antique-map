@@ -30,6 +30,7 @@ export function defaultHomeBlocks(
         t('home.shop.signalShops'),
       ],
       image: null,
+      pictureBackground: null,
     },
     {
       type: 'categoryRail',

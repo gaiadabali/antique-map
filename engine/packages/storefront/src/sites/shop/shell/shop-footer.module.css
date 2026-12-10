@@ -18,7 +18,19 @@
   gap: 2.5rem;
   /* even above and below, so the logo sits in the band's middle (the old 43 / 15 split, halved) */
   padding: 1.8125rem var(--shop-gutter);
-  background: var(--color-surface);
+  background: var(--footer-band, var(--color-surface));
+}
+
+/* The owner's footer colours (Footer → Colours, 2026-12-10): on a dark one the words read light. */
+.band[data-contrast='dark'],
+.bar[data-contrast='dark'] {
+  --color-text: var(--color-text-on-dark);
+  --color-text-strong: var(--color-text-on-dark);
+  --color-text-muted: var(--color-text-on-dark);
+  --color-accent: var(--color-text-on-dark);
+  --color-border: var(--color-text-on-dark);
+
+  color: var(--color-text-on-dark);
 }
 
 .logo img {
@@ -147,7 +159,7 @@
   column-gap: var(--space-5);
   min-block-size: 2.375rem;
   padding-inline: var(--shop-gutter);
-  background: var(--shop-warm);
+  background: var(--footer-bar, var(--shop-warm));
   font: var(--shop-text-caps);
   font-weight: 400;
 }

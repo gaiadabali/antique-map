@@ -7,9 +7,14 @@
   justify-items: center;
   gap: var(--space-1);
   padding: var(--space-3) var(--shop-gutter);
-  background: var(--shop-umber);
+  background: var(--promo-background, var(--shop-umber));
   color: var(--shop-on-umber);
   text-align: center;
+}
+
+/* The owner's banner colour (Site settings → Promotions, 2026-12-10): on a light one, dark words. */
+.promo[data-contrast='light'] {
+  color: var(--color-text);
 }
 
 .promoText {

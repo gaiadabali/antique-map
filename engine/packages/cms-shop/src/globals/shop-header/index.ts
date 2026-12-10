@@ -17,6 +17,7 @@ import { settingsTag } from '@engine/cache'
 import type { GlobalConfig } from 'payload'
 
 import { ADMIN_GROUPS } from '@engine/cms-core/admin/groups'
+import { background } from '../../collections/pages/blocks/fields'
 import { linkList, SHOP_CHROME_ACCESS } from '../shop-links'
 import { announcementGroup, logoGroup } from './fields'
 
@@ -44,6 +45,11 @@ export const ShopHeader: GlobalConfig & { slug: 'shop-header' } = {
         },
       },
     },
+    // The header's colour (the owner, 2026-12-10).
+    background('background', { en: 'Header colour', id: 'Warna header' }, undefined, {
+      en: 'Pick a colour or type its hex code. Empty keeps the white. On a dark colour the words turn light; add a logo for dark backgrounds below.',
+      id: 'Pilih warna atau ketik kode hex-nya. Kosong tetap putih. Di warna gelap teks jadi terang; tambahkan logo untuk latar gelap di bawah.',
+    }),
     {
       type: 'collapsible',
       label: { en: 'Logo (optional)', id: 'Logo (opsional)' },

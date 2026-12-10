@@ -34,14 +34,28 @@ function place(
   items.splice(next >= 0 ? next : items.length, 0, { kind: section })
 }
 
+/** The block that places each section where the editor put it (2026-12-10). */
+const SECTION_BLOCK: { readonly [Section in BuiltInSection]: ShopBlockVM['type'] } = {
+  promo: 'sameDayPromo',
+  wallDecor: 'wallDecorRail',
+  articles: 'latestArticles',
+  stores: 'homeStores',
+}
+
 export function homeOrder(blocks: readonly ShopBlockVM[]): readonly HomeItem[] {
   const last = blocks.filter((each) => each.type === 'originals').map(block)
   const items = blocks.filter((each) => each.type !== 'originals').map(block)
+  // A section the editor placed as a block stands there; the rest take their usual place.
+  const placed = (section: BuiltInSection) =>
+    blocks.some((each) => each.type === SECTION_BLOCK[section])
   // The promise straight under the hero (or first, without one).
-  const hero = items.findIndex((item) => item.kind === 'block' && item.block.type === 'homeHero')
-  items.splice(hero + 1, 0, { kind: 'promo' })
-  place(items, 'wallDecor', 'categoryRail', ['productRail', 'steps', 'story'])
-  place(items, 'articles', 'steps', ['story'])
-  place(items, 'stores', 'story', [])
+  if (!placed('promo')) {
+    const hero = items.findIndex((item) => item.kind === 'block' && item.block.type === 'homeHero')
+    items.splice(hero + 1, 0, { kind: 'promo' })
+  }
+  if (!placed('wallDecor'))
+    place(items, 'wallDecor', 'categoryRail', ['productRail', 'steps', 'story'])
+  if (!placed('articles')) place(items, 'articles', 'steps', ['story'])
+  if (!placed('stores')) place(items, 'stores', 'story', [])
   return [...items, ...last]
 }

@@ -127,6 +127,12 @@ function rowOf(block: ShopBlockVM, surfaceOf: SurfaceOf): Row {
     case 'documentLink':
       // A built-in page holds no video or PDF: the seed never writes one.
       return { ...base, anchor: block.anchor }
+    case 'sameDayPromo':
+    case 'wallDecorRail':
+    case 'latestArticles':
+    case 'homeStores':
+      // A home section that fills itself holds only its place.
+      return base
   }
 }
 

@@ -18,6 +18,7 @@ import { siteHref, type ShellText } from '../../../shell/site'
 import { BagLink } from './bag-link'
 import { ContactIcons, type ContactIconLink } from './contact-icons'
 import { SearchBar } from './search-bar'
+import type { ColourProps } from '../ui/colour-props'
 import { ShopHeader } from './shop-header'
 import styles from './header-social.module.css'
 import { shopShellText } from './shell-messages'
@@ -37,6 +38,9 @@ type Props = {
   /** The contact details, drawn in the phone's menu (TASKS.md 28.2). */
   readonly contact?: ReactNode
   readonly t: ShellText
+  /** The owner's header colour and the logo for the white phone menu (2026-12-10). */
+  readonly colour?: ColourProps
+  readonly drawerLogo?: ReactNode
 }
 
 export async function ShopHeaderSlot({
@@ -49,6 +53,8 @@ export async function ShopHeaderSlot({
   menu,
   contact,
   t,
+  colour,
+  drawerLogo,
 }: Props) {
   const path = (await headers()).get(PROXY_REQUEST_HEADERS.publicPath)
   const href = siteHref('shop')
@@ -70,6 +76,8 @@ export async function ShopHeaderSlot({
   return (
     <ShopHeader
       logo={logo}
+      {...(colour ? { colour } : {})}
+      {...(drawerLogo ? { drawerLogo } : {})}
       links={links}
       locales={locales}
       drawerLocales={drawerLocales}
