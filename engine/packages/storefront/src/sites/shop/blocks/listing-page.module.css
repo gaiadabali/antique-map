@@ -1,0 +1,8 @@
+/*
+ * A listing inside its CMS page (`./listing-page`): the page's frame runs full width from the
+ * header to the footer, so the listing keeps the air the page's main gave it, inside its own box —
+ * a colour the editor gives it fills that air too.
+ */
+.listing {
+  padding-block: var(--space-7) var(--space-8);
+}

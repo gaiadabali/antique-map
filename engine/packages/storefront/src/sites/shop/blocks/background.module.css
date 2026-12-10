@@ -20,9 +20,8 @@
   color: var(--color-text-on-dark);
 }
 
-/* On a light colour a section drawn light-on-dark (the same-day promise's umber band) reads dark. */
+/* On a light colour a section drawn light-on-dark (the same-day promise's umber band) reads dark;
+   a band inside the section keeps its own colours. */
 .coloured[data-contrast='light'] > * {
-  --shop-on-umber: var(--color-text);
-
   color: var(--color-text);
 }

@@ -17,7 +17,7 @@ import { Fragment, type CSSProperties, type ReactNode } from 'react'
 
 import { createHref, SITES, type SiteLocale } from '@engine/config/sites'
 
-import type { ShopBlockType, ShopBlockVM } from '../../../server/shop/pages/blocks'
+import type { ListingType, ShopBlockType, ShopBlockVM } from '../../../server/shop/pages/blocks'
 import { FeaturedProducts } from '../home/featured-products'
 import { Hero } from '../home/hero'
 import homeStyles from '../home/home.module.css'
@@ -47,7 +47,15 @@ import backgroundStyles from './background.module.css'
 type Locale = 'en' | 'id'
 
 /** `opens`: the block is the first of a framed page, right under the header. */
-type Context = { readonly locale: Locale; readonly offerOrdinal: number; readonly opens: boolean }
+type Context = {
+  readonly locale: Locale
+  readonly offerOrdinal: number
+  readonly opens: boolean
+  readonly slots: Slots
+}
+
+/** A listing page's main content, drawn by its route, for its block's place (`./listing-page`). */
+export type Slots = { readonly [Type in ListingType]?: ReactNode }
 
 type Renderers = {
   readonly [Type in ShopBlockType]: (
@@ -97,6 +105,9 @@ const RENDERERS: Renderers = {
   wallDecorRail: (_block, { locale }) => BUILT_IN.wallDecor(locale),
   latestArticles: (_block, { locale }) => BUILT_IN.articles(locale),
   homeStores: (_block, { locale }) => BUILT_IN.stores(locale),
+  shopListing: (_block, { slots }) => slots.shopListing ?? null,
+  collectionsGrid: (_block, { slots }) => slots.collectionsGrid ?? null,
+  articlesList: (_block, { slots }) => slots.articlesList ?? null,
 }
 
 const BUILT_IN: { readonly [Section in BuiltInSection]: (locale: Locale) => ReactNode } = {
@@ -138,9 +149,10 @@ type Props = {
   readonly frame: 'home' | 'page' | 'bare'
   /** The page's title: drawn as the h1 when no section brings its own. */
   readonly title?: string
+  readonly slots?: Slots
 }
 
-export function ShopBlocks({ blocks, locale, frame, title }: Props) {
+export function ShopBlocks({ blocks, locale, frame, title, slots = {} }: Props) {
   const lang: Locale = locale === 'id' ? 'id' : 'en'
   const headed = blocks.some((block) => HEADED.has(block.type))
   let offers = 0
@@ -149,7 +161,7 @@ export function ShopBlocks({ blocks, locale, frame, title }: Props) {
     const opens = frame === 'page' && index === 0
     return (
       <Fragment key={block.id}>
-        {coloured(block, render(block, { locale: lang, offerOrdinal, opens }))}
+        {coloured(block, render(block, { locale: lang, offerOrdinal, opens, slots }))}
       </Fragment>
     )
   }

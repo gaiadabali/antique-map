@@ -193,6 +193,14 @@ export const HOME_SECTION_TYPES = [
   'homeStores',
 ] as const
 export type HomeSectionType = (typeof HOME_SECTION_TYPES)[number]
+
+/**
+ * The listing pages' main content (`@engine/cms-shop` `blocks/home-sections` `LISTING_BLOCKS`):
+ * the route draws it and hands it to the block's place (`sites/shop/blocks/listing-page`).
+ */
+export const LISTING_TYPES = ['shopListing', 'collectionsGrid', 'articlesList'] as const
+export type ListingType = (typeof LISTING_TYPES)[number]
+export type ListingVM = { [Type in ListingType]: Of<Type, Record<never, never>> }[ListingType]
 export type HomeSectionVM = {
   [Type in HomeSectionType]: Of<Type, Record<never, never>>
 }[HomeSectionType]
@@ -217,6 +225,7 @@ export type ShopBlockVM =
   | VideoVM
   | DocumentLinkVM
   | HomeSectionVM
+  | ListingVM
 
 export type ShopBlockType = ShopBlockVM['type']
 

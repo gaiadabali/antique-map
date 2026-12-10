@@ -5,7 +5,7 @@
  */
 import { imageOf } from '../catalogue/images'
 import { publicFileOf } from '../../media/public-file'
-import { HOME_SECTION_TYPES, type ShopBlockVM } from './blocks'
+import { HOME_SECTION_TYPES, LISTING_TYPES, type ShopBlockVM } from './blocks'
 
 type Row = Record<string, unknown>
 
@@ -51,8 +51,8 @@ export function mediaBlockOf(row: Row, id: string): ShopBlockVM | null {
   }
 }
 
-/** A home section that fills itself (`./blocks` `HOME_SECTION_TYPES`): only its place. */
+/** A section that fills itself (`./blocks` `HOME_SECTION_TYPES`, `LISTING_TYPES`): its place. */
 export function homeSectionOf(row: Row, id: string): ShopBlockVM | null {
-  const type = HOME_SECTION_TYPES.find((known) => known === row.blockType)
+  const type = [...HOME_SECTION_TYPES, ...LISTING_TYPES].find((known) => known === row.blockType)
   return type ? { type, id } : null
 }

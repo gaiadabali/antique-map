@@ -12,7 +12,7 @@
 
 /* opening with its hero (page-hero.module.css), the page runs under the sticky header too, which
    lies clear over the hero as over the home's */
-.wrap:has(> [data-clear-header]) {
+.wrap:has(> [data-clear-header], > * > [data-clear-header]) {
   margin-block-start: calc(-1 * (var(--space-7) + var(--shop-header)));
 }
 

@@ -6,7 +6,7 @@
  */
 import { parsePublicPath, SITES } from '@engine/config/sites'
 
-const PREVIEWABLE = new Set(['home', 'partnership', 'stores', 'page'])
+const PREVIEWABLE = new Set(['home', 'partnership', 'stores', 'page', 'browse', 'collection'])
 
 /** `raw` when it is a previewable shop page's path, else `null`. */
 export function previewPath(raw: string | null): string | null {

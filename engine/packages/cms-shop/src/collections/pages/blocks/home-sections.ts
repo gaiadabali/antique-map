@@ -38,3 +38,27 @@ export const HOME_SECTION_BLOCKS: readonly Block[] = [
     { en: 'Stores (automatic)', id: 'Toko (otomatis)' },
   ),
 ]
+
+/**
+ * The main content of the shop's listing pages (the owner's request, 2026-12-10): the Shop page's
+ * sections and products, the collections grid, the articles list. Each lives on its own CMS page
+ * (`shop`, `collections`, `articles`) so the editor can add blocks around it and colour each; a
+ * page that has lost its block still draws the content, first.
+ */
+export const LISTING_BLOCKS: readonly Block[] = [
+  section(
+    'shopListing',
+    { en: 'Shop: sections and products (automatic)', id: 'Toko: bagian dan produk (otomatis)' },
+    { en: 'Shop: sections and products (automatic)', id: 'Toko: bagian dan produk (otomatis)' },
+  ),
+  section(
+    'collectionsGrid',
+    { en: 'Collections grid (automatic)', id: 'Grid koleksi (otomatis)' },
+    { en: 'Collections grids (automatic)', id: 'Grid koleksi (otomatis)' },
+  ),
+  section(
+    'articlesList',
+    { en: 'Articles list (automatic)', id: 'Daftar artikel (otomatis)' },
+    { en: 'Articles lists (automatic)', id: 'Daftar artikel (otomatis)' },
+  ),
+]

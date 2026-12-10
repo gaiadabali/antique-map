@@ -21,6 +21,7 @@ import { SECTION_ANCHORS, shopFilterOf, type ShopFilter } from '../sites/shop/se
 import { PromoBanner } from '../sites/shop/sections/promo'
 import type { ListingSort } from '../server/shop/catalogue/queries'
 import { browseText } from '../sites/shop/browse/copy'
+import { ListingPage } from '../sites/shop/blocks/listing-page'
 import { BrowseView } from '../sites/shop/browse/browse-view'
 import { ShopFrame } from '../sites/shop/browse/shop-frame'
 import { ShopPanel } from '../sites/shop/browse/shop-panel'
@@ -137,25 +138,35 @@ export default async function ShopBrowse({ params, searchParams }: ListingProps)
   // A visitor who sorted or paged Shop all lands on it, so the panel starts there.
   const section = state.sort !== undefined || page !== undefined ? 'all' : 'best-sellers'
   return (
-    <ShopFrame
-      locale={locale}
-      shopPage
-      panel={
-        <ShopPanel
-          locale={locale}
-          section={section}
-          onShopPage
-          sorts={{ current: all.sort, hrefOf: (to) => allHref(to) }}
-        />
-      }
-      title={sectionsText(locale)('shopBy.title')}
-      description={sectionsText(locale)('shopBy.lede')}
-      banner={banner}
-    >
-      <ShopSections
+    // The Shop page's CMS page (`shop`): the editor's blocks around the listing (2026-12-10).
+    <ListingPage slug="shop" type="shopListing" locale={locale}>
+      <ShopFrame
         locale={locale}
-        data={{ bestSellers, themes: themeCards, productTypes: typeCards, wallDecor, all, allHref }}
-      />
-    </ShopFrame>
+        shopPage
+        panel={
+          <ShopPanel
+            locale={locale}
+            section={section}
+            onShopPage
+            sorts={{ current: all.sort, hrefOf: (to) => allHref(to) }}
+          />
+        }
+        title={sectionsText(locale)('shopBy.title')}
+        description={sectionsText(locale)('shopBy.lede')}
+        banner={banner}
+      >
+        <ShopSections
+          locale={locale}
+          data={{
+            bestSellers,
+            themes: themeCards,
+            productTypes: typeCards,
+            wallDecor,
+            all,
+            allHref,
+          }}
+        />
+      </ShopFrame>
+    </ListingPage>
   )
 }

@@ -1,5 +1,6 @@
 /**
- * The shop's built-in pages (home, partnership, stores, privacy) as CMS `pages` records built from blocks,
+ * The shop's built-in pages (home, partnership, stores, privacy, and the listing pages shop,
+ * collections and articles) as CMS `pages` records built from blocks,
  * in English and Indonesian, from their first content (`./content`): the site draws only what the
  * CMS holds (TASKS.md 27.5.b).
  *
@@ -31,7 +32,7 @@ const surfaceOf =
     SURFACES.find((surface) => href(surface, {}, locale) === address) ?? null
 
 type BuiltIn = {
-  readonly slug: 'home' | 'partnership' | 'stores' | 'privacy'
+  readonly slug: 'home' | 'partnership' | 'stores' | 'privacy' | 'shop' | 'collections' | 'articles'
   readonly title: Record<SiteLocale, string>
   readonly blocks: (locale: SiteLocale) => readonly ShopBlockVM[]
 }
@@ -48,6 +49,22 @@ const PAGES: readonly BuiltIn[] = [
     blocks: defaultPartnershipBlocks,
   },
   { slug: 'stores', title: { en: 'Stores', id: 'Toko' }, blocks: defaultStoresBlocks },
+  // The listing pages: each its automatic listing, for the editor to add blocks around (2026-12-10).
+  {
+    slug: 'shop',
+    title: { en: 'Shop', id: 'Belanja' },
+    blocks: () => [{ type: 'shopListing', id: 'shop-listing' }],
+  },
+  {
+    slug: 'collections',
+    title: { en: 'Collections', id: 'Koleksi' },
+    blocks: () => [{ type: 'collectionsGrid', id: 'collections-grid' }],
+  },
+  {
+    slug: 'articles',
+    title: { en: 'Articles', id: 'Artikel' },
+    blocks: () => [{ type: 'articlesList', id: 'articles-list' }],
+  },
   {
     slug: 'privacy',
     title: { en: 'Privacy policy', id: 'Kebijakan privasi' },

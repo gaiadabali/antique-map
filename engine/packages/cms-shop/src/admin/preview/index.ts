@@ -25,10 +25,14 @@ export const PREVIEW_BREAKPOINTS = [
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const NAMED = new Set(['home', 'partnership', 'stores'])
+/** The listing pages' CMS pages, drawn at their listing's own address (2026-12-10). */
+const LISTINGS: Readonly<Record<string, string>> = { shop: 'browse', collections: 'collection' }
 
 /** A shop page's public path in `locale`: the named pages their own, any other `/{slug}`. */
 export function shopPagePath(slug: string, locale: SiteLocale): string {
   const href = createHref(SITES.shop) as (surface: string, params: object, at: SiteLocale) => string
+  const listing = LISTINGS[slug]
+  if (listing) return href(listing, {}, locale)
   return NAMED.has(slug) ? href(slug, {}, locale) : href('page', { slug }, locale)
 }
 
