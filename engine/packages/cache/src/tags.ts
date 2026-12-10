@@ -26,7 +26,8 @@
  *   and any edit of a place, maker or term.
  *
  * Editorial tags expire `'max'` — stale-while-revalidate: the next request is served the old entry
- * once while a fresh one is computed. Stock and price expire `{ expire: 0 }`: the next request
+ * once while a fresh one is computed. Stock, price and pages expire `{ expire: 0 }` (pages since
+ * the owner, 2026-12-10, saw a page's previous version on the first look after publishing): the next request
  * waits for the new answer. The profile is the kind's, never a caller's, so no caller can make a
  * stock tag go stale-while-revalidate.
  */
@@ -76,7 +77,8 @@ export const TAG_KINDS = {
   settings: site,
   redirects: site,
   catalogue: site,
-  pages: site,
+  // An editor checks a page the moment it is published: no stale first view (2026-12-10).
+  pages: { ...site, expiry: IMMEDIATE_EXPIRY },
 } as const satisfies Record<string, Kind>
 
 export type TagKind = keyof typeof TAG_KINDS

@@ -11,6 +11,7 @@ import {
   EDITORIAL_EXPIRY,
   IMMEDIATE_EXPIRY,
   MAX_TAG_LENGTH,
+  pagesTag,
   parseCacheTag,
   productPriceTag,
   productStockTag,
@@ -190,11 +191,13 @@ describe('each kind has its expiry', () => {
     }
   })
 
-  it('stock and price — gone at once, { expire: 0 }', () => {
+  it('stock, price and pages — gone at once, { expire: 0 }', () => {
     expect(IMMEDIATE_EXPIRY).toEqual({ expire: 0 })
     expect(Object.isFrozen(IMMEDIATE_EXPIRY)).toBe(true)
     expect(tagExpiry(productStockTag(1706))).toEqual({ expire: 0 })
     expect(tagExpiry(productPriceTag(1706))).toEqual({ expire: 0 })
+    // A published page shows on the first look after, never its previous version (2026-12-10).
+    expect(tagExpiry(pagesTag('shop'))).toEqual({ expire: 0 })
   })
 
   it('the kinds known today, each named by its collection', () => {
