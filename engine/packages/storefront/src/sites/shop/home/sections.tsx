@@ -2,7 +2,8 @@
  * The shop home's last sections (the redesign of 2026-10-20, the handoff's Poster Club story and
  * editorial skeletons): a story — its words at the left, two of the shop's framed prints beside
  * them (the editor's own photographs when set, else the newest products' prints) — and the bridge to the originals: two of the
- * gallery's own antiques, one on the left half, one framed in the sister gallery's warm panel. The
+ * gallery's own antiques (or the editor's two pictures), one on the left half, one framed in the
+ * sister gallery's warm panel. The
  * words are the page's `story` and `originals` blocks.
  */
 import type { OriginalsVM, StoryVM } from '../../../server/shop/pages/blocks'
@@ -61,7 +62,17 @@ export function Originals({ locale, block }: Locale & { readonly block: Original
   return (
     <section className={styles.edit} aria-labelledby={titleId}>
       <div className={styles.editPhoto}>
-        <OriginalPrint locale={locale} index={0} sizes="50vw" className={styles.editWall} />
+        {block.images[0] ? (
+          <FeaturedPrint
+            locale={locale}
+            index={0}
+            chosen={block.images[0]}
+            sizes="50vw"
+            className={styles.editWall}
+          />
+        ) : (
+          <OriginalPrint locale={locale} index={0} sizes="50vw" className={styles.editWall} />
+        )}
       </div>
       <div className={styles.editPanel}>
         {/* One stack, so the hairline between the halves runs from its first line to its last. */}
@@ -71,7 +82,17 @@ export function Originals({ locale, block }: Locale & { readonly block: Original
             {block.title}
           </h2>
           <div className={styles.editArt}>
-            <OriginalPrint locale={locale} index={1} sizes="20rem" className={styles.editTile} />
+            {block.images[1] ? (
+              <FeaturedPrint
+                locale={locale}
+                index={1}
+                chosen={block.images[1]}
+                sizes="20rem"
+                className={styles.editTile}
+              />
+            ) : (
+              <OriginalPrint locale={locale} index={1} sizes="20rem" className={styles.editTile} />
+            )}
           </div>
           {block.body ? <p className={styles.editBody}>{block.body}</p> : null}
           {/* For now the owner's live gallery site, in a new tab (`../gallery-live`); the new

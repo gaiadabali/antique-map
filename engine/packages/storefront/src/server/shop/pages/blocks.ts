@@ -45,7 +45,8 @@ export type StepsVM = Of<
   {
     anchor: string | null
     title: string
-    steps: readonly { title: string; body: string | null }[]
+    /** Each step's picture; `null`: an original (the last step: a print) stands in. */
+    steps: readonly { title: string; body: string | null; image: CatalogueImage | null }[]
   }
 >
 export type StoryVM = Of<
@@ -62,7 +63,14 @@ export type StoryVM = Of<
 >
 export type OriginalsVM = Of<
   'originals',
-  { label: string | null; title: string; body: string | null; linkLabel: string }
+  {
+    label: string | null
+    title: string
+    body: string | null
+    linkLabel: string
+    /** The left half's picture and the framed one; `null`: one of the gallery's originals. */
+    images: readonly [CatalogueImage | null, CatalogueImage | null]
+  }
 >
 export type PageHeroVM = Of<
   'pageHero',
@@ -72,6 +80,8 @@ export type PageHeroVM = Of<
     lede: string | null
     primary: BlockLink | null
     secondary: BlockLink | null
+    /** The right half's picture; `null`: one of the shop's prints. */
+    image: CatalogueImage | null
   }
 >
 export type FactStripVM = Of<'factStrip', { facts: readonly string[] }>
@@ -85,6 +95,8 @@ export type OfferVM = Of<
     terms: readonly { label: string; value: string }[]
     link: BlockLink | null
     warm: boolean
+    /** The two pictures beside the words; `null`: one of the shop's prints. */
+    images: readonly [CatalogueImage | null, CatalogueImage | null]
   }
 >
 export type EnquiryVM = Of<

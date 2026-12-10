@@ -1,6 +1,6 @@
 /**
- * The newsletter submit hands a saved sign-up — and only a saved one — to `onSaved` (the Mailchimp
- * hand-off, 2026-12-09).
+ * The newsletter submit hands a saved sign-up — and only a saved one — to `onSaved` (the Brevo
+ * hand-off, 2026-12-10).
  */
 import { describe, expect, it, vi } from 'vitest'
 

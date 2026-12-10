@@ -82,6 +82,41 @@ describe("a shop page's blocks, projected", () => {
     expect(story).toMatchObject({ type: 'story', title: 'For shops', images: [null, null] })
   })
 
+  it("gives the steps, the bridge, the page hero and an offer the editor's pictures", () => {
+    const shot = {
+      alt: 'A shop in Ubud',
+      kind: 'image',
+      subject: 'store',
+      mimeType: 'image/jpeg',
+      filename: 'shop-front.jpg',
+    }
+    const picture = expect.objectContaining({ alt: 'A shop in Ubud' })
+    const [steps, originals, hero, offer] = projectBlocks(
+      [
+        {
+          id: 'p',
+          blockType: 'steps',
+          title: 'How',
+          steps: [{ title: 'One', image: shot }, { title: 'Two' }],
+        },
+        { id: 'o', blockType: 'originals', title: 'Originals', secondImage: shot },
+        { id: 'h', blockType: 'pageHero', title: 'Partners', image: shot },
+        { id: 'f', blockType: 'offer', title: 'Resell', firstImage: shot, secondImage: 12 },
+      ],
+      href,
+    )
+    expect(steps).toMatchObject({
+      steps: [
+        { title: 'One', image: picture },
+        { title: 'Two', image: null },
+      ],
+    })
+    expect(originals).toMatchObject({ images: [null, picture] })
+    expect(hero).toMatchObject({ image: picture })
+    // An unpopulated picture (an id alone) is no picture: the stand-in shows.
+    expect(offer).toMatchObject({ images: [picture, null] })
+  })
+
   it('leaves out a link whose words or address is missing', () => {
     const [cta] = projectBlocks(
       [{ id: 'x', blockType: 'callToAction', title: 'Visit', linkLabel: 'Go', link: {} }],

@@ -84,6 +84,40 @@ async function ensurePage(
   return Number(((await made.json()) as { doc: Json }).doc.id)
 }
 
+/** A published page as it stands, every language, so a test can put it back exactly. */
+async function readPage(request: APIRequestContext, token: string, id: number): Promise<Json> {
+  const read = await request.get(`${API}/api/pages/${id}?locale=all&depth=0`, {
+    headers: auth(token),
+  })
+  expect(read.ok(), `page ${id} read`).toBe(true)
+  return (await read.json()) as Json
+}
+
+/**
+ * Puts a page back as `readPage` found it, published: its title and its blocks, language by
+ * language, the blocks keeping their ids so the second language fills the same rows (the owner's
+ * report of 2026-12-10: the privacy policy was left as this test's one-line stand-in).
+ */
+async function restorePage(request: APIRequestContext, token: string, id: number, page: Json) {
+  const localised = (value: unknown, locale: string) =>
+    value !== null && typeof value === 'object' ? ((value as Json)[locale] ?? null) : value
+  for (const locale of LOCALES) {
+    const layout = ((page.layout as Json[] | undefined) ?? []).map((block) =>
+      Object.fromEntries(
+        Object.entries(block).map(([key, value]) => [
+          key,
+          key === 'id' || key === 'blockType' ? value : localised(value, locale),
+        ]),
+      ),
+    )
+    const saved = await request.patch(`${API}/api/pages/${id}?locale=${locale}`, {
+      headers: auth(token),
+      data: { title: localised(page.title, locale), layout, _status: 'published' },
+    })
+    expect(saved.ok(), `page ${id} put back (${locale})`).toBe(true)
+  }
+}
+
 /** The header's and the footer's globals (split in TASKS.md 27.6), read and saved as one. */
 const HEADER = '/api/globals/shop-header'
 const FOOTER = '/api/globals/shop-footer'
@@ -321,47 +355,43 @@ test.describe('the shop’s pages, menu and footer (27.5)', () => {
   }) => {
     test.setTimeout(120_000)
     const draftTitle = `E2E draft ${Date.now()}`
-    await request.patch(`${API}/api/pages/${privacy}?locale=en&draft=true`, {
-      headers: auth(token),
-      data: { layout: [{ blockType: 'text', title: draftTitle, body: 'Not yet published.' }] },
-    })
-    const path = href('page', { slug: 'privacy' }, 'en')
-    // The public, even holding a forged preview cookie, reads the published page.
-    const visitor = await browser.newContext({ baseURL: `http://shop.localhost:${PORT}` })
-    const anon = await visitor.newPage()
-    const refused = await request.get(`${API}/api/x/preview?path=${encodeURIComponent(path)}`, {
-      headers: HOST,
-      maxRedirects: 0,
-    })
-    expect(refused.status()).toBe(403)
-    await visitor.addCookies([
-      { name: '__prerender_bypass', value: 'forged', domain: 'shop.localhost', path: '/' },
-    ])
-    await anon.goto(path)
-    await expect(anon.getByText(draftTitle)).toHaveCount(0)
-    await visitor.close()
+    const published = await readPage(request, token, privacy)
+    try {
+      await request.patch(`${API}/api/pages/${privacy}?locale=en&draft=true`, {
+        headers: auth(token),
+        data: { layout: [{ blockType: 'text', title: draftTitle, body: 'Not yet published.' }] },
+      })
+      const path = href('page', { slug: 'privacy' }, 'en')
+      // The public, even holding a forged preview cookie, reads the published page.
+      const visitor = await browser.newContext({ baseURL: `http://shop.localhost:${PORT}` })
+      const anon = await visitor.newPage()
+      const refused = await request.get(`${API}/api/x/preview?path=${encodeURIComponent(path)}`, {
+        headers: HOST,
+        maxRedirects: 0,
+      })
+      expect(refused.status()).toBe(403)
+      await visitor.addCookies([
+        { name: '__prerender_bypass', value: 'forged', domain: 'shop.localhost', path: '/' },
+      ])
+      await anon.goto(path)
+      await expect(anon.getByText(draftTitle)).toHaveCount(0)
+      await visitor.close()
 
-    const staff = await browser.newContext({ baseURL: `http://shop.localhost:${PORT}` })
-    await staff.addCookies([
-      { name: 'payload-token', value: token, domain: 'shop.localhost', path: '/' },
-    ])
-    const owner = await staff.newPage()
-    await owner.goto(`/api/x/preview?path=${encodeURIComponent(path)}`)
-    expect(new URL(owner.url()).pathname).toBe(path)
-    await expect(owner.getByRole('status')).toContainText('Preview')
-    await expect(owner.getByText(draftTitle)).toBeVisible()
-    await owner.getByRole('link', { name: 'Leave preview' }).click()
-    await expect(owner.getByText(draftTitle)).toHaveCount(0)
-    await staff.close()
-    // The page as it was, published: the draft is not left behind.
-    await request.patch(`${API}/api/pages/${privacy}?locale=en`, {
-      headers: auth(token),
-      data: {
-        layout: [
-          { blockType: 'text', title: 'Privacy', body: 'Privacy: how we look after your order.' },
-        ],
-        _status: 'published',
-      },
-    })
+      const staff = await browser.newContext({ baseURL: `http://shop.localhost:${PORT}` })
+      await staff.addCookies([
+        { name: 'payload-token', value: token, domain: 'shop.localhost', path: '/' },
+      ])
+      const owner = await staff.newPage()
+      await owner.goto(`/api/x/preview?path=${encodeURIComponent(path)}`)
+      expect(new URL(owner.url()).pathname).toBe(path)
+      await expect(owner.getByRole('status')).toContainText('Preview')
+      await expect(owner.getByText(draftTitle)).toBeVisible()
+      await owner.getByRole('link', { name: 'Leave preview' }).click()
+      await expect(owner.getByText(draftTitle)).toHaveCount(0)
+      await staff.close()
+    } finally {
+      // The page exactly as it was, published, in every language: the draft is not left behind.
+      await restorePage(request, token, privacy, published)
+    }
   })
 })

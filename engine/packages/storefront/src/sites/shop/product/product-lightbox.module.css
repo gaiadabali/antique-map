@@ -25,3 +25,19 @@
 .dialogSlide > * > * {
   max-inline-size: 100%;
 }
+
+/* The arrows in the dialog stand on its dark frame, so they take the close button's look: light
+   chevrons in a dark square with a hairline (the owner, 2026-12-10: they were dark on dark). */
+.dialogRow > button {
+  inline-size: 3rem;
+  block-size: 3rem;
+  background: var(--color-surface-dark);
+  border: var(--rule-hair) solid var(--color-border-strong);
+  color: var(--color-text-on-dark);
+  transition: border-color var(--dur-out) var(--ease);
+}
+
+.dialogRow > button:hover {
+  border-color: var(--color-text-on-dark);
+  opacity: 1;
+}

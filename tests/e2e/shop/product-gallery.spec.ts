@@ -3,8 +3,9 @@
  * 2026-12-08; the owner's feedback of 2026-12-08 and 2026-12-09): the stage swipes between them,
  * the arrows at its sides (on a phone too) go round, and the nodes and the thumbnails follow;
  * enlarged, the pictures slide the same way in the dialog, and leaving it the stage shows the view
- * the dialog was left on — on a production build, at 390 and 1280 px, axe clean. Reads the
- * published products over Payload's REST; skips when none has more than one picture.
+ * the dialog was left on, its arrows light on its dark frame — on a production build, at 390 and
+ * 1280 px, axe clean. Reads the published products over Payload's REST; skips when none has
+ * more than one picture.
  */
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
@@ -76,6 +77,22 @@ test.describe('Shop product gallery', () => {
     const frame = (await dialog.locator('[class*="_frame"]').boundingBox())!
     expect(frame.x, 'the frame starts inside the window').toBeGreaterThanOrEqual(0)
     expect(frame.x + frame.width, 'and ends inside it').toBeLessThanOrEqual(1280)
+    // The arrows show on the dialog's dark frame (the owner, 2026-12-10): light, as the close
+    // button is, never dark on dark.
+    const closeColour = await dialog
+      .getByRole('button', { name: 'Close' })
+      .evaluate((button) => getComputedStyle(button).color)
+    for (const name of ['Previous view', 'Next view']) {
+      const arrow = dialog.getByRole('button', { name })
+      await expect(arrow).toBeVisible()
+      expect(await arrow.evaluate((button) => getComputedStyle(button).color), name).toBe(
+        closeColour,
+      )
+    }
+    await dialog.getByRole('button', { name: 'Next view' }).click()
+    await expect.poll(() => standing(dialogTrack)).toBe(2 % count)
+    await dialog.getByRole('button', { name: 'Previous view' }).click()
+    await expect.poll(() => standing(dialogTrack)).toBe(1)
     await dialog.getByRole('button', { name: 'Next view' }).click()
     await expect.poll(() => standing(dialogTrack)).toBe(2 % count)
     await axeClean(page, 'product gallery enlarged, 1280px')

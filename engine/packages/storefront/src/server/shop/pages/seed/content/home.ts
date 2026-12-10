@@ -43,9 +43,21 @@ export function defaultHomeBlocks(
       anchor: 'process',
       title: t('home.shop.processTitle'),
       steps: [
-        { title: t('home.shop.processStep1Title'), body: t('home.shop.processStep1Body') },
-        { title: t('home.shop.processStep2Title'), body: t('home.shop.processStep2Body') },
-        { title: t('home.shop.processStep3Title'), body: t('home.shop.processStep3Body') },
+        {
+          title: t('home.shop.processStep1Title'),
+          body: t('home.shop.processStep1Body'),
+          image: null,
+        },
+        {
+          title: t('home.shop.processStep2Title'),
+          body: t('home.shop.processStep2Body'),
+          image: null,
+        },
+        {
+          title: t('home.shop.processStep3Title'),
+          body: t('home.shop.processStep3Body'),
+          image: null,
+        },
       ],
     },
     {
@@ -65,6 +77,7 @@ export function defaultHomeBlocks(
       title: t('home.shop.originalsTitle'),
       body: t('home.shop.originalsBody'),
       linkLabel: t('home.shop.originalsCta'),
+      images: [null, null],
     },
   ]
 }

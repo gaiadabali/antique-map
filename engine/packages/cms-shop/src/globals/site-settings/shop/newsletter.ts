@@ -1,20 +1,20 @@
 /**
- * The shop's newsletter settings (the owner, 2026-12-09): the Mailchimp audience sign-ups join.
- * The owner alone sees or changes them.
+ * The shop's newsletter settings (the owner, 2026-12-10, Brevo in place of Mailchimp): the Brevo
+ * list sign-ups join. The owner alone sees or changes them.
  *
  * The API key is **write-only**. The group's own hook (`sealKey`, run before its fields are saved)
  * seals what was typed into `apiKey` into `apiKeySealed` (`shop/newsletter/secret`) — a field no
  * user can read, hidden in the admin — keeps its last four characters in `apiKeyHint`, and empties
  * `apiKey` itself, so the key in the clear is never stored and never shown again. Left blank, the
  * saved key stays; "Remove the saved key" clears it (and is never left ticked). The host's
- * `MAILCHIMP_API_KEY`, when set, wins over this one.
+ * `BREVO_API_KEY`, when set, wins over this one.
  */
 import { ownerOnlyField } from '@engine/cms-core/access'
 import type { Field, FieldHook } from 'payload'
 
 import { sealSetting } from '../../../shop/newsletter/secret'
 
-type Mailchimp = {
+type KeyGroup = {
   apiKey?: unknown
   removeApiKey?: unknown
   apiKeySealed?: unknown
@@ -22,8 +22,8 @@ type Mailchimp = {
   [field: string]: unknown
 }
 
-const asGroup = (value: unknown): Mailchimp =>
-  typeof value === 'object' && value !== null ? (value as Mailchimp) : {}
+const asGroup = (value: unknown): KeyGroup =>
+  typeof value === 'object' && value !== null ? (value as KeyGroup) : {}
 
 /** The group as saved: the typed key sealed, the saved one kept, or removed — never in the clear. */
 export const sealKey: FieldHook = ({ value, previousValue }) => {
@@ -47,18 +47,28 @@ export const sealKey: FieldHook = ({ value, previousValue }) => {
 
 const noOne = () => false
 const owner = { read: ownerOnlyField, create: ownerOnlyField, update: ownerOnlyField }
+const withDoubleOptIn = (_: unknown, group: { doubleOptIn?: unknown } | undefined) =>
+  group?.doubleOptIn === true
+
+const isBlank = (value: unknown) => value === null || value === undefined || value === ''
+
+/** A whole number above zero, as Brevo numbers its lists and templates. */
+const wholeId = (value: unknown) =>
+  isBlank(value) || (Number.isSafeInteger(value) && Number(value) > 0)
+    ? true
+    : 'A whole number, as Brevo shows it.'
 
 export const newsletterFields: Field[] = [
   {
-    name: 'mailchimp',
+    name: 'brevo',
     type: 'group',
-    label: { en: 'Mailchimp', id: 'Mailchimp' },
+    label: { en: 'Brevo', id: 'Brevo' },
     access: owner,
     hooks: { beforeChange: [sealKey] },
     admin: {
       description: {
-        en: 'Newsletter sign-ups are kept as leads and also added to this Mailchimp audience. Mailchimp → Profile → Extras → API keys gives the key; Audience → Settings → Audience name and defaults gives the audience ID.',
-        id: 'Pendaftar newsletter disimpan sebagai lead dan juga ditambahkan ke audience Mailchimp ini. Kunci API ada di Mailchimp → Profile → Extras → API keys; Audience ID ada di Audience → Settings → Audience name and defaults.',
+        en: 'Newsletter sign-ups are kept as leads and also added to this Brevo list. Brevo → SMTP & API → API Keys gives the key; Contacts → Lists shows each list’s ID.',
+        id: 'Pendaftar newsletter disimpan sebagai lead dan juga ditambahkan ke list Brevo ini. Kunci API ada di Brevo → SMTP & API → API Keys; ID tiap list ada di Contacts → Lists.',
       },
     },
     fields: [
@@ -99,27 +109,53 @@ export const newsletterFields: Field[] = [
         admin: { hidden: true },
       },
       {
-        name: 'audienceId',
-        type: 'text',
-        label: { en: 'Audience ID', id: 'Audience ID' },
+        name: 'listId',
+        type: 'number',
+        label: { en: 'List ID', id: 'ID list' },
         access: owner,
-        validate: (value: unknown) =>
-          value === null ||
-          value === undefined ||
-          value === '' ||
-          /^[a-z0-9]+$/i.test(String(value))
-            ? true
-            : 'Letters and digits only, as Mailchimp shows it.',
+        validate: wholeId,
       },
       {
         name: 'doubleOptIn',
         type: 'checkbox',
-        defaultValue: true,
+        defaultValue: false,
         label: {
           en: 'Ask new subscribers to confirm by email (double opt-in)',
           id: 'Minta pendaftar baru mengonfirmasi lewat email (double opt-in)',
         },
         access: owner,
+      },
+      {
+        name: 'templateId',
+        type: 'number',
+        label: { en: 'Confirmation template ID', id: 'ID template konfirmasi' },
+        access: owner,
+        validate: wholeId,
+        admin: {
+          condition: withDoubleOptIn,
+          description: {
+            en: 'The Brevo template (Double opt-in) that asks a subscriber to confirm. Without it, nothing is sent to Brevo.',
+            id: 'Template Brevo (Double opt-in) yang meminta pendaftar mengonfirmasi. Tanpa ini, tidak ada yang dikirim ke Brevo.',
+          },
+        },
+      },
+      {
+        name: 'redirectUrl',
+        type: 'text',
+        label: { en: 'Page after confirming', id: 'Halaman setelah konfirmasi' },
+        access: owner,
+        validate: (value: unknown) =>
+          isBlank(value) || /^https?:\/\/\S+$/i.test(String(value))
+            ? true
+            : 'A full address, starting https://',
+        admin: {
+          condition: withDoubleOptIn,
+          placeholder: 'https://',
+          description: {
+            en: 'Where the confirmation link leads, e.g. the shop’s home page.',
+            id: 'Tujuan link konfirmasi, misalnya halaman utama toko.',
+          },
+        },
       },
     ],
   },

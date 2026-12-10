@@ -80,7 +80,9 @@ export function ShopHeader({
 
   const close = useCallback(() => {
     setOpen(false)
-    openRef.current?.focus()
+    // Without preventScroll the browser scrolls to the sticky header's place in the flow, so the
+    // page jumped up on every close (the owner, 2026-12-10).
+    openRef.current?.focus({ preventScroll: true })
   }, [])
 
   useEffect(() => {
@@ -91,7 +93,7 @@ export function ShopHeader({
     const root = document.documentElement
     const previousRoot = root.style.overflow
     root.style.overflow = 'hidden'
-    closeRef.current?.focus()
+    closeRef.current?.focus({ preventScroll: true })
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') close()
     }

@@ -1,5 +1,5 @@
 /**
- * A secret saved in the site settings (the Mailchimp key, 2026-12-09): sealed under a key derived
+ * A secret saved in the site settings (the newsletter key, 2026-12-09): sealed under a key derived
  * from `ORDER_LINK_KEY`, opened only under the same one, never the order links' own key.
  */
 import { describe, expect, it } from 'vitest'

@@ -49,7 +49,7 @@ export function LocaleMenu({ options, label }: Props) {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       setOpen(false)
-      button.current?.focus()
+      button.current?.focus({ preventScroll: true })
     }
     const outside = (event: Event) => {
       if (!root.current?.contains(event.target as Node)) setOpen(false)

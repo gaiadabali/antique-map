@@ -3,12 +3,13 @@
  * products rails, how a print is made, the trade story and the bridge to the originals. Each
  * holds its words; the pictures and products come from the catalogue (the hero's lead print, the
  * rails), so a block never goes stale when a product changes — unless the owner picks them: the
- * hero's picture, a rail's products (`./rail-source`; TASKS.md 27.1.c), the story's two pictures.
+ * hero's picture, a rail's products (`./rail-source`; TASKS.md 27.1.c), the story's two pictures,
+ * a step's picture and the bridge's two originals (2026-12-10).
  */
 import { IMAGES_ONLY } from '@engine/cms-core/collections/media/kinds'
-import type { Block, Field } from 'payload'
+import type { Block } from 'payload'
 
-import { anchor, line, lines, link, paragraph } from './fields'
+import { anchor, line, lines, link, paragraph, picture, picturePair } from './fields'
 import { railSource } from './rail-source'
 
 export const HomeHeroBlock: Block = {
@@ -100,6 +101,14 @@ export const StepsBlock: Block = {
       fields: [
         line('title', { en: 'Title', id: 'Judul' }, { required: true, max: 120 }),
         paragraph('body', { en: 'Text', id: 'Teks' }, { max: 600 }),
+        picture(
+          'image',
+          { en: 'Picture', id: 'Gambar' },
+          {
+            en: 'Optional: the picture above the step. Empty: one of the gallery’s originals (the last step: one of the shop’s prints).',
+            id: 'Opsional: gambar di atas langkah. Kosong: salah satu karya asli galeri (langkah terakhir: salah satu cetakan toko).',
+          },
+        ),
       ],
     },
     anchor('process'),
@@ -121,31 +130,11 @@ export const StoryBlock: Block = {
     link('link', { en: 'Link goes to', id: 'Tautan menuju' }),
     // The two pictures beside the words (the owner's request, 2026-12-08): photographs of the
     // shops, hotels and offices the prints hang in. Empty: the newest products' prints stand in.
-    {
-      type: 'row',
-      fields: [
-        storyPicture('firstImage', { en: 'First picture', id: 'Gambar pertama' }),
-        storyPicture('secondImage', { en: 'Second picture', id: 'Gambar kedua' }),
-      ],
-    },
+    picturePair({
+      en: 'Optional. Empty: one of the newest products’ prints.',
+      id: 'Opsional. Kosong: cetakan salah satu produk terbaru.',
+    }),
   ],
-}
-
-function storyPicture(name: string, label: { en: string; id: string }): Field {
-  return {
-    name,
-    type: 'upload',
-    relationTo: 'media',
-    filterOptions: IMAGES_ONLY,
-    label,
-    admin: {
-      width: '50%',
-      description: {
-        en: 'Optional. Empty: one of the newest products’ prints.',
-        id: 'Opsional. Kosong: cetakan salah satu produk terbaru.',
-      },
-    },
-  }
 }
 
 export const OriginalsBlock: Block = {
@@ -159,6 +148,11 @@ export const OriginalsBlock: Block = {
     line('title', { en: 'Title', id: 'Judul' }, { required: true, max: 160 }),
     paragraph('body', { en: 'Text', id: 'Teks' }, { max: 800 }),
     line('linkLabel', { en: 'Link to the gallery', id: 'Tautan ke galeri' }, { max: 60 }),
+    // The original on the left half and the one framed beside the words (the owner, 2026-12-10).
+    picturePair({
+      en: 'Optional. Empty: one of the sister gallery’s originals.',
+      id: 'Opsional. Kosong: salah satu karya asli galeri saudara.',
+    }),
   ],
 }
 

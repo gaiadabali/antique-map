@@ -4,7 +4,8 @@
  * the visitor's language: `/shop`, `/id/belanja`), a place on the same page (`#apply`), or a
  * full web address.
  */
-import type { ArrayField, Field, GroupField, TextareaField, TextField } from 'payload'
+import { IMAGES_ONLY } from '@engine/cms-core/collections/media/kinds'
+import type { ArrayField, Field, GroupField, TextareaField, TextField, UploadField } from 'payload'
 
 type Label = { en: string; id: string }
 type Options = { required?: boolean; max?: number; note?: Label }
@@ -152,5 +153,31 @@ export function anchor(defaultValue?: string): Field {
         id: 'Opsional. Tautan ke “bagian di halaman ini” memakai nama ini.',
       },
     },
+  }
+}
+
+/**
+ * A picture the editor may choose for a section (the owner's request, 2026-12-10: every block's
+ * pictures can be set); empty, the section keeps its stand-in, which `note` names.
+ */
+export function picture(name: string, label: Label, note: Label, width?: string): UploadField {
+  return {
+    name,
+    type: 'upload',
+    relationTo: 'media',
+    filterOptions: IMAGES_ONLY,
+    label,
+    admin: { ...(width ? { width } : {}), description: note },
+  }
+}
+
+/** Two pictures side by side: a section's pair of framed prints. */
+export function picturePair(note: Label): Field {
+  return {
+    type: 'row',
+    fields: [
+      picture('firstImage', { en: 'First picture', id: 'Gambar pertama' }, note, '50%'),
+      picture('secondImage', { en: 'Second picture', id: 'Gambar kedua' }, note, '50%'),
+    ],
   }
 }
