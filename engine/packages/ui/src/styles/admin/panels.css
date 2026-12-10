@@ -8,6 +8,7 @@
 @import './panels-analytics.css';
 @import './panels-lists.css';
 @import './panels-native.css';
+@import './panels-export.css';
 
 /* On the shell's gutter, left-aligned like Payload's own lists and records, so a page's title
    lines up with the breadcrumbs above it at any width. */

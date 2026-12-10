@@ -1,7 +1,8 @@
 /**
  * The leads as a spreadsheet (`GET /api/leads/export`; the owner's request, 2026-12-07: "a button
- * to export", for the newsletter's sign-ups first): the leads the inbox shows for its filter — a
- * kind, a status, a site — as a CSV file to download, one row a lead, newest first. Owner only, as
+ * to export", for the newsletter's sign-ups first): the leads the export form picks — a range of
+ * days, kinds, a status, a source (`./export-filter`, 2026-12-10) — as a CSV file to download, one
+ * row a lead, newest first. Owner only, as
  * the leads are: a request from anyone else is refused before anything is read, and the read
  * itself runs as the owner (`overrideAccess: false`).
  *
@@ -9,17 +10,13 @@
  * and a cell that starts like a formula (`=`, `+`, `-`, `@`) kept as text, so a visitor's words
  * never run as one. Never cached, never indexed.
  */
-import type { Endpoint, PayloadHandler, Where } from 'payload'
+import type { Endpoint, PayloadHandler } from 'payload'
 
 import { hasRole } from '../../access/user-roles'
-import {
-  LEAD_KIND_LABELS,
-  LEAD_KINDS,
-  LEAD_STATUS_LABELS,
-  LEAD_STATUSES,
-  type LeadKind,
-  type LeadStatus,
-} from './kinds'
+import { exportFileName, exportWhere } from './export-filter'
+import { LEAD_KIND_LABELS, LEAD_STATUS_LABELS, type LeadKind, type LeadStatus } from './kinds'
+
+export { exportFileName, exportWhere } from './export-filter'
 
 type Row = Record<string, unknown>
 
@@ -62,26 +59,6 @@ export function leadsCsv(leads: readonly Row[], withSite: boolean): string {
   return BYTE_ORDER_MARK + lines.join(CRLF) + CRLF
 }
 
-const one = (value: unknown) => (Array.isArray(value) ? value[0] : value)
-
-/** The inbox's filter from the address: a known kind, a known status, a site; anything else none. */
-export function exportWhere(query: Readonly<Record<string, unknown>>): Where | undefined {
-  const kind = one(query.kind)
-  const status = one(query.status)
-  const site = one(query.site)
-  const and: Where[] = []
-  if (typeof site === 'string' && (site === 'shop' || site === 'gallery')) {
-    and.push({ site: { equals: site } })
-  }
-  if (typeof kind === 'string' && (LEAD_KINDS as readonly string[]).includes(kind)) {
-    and.push({ kind: { equals: kind } })
-  }
-  if (typeof status === 'string' && (LEAD_STATUSES as readonly string[]).includes(status)) {
-    and.push({ status: { equals: status } })
-  }
-  return and.length > 0 ? { and } : undefined
-}
-
 /** At most this many leads in one file: well past the shop's, and a bound on one request. */
 export const EXPORT_LIMIT = 10_000
 
@@ -106,15 +83,12 @@ const exportLeads: PayloadHandler = async (req) => {
       (field) => 'name' in field && field.name === 'site',
     ),
   )
-  const kind = one(query.kind)
-  const label =
-    typeof kind === 'string' && (LEAD_KINDS as readonly string[]).includes(kind) ? kind : 'all'
-  const day = new Date().toISOString().slice(0, 10)
+  const today = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10)
   return new Response(leadsCsv(found.docs as unknown as Row[], withSite), {
     status: 200,
     headers: {
       'content-type': 'text/csv; charset=utf-8',
-      'content-disposition': `attachment; filename="leads-${label}-${day}.csv"`,
+      'content-disposition': `attachment; filename="${exportFileName(query, today)}"`,
       'cache-control': 'no-store',
       'x-robots-tag': 'noindex',
     },

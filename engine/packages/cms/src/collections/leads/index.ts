@@ -21,6 +21,8 @@ export const Leads = leadsCollection({
   endpoints: [createPartnerEndpoint],
   // This app reaches cms-core through this package: the link is re-exported from its barrel.
   exportLink: '@engine/cms/admin/views#LeadsExportLink',
+  // The list (and its export) is the shop's: its kinds, without the gallery's "sell to us".
+  exportKinds: ['ask', 'partnership', 'contact', 'chat', 'newsletter'],
   adminBlocks: [
     {
       name: 'reply_block',
